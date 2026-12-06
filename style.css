@@ -1488,3 +1488,41 @@ main h1+p,main h1+.lead,.svc-page h1+p{margin-top:12px}
   .addr-card .ac-t .ac-line span{color:var(--text)}
   .addr-card .ac-copy{background:transparent;border-color:var(--soft);color:var(--text)}
 }
+
+/* 쇼츠 줄·팝업 (2026-12-06) — 영상 목록 '핵심만 콕' / 롱폼 페이지 안 쇼츠 */
+.sstrip{margin:0 0 30px;padding:18px 18px 12px;background:var(--tint-2);border:1px solid var(--green-line);border-radius:2px}
+.sstrip[hidden]{display:none}
+.sstrip.sin{margin:18px 0 26px}
+.shead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 12px;font-family:var(--sans)}
+.shead h2,.shead .sh{font-weight:700;font-size:19px;color:var(--green);margin:0;font-family:var(--sans);line-height:1.4}
+.shead h2::before,.shead h2::after{content:none;display:none}
+.shead span{font-size:13.5px;color:var(--sub)}
+.shead .smore{margin-left:auto;background:none;border:0;padding:0;color:var(--green);font-weight:700;font-size:14px;cursor:pointer;font-family:var(--sans)}
+.vsech{margin:0 0 14px}
+.srow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.sstrip.open .srow{flex-wrap:wrap;overflow:visible}
+.scard{flex:0 0 150px;display:flex;flex-direction:column;justify-content:flex-start;align-self:flex-start;scroll-snap-align:start;text-align:left;background:none;border:0;padding:0;cursor:pointer;font-family:var(--sans);color:var(--text)}
+.scard[hidden]{display:none}
+.sth{position:relative;display:block;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#000}
+.sth img{width:100%;height:100%;object-fit:cover;display:block}
+.sth i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(0,0,0,.6)}
+.sth i::after{content:"";position:absolute;left:16px;top:12px;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.scard:hover .sth i,.scard:focus-visible .sth i{background:var(--green)}
+.scard b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.45;margin:8px 0 3px;color:var(--ink-1)}
+.scard .sfrom,.scard .sdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.45;color:var(--sub)}
+.scard .sfrom::before{content:"▶ "}
+.smodal{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.smodal[hidden]{display:none}
+.sbox{background:#fff;border-radius:10px;width:min(380px,100%);max-height:96vh;overflow:auto;position:relative;font-family:var(--sans)}
+.sframe{aspect-ratio:9/16;max-height:68vh;margin:0 auto;background:#000;border-radius:10px 10px 0 0;overflow:hidden}
+.sframe iframe{width:100%;height:100%;border:0;display:block}
+.sinfo{padding:14px 16px 16px}
+.sinfo b{display:block;font-size:15.5px;color:var(--ink-1);line-height:1.45}
+.sinfo p{font-size:13.5px;color:var(--sub);margin:6px 0 12px;line-height:1.5}
+.sbtns{display:flex;flex-direction:column;gap:8px}
+.sbtns a{display:block;text-align:center;padding:11px;border-radius:2px;font-weight:700;font-size:14.5px;text-decoration:none}
+.sbtns a.go{background:var(--green);color:#fff}
+.sbtns a[hidden]{display:none}
+.sbtns a.yt{border:1px solid var(--line);color:var(--ink-3)}
+.sx{position:absolute;right:8px;top:8px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+@media (max-width:760px){.scard{flex-basis:128px}.sstrip{padding:14px 12px 10px}.shead h2,.shead .sh{font-size:18px}.sframe{max-height:56vh}.sinfo{padding:12px 14px 14px}.sbtns a{padding:10px}}

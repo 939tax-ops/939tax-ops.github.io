@@ -553,11 +553,52 @@ def vbox(v, label="▶ 영상으로 보기"):
 
 VPLAYER_JS = """<script>document.querySelectorAll('.vplayer').forEach(function(el){function go(){el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0" title="유튜브 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';el.classList.add('on');}el.addEventListener('click',go);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});</script>"""
 
+# ---------- 쇼츠 연결 (2026-12-06) ----------
+# 데이터: content/shorts.json — _tools/shorts_sync.py 가 유튜브 업로드 관리표 '2. 쇼츠' 표에서 만든다(업로드 O·공개일 지남·원본 롱폼 요약 페이지 있음만).
+#   손으로 고치는 곳은 exclude(쇼츠 번호: 사유) 뿐 — 시기가 지난 쇼츠를 뺄 때 쓴다.
+# 표시: 영상 목록 위 '핵심만 콕' 줄(최신순, 분류 버튼과 같이 걸러짐) + 각 롱폼 요약 페이지 영상 아래 그 편 쇼츠 줄. 누르면 세로 팝업으로 재생(쇼츠별 페이지는 만들지 않음)
+def load_shorts():
+    f = os.path.join(ROOT, "content", "shorts.json")
+    if not os.path.isfile(f): return []
+    with open(f, encoding="utf-8") as fp: d = json.load(fp)
+    ex = d.get("exclude", {})
+    return [x for x in d.get("items", []) if x.get("k") in VBY and VBY[x["k"]].get("slug") and x.get("code") not in ex]
+SHORTS = load_shorts()
+
+def scard(x, line=False):
+    v = VBY[x["k"]]
+    t = v["topic"] + ((" " + v["topic2"]) if v.get("topic2") else "")
+    pt = v.get("card") or v["title"]
+    sub = f'<span class="sdesc">{esc(x["line"])}</span>' if line else f'<span class="sfrom">{esc(pt)}</span>'
+    return (f'<button type="button" class="scard" data-yt="{x["yt"]}" data-t="{t}" data-href="/video/{v["slug"]}/" data-ptitle="{esc(pt)}" '
+            f'data-title="{esc(x["title"])}" data-desc="{esc(x["line"])}"><span class="sth"><img src="https://i.ytimg.com/vi/{x["yt"]}/oar2.jpg" '
+            f'onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/{x["yt"]}/hqdefault.jpg\'" alt="" loading="lazy" width="150" height="267"><i></i></span>'
+            f'<b>{esc(x["title"])}</b>{sub}</button>')
+
+SHORTS_JS = """<div class="smodal" hidden><div class="sbox" role="dialog" aria-modal="true" aria-label="쇼츠 영상"><button type="button" class="sx" aria-label="닫기">×</button><div class="sframe"></div><div class="sinfo"><b></b><p></p><div class="sbtns"><a class="go" href="#"></a><a class="yt" href="#" target="_blank" rel="noopener">유튜브에서 보기</a></div></div></div></div>
+<script>(function(){var m=document.querySelector('.smodal');if(!m)return;var fr=m.querySelector('.sframe'),go=m.querySelector('.go'),yt=m.querySelector('.yt'),last=null;
+function open(c){last=c;fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+c.dataset.yt+'?autoplay=1&rel=0&playsinline=1" title="쇼츠 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+m.querySelector('b').textContent=c.dataset.title;m.querySelector('p').textContent=c.dataset.desc;
+if(location.pathname===c.dataset.href){go.hidden=true}else{go.hidden=false;go.href=c.dataset.href;go.textContent='풀버전: '+c.dataset.ptitle+' →'}
+yt.href='https://youtube.com/shorts/'+c.dataset.yt;m.hidden=false;document.documentElement.style.overflow='hidden';m.querySelector('.sx').focus();}
+function close(){m.hidden=true;fr.innerHTML='';document.documentElement.style.overflow='';if(last)last.focus();}
+document.querySelectorAll('.scard').forEach(function(c){c.addEventListener('click',function(){open(c)})});
+m.addEventListener('click',function(e){if(e.target===m)close()});m.querySelector('.sx').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+var mo=document.querySelector('.smore');if(mo)mo.addEventListener('click',function(){var s=mo.closest('.sstrip');s.classList.toggle('open');mo.textContent=s.classList.contains('open')?'접기':mo.dataset.l;});
+function flt(){var b=document.querySelector('.vchips button.on');if(!b)return;var f=b.dataset.f,n=0;document.querySelectorAll('.sstrip .scard').forEach(function(c){var ok=f==='all'||(' '+c.dataset.t+' ').indexOf(' '+f+' ')>=0;c.hidden=!ok;if(ok)n++;});var s=document.querySelector('.vlist .sstrip');if(s)s.hidden=n===0;}
+document.querySelectorAll('.vchips button').forEach(function(b){b.addEventListener('click',flt)});flt();
+})();</script>"""
+
 def build_videos():
     cards = "".join(vcard(v) for v in VIDEOS)
     vc = {}
     for v in VIDEOS:
         for t in [v["topic"]] + ([v["topic2"]] if v.get("topic2") else []): vc[t] = vc.get(t, 0) + 1
+    sstrip_list = (f'<section class="sstrip" aria-label="핵심만 콕 — 쇼츠"><div class="shead"><h2>▶ 핵심만 콕</h2><span>쇼츠 {len(SHORTS)}개 · 누르면 바로 재생</span>'
+                   f'<button type="button" class="smore" data-l="전체 보기 ({len(SHORTS)})">전체 보기 ({len(SHORTS)})</button></div>'
+                   f'<div class="srow">{"".join(scard(x) for x in SHORTS)}</div></section>') if SHORTS else ""
+    vsech = '<div class="shead vsech"><h2>▶ 풀버전으로 끝까지</h2><span>전체 영상과 핵심 요약까지 한 페이지에서</span></div>\n' if SHORTS else ""
     vchips = (f'<div class="qchips vchips" role="group" aria-label="분류별 보기"><button class="on" data-f="all">전체 <em>{len(VIDEOS)}</em></button>'
               + "".join(f'<button data-f="{k}">{t} <em>{vc[k]}</em></button>' for k, t in TOPICS if vc.get(k)) + '</div>')
     body = f'''<div class="wrap" style="padding-top:36px">
@@ -565,12 +606,13 @@ def build_videos():
 <h1 style="color:var(--green);margin:6px 0 6px">영상으로 보는 Q&amp;A</h1>
 <p class="lead" style="margin:0 0 22px">김태형 세무사가 직접 설명하는 세금 영상입니다. 영상은 촬영 시점의 법령을 기준으로 합니다.</p>
 {vchips}
-<div class="vgrid vall">{cards}</div>
+<div class="vlist">{sstrip_list}</div>
+{vsech}<div class="vgrid vall">{cards}</div>
 <p class="rel-back" style="margin:28px 0 48px"><a href="/qa/">← 세무 Q&amp;A 목록</a> · <a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 채널 바로가기</a></p>
 </div>'''
     vjs = """<script>(function(){var bs=document.querySelectorAll('.vchips button'),cs=document.querySelectorAll('.vall .vcard');function go(f){bs.forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});cs.forEach(function(c){c.hidden=!(f==='all'||(' '+c.dataset.t+' ').indexOf(' '+f+' ')>=0)});}
 bs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.f);history.replaceState(null,'',b.dataset.f==='all'?location.pathname:'#'+b.dataset.f);})});var h=location.hash.slice(1);if(h&&document.querySelector('.vchips button[data-f="'+h+'"]'))go(h);})();</script>"""
-    write("video/index.html", page(f"영상으로 보는 Q&A | {NAME}", "세무회계택 김태형 세무사가 직접 설명하는 세금 영상 모음입니다.", "/video/", body + vjs, "qa"))
+    write("video/index.html", page(f"영상으로 보는 Q&A | {NAME}", "세무회계택 김태형 세무사가 직접 설명하는 세금 영상 모음입니다.", "/video/", body + vjs + (SHORTS_JS if SHORTS else ""), "qa"))
     for v in VIDEOS:
         if not v.get("slug"): continue
         pts = v.get("points") or []  # 2026.11.28 '링크만' 영상(보도자료·개정안·마감 안내처럼 시한형)은 points 없이 lead 한 줄만 — 내용 정리 칸을 뺌
@@ -579,17 +621,20 @@ bs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.f);his
         vcta = v.get("cta") or "본인의 상황에 맞추어 확인이 필요하시면<br>편하게 문의해 주세요."
         more = f'<a class="btn ghost" href="{v["more"][0]}">{v["more"][1]}</a>' if v.get("more") else ""
         url = f'/video/{v["slug"]}/'
+        mine = sorted([x for x in SHORTS if x["k"] == v["k"]], key=lambda x: x["code"])
+        sin = (f'<section class="sstrip sin" aria-label="이 영상의 쇼츠"><div class="shead"><strong class="sh">▶ 핵심만 콕</strong><span>이 영상의 쇼츠 {len(mine)}개</span></div>'
+               f'<div class="srow">{"".join(scard(x, True) for x in mine)}</div></section>\n') if mine else ""
         art = f'''<div class="narrow"><article>
 <p class="crumb"><a href="/">홈</a> › <a href="/qa/">세무 Q&amp;A</a> › <a href="/video/">영상으로 보는 Q&amp;A</a></p>
 <h1>{esc(v["title"])}</h1>
 <p class="meta"><a class="b-t" href="/qa/#{v["topic"]}">{TOPIC_NAME[v["topic"]]}</a>{(' <a class="b-t" href="/qa/#' + v["topic2"] + '">' + TOPIC_NAME[v["topic2"]] + '</a>') if v.get("topic2") else ""} {PERSON} 직접 설명, {v["date"].replace("-", ".")} 유튜브 업로드{(' <span class="kp">(' + v["shot"] + ')</span>') if v.get("shot") else ""}<a class="mlink" href="https://youtu.be/{v["yt"]}" target="_blank" rel="noopener">유튜브에서 보기</a></p>
 <div class="vplayer" data-yt="{v["yt"]}" role="button" tabindex="0" aria-label="영상 재생"><img src="/assets/yt/v{v["k"]}.jpg" alt="영상 썸네일" width="640" height="360"><i></i></div>
-<div class="summary"><p class="label">이 영상의 핵심 요약</p><p>{v["lead"]}</p></div>
+{sin}<div class="summary"><p class="label">이 영상의 핵심 요약</p><p>{v["lead"]}</p></div>
 {vlist}<div class="cta-box"><p>{vcta}</p><div class="btns"><a class="btn kakao" href="/contact/">상담 신청</a>{more}</div></div>
 <p class="rel-back"><a href="/video/">← 영상 목록</a> · <a href="/qa/">세무 Q&amp;A 목록</a></p>
 <p class="fine">영상 촬영 시점의 법령을 기준으로 한 일반적인 세법 정보이며, 개별 사안에 따라 결론이 달라질 수 있습니다. <a href="/disclaimer/">이용 안내 및 면책</a></p>
 </article></div>
-{VPLAYER_JS}'''
+{VPLAYER_JS}{SHORTS_JS if mine else ""}'''
         ld = [{"@type": "VideoObject", "name": v["title"], "description": re.sub("<[^>]+>", "", v["lead"]),
                "thumbnailUrl": f'{SITE}/assets/yt/v{v["k"]}.jpg', "uploadDate": (v["date"] if "T" in v["date"] else v["date"] + "T00:00:00+09:00"),  # 시간대 포함(서치콘솔 동영상 경고, 2026-11-09)
               
