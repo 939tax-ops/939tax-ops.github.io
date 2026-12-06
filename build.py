@@ -505,7 +505,9 @@ def qa_item(p):
 # ---------- 유튜브 영상 연결 (세친구 채널 중 김태형 세무사 단독 촬영분만 — 공동 출연분은 넣지 않음) ----------
 # 순서 = 목록·Q&A 상단 노출 순서(앞 4개). 조회수 기준 정렬은 월 1회 확인해 이 순서를 바꿈. slug가 있는 영상만 요약 페이지를 만들고, 없으면 유튜브로 바로 연결
 # 영상 데이터: content/video/<번호>-<slug>.json 한 편에 파일 하나 (2026.10.11 build.py에서 분리 — 예약 작업이 새 영상 초안을 파일로만 추가하도록)
+#   '링크만' 영상(2026.11.28): points를 []로 두고 lead 한 줄만 — 상세 페이지에 영상 재생·한 줄 설명·상담 버튼만 나옴(목록·검색에는 똑같이 보임). cta 없으면 기본 문구
 #   필수 키: k(편 번호 2자리), yt(유튜브 ID), title(유튜브 제목 그대로), card(목록 카드용 짧은 제목 — 2줄에 맞게 25자 이내, 2026-10-25), date(업로드일 YYYY-MM-DD), topic(세무 Q&A 분류 키 — TOPICS 중 하나: biz·worker·vat·capital-gains·gift·audit·etc), slug, shot, lead, points[[소제목, 설명]...], cta, more[주소, 버튼글자](선택)
+#   topic2(선택, 2026.12.06): 보조 분류 하나 — 영상 목록 분류 버튼에서 두 분류 모두에 보이고 개수에도 들어감
 #   썸네일: assets/yt/v<k>.jpg (640x360)
 def load_videos():
     out = []
@@ -517,6 +519,9 @@ def load_videos():
         if v.get("topic") not in TOPIC_NAME:
             print(f'  [영상 분류 확인 필요] {v.get("k")} {v.get("title","")[:30]} — topic {v.get("topic")!r} → etc')
             v["topic"] = "etc"
+        if v.get("topic2") and (v["topic2"] not in TOPIC_NAME or v["topic2"] == v["topic"]):  # 보조 분류(2026.12.06) — 두 분류에 다 걸치는 편(예: 13편 증여·상속·매매 → 상속·증여세 + 양도소득세)
+            print(f'  [영상 보조 분류 확인 필요] {v.get("k")} topic2 {v.get("topic2")!r} → 무시')
+            v.pop("topic2")
         if len(v.get("card") or v["title"]) > 25:  # 카드 제목은 2줄 고정(2026-10-25) — 넘치면 뒤가 잘리므로 card 키로 짧게
             print(f'  [영상 카드 제목 김 — card 키로 25자 이내로 줄이기] {v.get("k")} {(v.get("card") or v["title"])[:30]}')
     return out
@@ -533,7 +538,7 @@ def v_href(v):
 
 def vcard(v):
     h, t = v_href(v)
-    return (f'<a class="vcard" href="{h}"{t} data-t="{v.get("topic", "etc")}"><span class="vth"><img src="/assets/yt/v{v["k"]}.jpg" alt="" loading="lazy" width="640" height="360"><i></i></span>'
+    return (f'<a class="vcard" href="{h}"{t} data-t="{v.get("topic", "etc")}{(" " + v["topic2"]) if v.get("topic2") else ""}"><span class="vth"><img src="/assets/yt/v{v["k"]}.jpg" alt="" loading="lazy" width="640" height="360"><i></i></span>'
             f'<b>{esc(v.get("card") or v["title"])}</b><span class="vd"><span class="vt">{TOPIC_NAME[v["topic"]]}</span> · {v["date"].replace("-", ".")}</span></a>')
 
 def vstrip():
@@ -551,7 +556,8 @@ VPLAYER_JS = """<script>document.querySelectorAll('.vplayer').forEach(function(e
 def build_videos():
     cards = "".join(vcard(v) for v in VIDEOS)
     vc = {}
-    for v in VIDEOS: vc[v["topic"]] = vc.get(v["topic"], 0) + 1
+    for v in VIDEOS:
+        for t in [v["topic"]] + ([v["topic2"]] if v.get("topic2") else []): vc[t] = vc.get(t, 0) + 1
     vchips = (f'<div class="qchips vchips" role="group" aria-label="분류별 보기"><button class="on" data-f="all">전체 <em>{len(VIDEOS)}</em></button>'
               + "".join(f'<button data-f="{k}">{t} <em>{vc[k]}</em></button>' for k, t in TOPICS if vc.get(k)) + '</div>')
     body = f'''<div class="wrap" style="padding-top:36px">
@@ -562,23 +568,24 @@ def build_videos():
 <div class="vgrid vall">{cards}</div>
 <p class="rel-back" style="margin:28px 0 48px"><a href="/qa/">← 세무 Q&amp;A 목록</a> · <a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 채널 바로가기</a></p>
 </div>'''
-    vjs = """<script>(function(){var bs=document.querySelectorAll('.vchips button'),cs=document.querySelectorAll('.vall .vcard');function go(f){bs.forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});cs.forEach(function(c){c.hidden=!(f==='all'||c.dataset.t===f)});}
+    vjs = """<script>(function(){var bs=document.querySelectorAll('.vchips button'),cs=document.querySelectorAll('.vall .vcard');function go(f){bs.forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});cs.forEach(function(c){c.hidden=!(f==='all'||(' '+c.dataset.t+' ').indexOf(' '+f+' ')>=0)});}
 bs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.f);history.replaceState(null,'',b.dataset.f==='all'?location.pathname:'#'+b.dataset.f);})});var h=location.hash.slice(1);if(h&&document.querySelector('.vchips button[data-f="'+h+'"]'))go(h);})();</script>"""
     write("video/index.html", page(f"영상으로 보는 Q&A | {NAME}", "세무회계택 김태형 세무사가 직접 설명하는 세금 영상 모음입니다.", "/video/", body + vjs, "qa"))
     for v in VIDEOS:
         if not v.get("slug"): continue
-        li = "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in v["points"])
+        pts = v.get("points") or []  # 2026.11.28 '링크만' 영상(보도자료·개정안·마감 안내처럼 시한형)은 points 없이 lead 한 줄만 — 내용 정리 칸을 뺌
+        li = "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in pts)
+        vlist = f'<h2>영상 내용 정리</h2>\n<ol class="vpts">{li}</ol>\n' if pts else ""
+        vcta = v.get("cta") or "본인의 상황에 맞추어 확인이 필요하시면<br>편하게 문의해 주세요."
         more = f'<a class="btn ghost" href="{v["more"][0]}">{v["more"][1]}</a>' if v.get("more") else ""
         url = f'/video/{v["slug"]}/'
         art = f'''<div class="narrow"><article>
 <p class="crumb"><a href="/">홈</a> › <a href="/qa/">세무 Q&amp;A</a> › <a href="/video/">영상으로 보는 Q&amp;A</a></p>
 <h1>{esc(v["title"])}</h1>
-<p class="meta"><a class="b-t" href="/qa/#{v["topic"]}">{TOPIC_NAME[v["topic"]]}</a> {PERSON} 직접 설명, {v["date"].replace("-", ".")} 유튜브 업로드{(' <span class="kp">(' + v["shot"] + ')</span>') if v.get("shot") else ""}<a class="mlink" href="https://youtu.be/{v["yt"]}" target="_blank" rel="noopener">유튜브에서 보기</a></p>
+<p class="meta"><a class="b-t" href="/qa/#{v["topic"]}">{TOPIC_NAME[v["topic"]]}</a>{(' <a class="b-t" href="/qa/#' + v["topic2"] + '">' + TOPIC_NAME[v["topic2"]] + '</a>') if v.get("topic2") else ""} {PERSON} 직접 설명, {v["date"].replace("-", ".")} 유튜브 업로드{(' <span class="kp">(' + v["shot"] + ')</span>') if v.get("shot") else ""}<a class="mlink" href="https://youtu.be/{v["yt"]}" target="_blank" rel="noopener">유튜브에서 보기</a></p>
 <div class="vplayer" data-yt="{v["yt"]}" role="button" tabindex="0" aria-label="영상 재생"><img src="/assets/yt/v{v["k"]}.jpg" alt="영상 썸네일" width="640" height="360"><i></i></div>
 <div class="summary"><p class="label">이 영상의 핵심 요약</p><p>{v["lead"]}</p></div>
-<h2>영상 내용 정리</h2>
-<ol class="vpts">{li}</ol>
-<div class="cta-box"><p>{v["cta"]}</p><div class="btns"><a class="btn kakao" href="/contact/">상담 신청</a>{more}</div></div>
+{vlist}<div class="cta-box"><p>{vcta}</p><div class="btns"><a class="btn kakao" href="/contact/">상담 신청</a>{more}</div></div>
 <p class="rel-back"><a href="/video/">← 영상 목록</a> · <a href="/qa/">세무 Q&amp;A 목록</a></p>
 <p class="fine">영상 촬영 시점의 법령을 기준으로 한 일반적인 세법 정보이며, 개별 사안에 따라 결론이 달라질 수 있습니다. <a href="/disclaimer/">이용 안내 및 면책</a></p>
 </article></div>
@@ -776,8 +783,8 @@ def build_search_index(posts):
     for v in VIDEOS:  # 영상 요약 페이지도 검색에 걸리게(2026.10.11)
         if not v.get("slug"): continue
         items.append({"t": v["title"], "u": f"/video/{v['slug']}/", "c": "영상",
-                      "s": re.sub("<[^>]+>", "", v["lead"]), "h": [a for a, b in v["points"]],
-                      "k": " ".join(b for a, b in v["points"])})
+                      "s": re.sub("<[^>]+>", "", v["lead"]), "h": [a for a, b in (v.get("points") or [])],
+                      "k": " ".join(b for a, b in (v.get("points") or []))})
     for k, t, d in ALL_SERVICES:  # 업무 안내 페이지도 검색에 걸리게(2026.10.14)
         items.append({"t": t + " 안내", "u": f"/services/{k}/", "c": "업무 안내", "s": d, "h": [], "k": SVC_KW.get(k, t)})
     for t, u, c, sm, kw in SEARCH_TOOLS:  # 계산기·수수료 안내도 검색에 걸리게(2026.10.13)
