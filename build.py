@@ -1609,6 +1609,38 @@ def build_feed(posts):
 {items}</channel></rss>
 ''')
 
+def check_js():
+    """빌드 끝에 자바스크립트 문법 검사(2026-12-06) — qa.js 주석 한 줄이 코드를 삼켜 Q&A 목록이 통째로 멈춘 채 올라간 일 재발 방지.
+    루트의 *.js 파일과, 만들어진 페이지 안의 <script> 블록(같은 내용은 한 번만)을 node --check로 본다. node가 없으면 건너뛴다."""
+    import shutil, subprocess, tempfile, hashlib, sys
+    node = shutil.which("node")
+    if not node:
+        print("[JS 검사] node가 없어 건너뜀"); return
+    bad = []
+    def chk(path, label):
+        r = subprocess.run([node, "--check", path], capture_output=True, text=True)
+        if r.returncode: bad.append((label, (r.stderr or r.stdout).strip().splitlines()))
+    for f in sorted(glob.glob(os.path.join(ROOT, "*.js"))): chk(f, os.path.basename(f))
+    seen = {}
+    for f in glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
+        rel = os.path.relpath(f, ROOT)
+        if rel.split(os.sep)[0] in ("_preview", "Claude outputs", "99. 백업", "_삭제대기", "node_modules"): continue
+        for m in re.finditer(r"<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>", open(f, encoding="utf-8").read(), re.S):
+            if "json" in m.group(1) or not m.group(2).strip(): continue
+            h = hashlib.md5(m.group(2).encode()).hexdigest()
+            if h not in seen: seen[h] = (rel, m.group(2))
+    with tempfile.TemporaryDirectory() as td:
+        for i, (h, (rel, code)) in enumerate(seen.items()):
+            t = os.path.join(td, f"s{i}.js"); open(t, "w", encoding="utf-8").write(code); chk(t, rel + " 안 <script>")
+    if bad:
+        print("\n[JS 검사] 문법 오류 " + str(len(bad)) + "건 — 고치기 전에는 커밋·푸시하지 말 것")
+        for label, msg in bad:
+            where = (msg[0].rsplit(":", 1)[-1] + "번째 줄") if msg and msg[0].rsplit(":", 1)[-1].isdigit() else ""
+            err = next((x for x in msg if "Error" in x), msg[-1] if msg else "")
+            print(" -", label, where, "|", err)
+        sys.exit(1)
+    print(f"[JS 검사] 통과 (파일 {len(glob.glob(os.path.join(ROOT, '*.js')))}개 · 페이지 안 스크립트 {len(seen)}종)")
+
 if __name__ == "__main__":
     posts = [parse(f) for f in glob.glob(os.path.join(ROOT, "content", "qa", "*.md"))]
     posts.sort(key=lambda p: (p["date"], p["title"]), reverse=True)
@@ -1617,3 +1649,4 @@ if __name__ == "__main__":
     build_about(); build_location(); build_calc_index(); build_gift_calc(); build_fee_calc(); build_acq_calc(); build_4ins_calc(); build_free_calc(); build_claim_calc(); build_yangdo_calc(); build_cg_calc(); build_deadline_calc(); build_contact(); build_area(); build_disclaimer(); build_404(); build_videos(); build_search_index(posts); build_services(posts); build_fees(); build_privacy()
     build_sitemap(posts); build_feed(posts); build_llms(posts)
     print("built", len(posts), "posts")
+    check_js()
