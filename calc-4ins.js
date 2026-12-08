@@ -62,7 +62,7 @@
   if(!$('fi')) return;
   function num(id){var v=$(id).value.replace(/[^0-9]/g,'').slice(0,11);return v===''?0:Number(v);}
   function comma(n){return Math.round(n).toLocaleString('ko-KR');}
-  function kor(n){ if(!n) return ''; var eok=Math.floor(n/1e8), man=Math.floor((n%1e8)/1e4), s=[]; if(eok) s.push(eok.toLocaleString('ko-KR')+'억'); if(man) s.push(man.toLocaleString('ko-KR')+'만'); return (s.join(' ')||comma(n))+'원'; }
+  function kor(n){ if(!n) return ''; var eok=Math.floor(n/1e8), man=Math.floor((n%1e8)/1e4), won=n%1e4, s=[]; if(eok) s.push(eok.toLocaleString('ko-KR')+'억'); if(man) s.push(man.toLocaleString('ko-KR')+'만'); if(won) s.push(won.toLocaleString('ko-KR')); return s.join(' ')+'원'; }  // 만원 아래 자리도 표시(2026-12-08: 83,333 → '8만원'으로 보이던 문제)
   function fmt(el){ var v=el.value.replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'').slice(0,11); el.value=v?Number(v).toLocaleString('ko-KR'):''; var w=document.querySelector('.won[data-for="'+el.id+'"]'); if(w) w.textContent=v?kor(Number(v)):''; }
   function val(n){var r=document.querySelector('input[name='+n+']:checked');return r?r.value:'';}
   function row(a,b,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+a+'</td><td>'+b+'</td></tr>';}
