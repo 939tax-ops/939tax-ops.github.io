@@ -31,6 +31,7 @@
 - [기장료 계산기](https://tax939.com/calculators/bookkeeping-fee/): 매출액별 수수료 기준표에 따른 월 기장료, 1인 사업자 할인 반영
 
 ## 세무 Q&A
+- [양도소득세는 어떻게 계산하나요? 5단계 계산 순서와 예시](https://tax939.com/qa/capital-gains-tax-calculation-steps/): 양도소득세는 양도차익 → 장기보유특별공제 → 기본공제 250만원 → 기본세율 6~45% → 지방소득세 10% 순서로 계산합니다. 1세대 1주택은 12억원 초과분만 과세되고 장기보유특별공제를 최대 80%까지 받습니다.
 - [3주택이었다가 1채를 팔아 2주택이 되면 일시적 2주택 비과세를 받을 수 있나요?](https://tax939.com/qa/temporary-two-houses-after-three-houses/): 신규 주택을 살 때 이미 2주택이었다면, 1채를 팔아 2주택이 된 뒤 종전 주택을 팔아도 일시적 2주택 비과세가 안 된다는 것이 대법원 판단입니다. 국세청 예규는 양도 당시 기준이라 결론이 다릅니다.
 - [국민연금 사망일시금·유족연금·반환일시금도 상속세 낼 때 상속재산에 넣어야 하나요?](https://tax939.com/qa/national-pension-death-benefit-inheritance/): 국민연금에서 유족이 받는 유족연금·반환일시금·사망일시금은 상속재산에 넣지 않습니다. 고인이 받지 못하고 남긴 노령연금(미지급 급여)만 상속재산에 포함합니다.
 - [따로 사는 부모님도 연말정산 부양가족공제를 받을 수 있나요?](https://tax939.com/qa/parent-dependent-deduction-living-apart/): 부모님이 60세 이상이고 연 소득금액이 100만원 이하면 함께 살지 않아도 1명당 150만원을 기본공제받고, 70세 이상이면 100만원을 더해 250만원입니다. 한 분은 자녀 중 한 사람만 공제받습니다.
@@ -108,6 +109,7 @@
 - [증여세 한도는 얼마인가요? 가족별 공제 금액과 10년 합산](https://tax939.com/qa/gift-tax-limit/): 증여세 한도(증여재산공제)는 10년 합산으로 배우자 6억원, 부모에게 받는 성인 자녀 5천만원(미성년 2천만원), 그 밖의 친족 1천만원입니다. 한도를 넘은 금액에만 10~50% 세율이 붙습니다.
 
 ## 영상으로 보는 Q&A
+- [해외 사는 자녀 증여세, 부모님이 대신 내 주면 될까｜비거주자 증여세 대납 정리](https://tax939.com/video/nonresident-child-gift-tax-parent-payment/)
 - [개인사업자라면 사업자등록과 세금, 이것만은 꼭 알아야 합니다｜업종코드부터 세금일정까지](https://tax939.com/video/sole-proprietor-first-year-tax/)
 - [상속세 0원인 줄 알았는데 상속세가 나오는 이유 (면제한도 10억원 안이라도 신고해야 하는 경우)](https://tax939.com/video/inheritance-under-exemption-why-file/)
 - [상속세 면제한도 10억원, 상속세 아끼려고 미리 증여했다가 오히려 손해인 경우](https://tax939.com/video/inheritance-exemption-limit-prior-gift/)
