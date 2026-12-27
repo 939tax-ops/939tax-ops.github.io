@@ -862,7 +862,7 @@ def build_home(posts):
 <div class="contact-row"><a href="tel:{TEL}"><span>전화</span><b>{TEL}</b></a><a href="#lead"><span>온라인 문의</span><b>상담 신청 →</b></a><a href="{KAKAO}" target="_blank" rel="noopener"><span>카카오톡</span><b>카카오톡채널 - 세무회계택</b></a><a href="mailto:{EMAIL}"><span>이메일</span><b>{EMAIL}</b></a><a href="/location/"><span>오시는 길</span><b>동대문구 왕산로 200 →</b></a></div>
 <p class="note">외근·상담 중에는 통화 연결이 어려울 수 있습니다. 카카오톡 채널이나 이메일로 남겨 주시면 확인 후 연락드리겠습니다.</p>
 </section></div>'''
-    write("index.html", page(f"{NAME} {PERSON} | 서울 동대문구 청량리 세무사",
+    write("index.html", page(f"{NAME} {PERSON} | 청량리·동대문 양도·상속·기장",
                              "서울 동대문구 청량리에 있는 세무회계택 김태형 세무사 사무실입니다. 개인·법인사업자 기장, 종합소득세, 양도소득세, 상속·증여세, 경정청구 등의 세무업무를 수행합니다.",
                              "/", body, "home", [person_ld()]))
 
@@ -913,7 +913,7 @@ def build_home_v2(posts, out="index.html"):
 <p class="h2-sub">이메일 <a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="/location/">오시는 길 (청량리역 4번 출구 도보 1~2분)</a></p>
 <p class="note">외근·상담 중에는 통화 연결이 어려울 수 있습니다. 카카오톡 채널이나 이메일로 남겨 주시면 확인 후 연락드리겠습니다.</p>
 </section></div>'''
-    write(out, page(f"{NAME} {PERSON} | 서울 동대문구 청량리 세무사",
+    write(out, page(f"{NAME} {PERSON} | 청량리·동대문 양도·상속·기장",
                     "서울 동대문구 청량리에 있는 세무회계택 김태형 세무사 사무실입니다. 개인·법인사업자 기장, 종합소득세, 양도소득세, 상속·증여세, 경정청구 등의 세무업무를 수행합니다.",
                     "/", body, "home", [person_ld()]))
 
