@@ -863,7 +863,7 @@ def build_home(posts):
 <p class="note">외근·상담 중에는 통화 연결이 어려울 수 있습니다. 카카오톡 채널이나 이메일로 남겨 주시면 확인 후 연락드리겠습니다.</p>
 </section></div>'''
     write("index.html", page(f"{NAME} {PERSON} | 청량리·동대문 양도·상속·기장",
-                             "서울 동대문구 청량리에 있는 세무회계택 김태형 세무사 사무실입니다. 개인·법인사업자 기장, 종합소득세, 양도소득세, 상속·증여세, 경정청구 등의 세무업무를 수행합니다.",
+                             "청량리역 4번 출구 세무회계택. 양도소득세·상속세·증여세 신고, 경정청구, 개인사업자·법인사업자 기장을 대표 세무사가 직접 진행합니다.",
                              "/", body, "home", [person_ld()]))
 
 def build_home_v2(posts, out="index.html"):
@@ -914,7 +914,7 @@ def build_home_v2(posts, out="index.html"):
 <p class="note">외근·상담 중에는 통화 연결이 어려울 수 있습니다. 카카오톡 채널이나 이메일로 남겨 주시면 확인 후 연락드리겠습니다.</p>
 </section></div>'''
     write(out, page(f"{NAME} {PERSON} | 청량리·동대문 양도·상속·기장",
-                    "서울 동대문구 청량리에 있는 세무회계택 김태형 세무사 사무실입니다. 개인·법인사업자 기장, 종합소득세, 양도소득세, 상속·증여세, 경정청구 등의 세무업무를 수행합니다.",
+                    "청량리역 4번 출구 세무회계택. 양도소득세·상속세·증여세 신고, 경정청구, 개인사업자·법인사업자 기장을 대표 세무사가 직접 진행합니다.",
                     "/", body, "home", [person_ld()]))
 
 
@@ -1547,7 +1547,7 @@ def build_area():
     write("area/dongdaemun/index.html",
           page(f"동대문구 세무사 | 청량리·회기동 세무기장 — {NAME}",
                "서울 동대문구 왕산로 200, 청량리 세무회계택 김태형 세무사. 청량리동·전농동·회기동·제기동 등 동대문구 개인·법인사업자의 세무기장과 세금 신고를 수행합니다. 기장료 공개.",
-               "/area/dongdaemun/", body, "", ld))
+               "/area/dongdaemun/", body, "", ld, extra_head='<meta name="robots" content="max-image-preview:none">'))
 
 def build_fees():
     def sec(t, rows, notes):
