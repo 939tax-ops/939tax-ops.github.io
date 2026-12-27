@@ -89,7 +89,7 @@ HOME_FLOW = [("상담 신청", "전화, 카카오톡, 이메일 또는", "상담
              ("접수 확인", "영업일 기준 1~2일 안에", "대표 세무사가 직접 연락드립니다."),
              ("상황·자료 확인", "현재 상황을 먼저 여쭤보고,", "필요한 자료를 안내해 드립니다."),
              ("상담·업무 진행", "수수료는 기준표에 따라", "미리 안내해 드린 뒤 진행합니다.")]
-HOME_FLOW_HTML = ('<section class="flow3"><h2>상담은 이렇게 진행됩니다</h2><p class="sub">처음 연락부터 업무 진행까지 네 단계입니다.</p><ol>'
+HOME_FLOW_HTML = ('<section class="flow3"><h2 class="sec">상담은 이렇게 진행됩니다</h2><p class="sub">처음 연락부터 업무 진행까지 네 단계입니다.</p><ol>'
                   + "".join(f'<li><span class="dot">{i}</span><b>{a}</b><p><span class="ln">{b}</span><span class="ln">{c}</span></p></li>' for i, (a, b, c) in enumerate(HOME_FLOW, 1))
                   + '</ol></section>')
 def flow_html(title="상담은 이렇게 진행됩니다"):
@@ -866,31 +866,54 @@ def build_home(posts):
                              "청량리역 4번 출구 세무회계택. 양도소득세·상속세·증여세 신고, 경정청구, 개인사업자·법인사업자 기장을 대표 세무사가 직접 진행합니다.",
                              "/", body, "home", [person_ld()]))
 
+
+# 홈 첫 화면 업무 분야 짧은 설명(2026-12-27)
+HOME_SVC_SUB = {"bookkeeping": "매달 장부 작성과 관리", "tax-filing": "부가세, 종합소득세 등", "capital-gains": "팔기 전 검토부터 신고까지",
+                "inheritance-gift": "사전 검토부터 신고까지", "refund-claim": "더 낸 세금 환급 청구", "tax-audit": "소명 자료 준비부터 대응까지"}
+
 def build_home_v2(posts, out="index.html"):
     """홈 구조 개편 시안(2026-10-14): 첫 화면 → 대표 세무사 → 업무 분야 → 수수료 → 진행 → 더 알아보기 → 연락."""
     svc = "".join(f'<a class="card svc" href="/services/{k}/"><b>{t}</b><span>{d}</span></a>' for k, t, d in SERVICES)
     qa3 = "".join(f'<li><a href="/qa/{p["slug"]}/">{esc(p["title"])}</a></li>' for p in posts[:3])
     calcs = "".join(f'<a href="{u}">{n}</a>' for u, n in [("/calculators/amended-return/","경정청구"),("/calculators/gift-tax/","증여세"),("/calculators/capital-gains/","양도소득세"),("/calculators/acquisition-tax/","취득세"),("/calculators/filing-deadline/","신고기한"),("/calculators/four-insurance/","4대보험·실수령액"),("/calculators/freelancer-withholding/","프리랜서 3.3%"),("/calculators/bookkeeping-fee/","기장료")])
     kk_ic = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>'
-    body = f'''<div class="hero hero-c1"><div class="hero-img d" role="img" aria-label="조세법전과 연잎이 담긴 그릇이 놓인 책상"></div><div class="wrap">
-<div class="copy">
-<p class="eyebrow"><span class="rule"></span>서울 동대문구 청량리, {NAME} {PERSON}</p>
-<h1>근거는 정확하게,<br>마음은 편안하게</h1>
-<p>개인·법인사업자 기장, 종합소득세, 양도소득세, <span style="white-space:nowrap">상속·증여세</span>, 경정청구 등의 세무업무를 수행합니다.</p>
-<div class="btns"><a class="btn kakao" href="/contact/">상담 신청</a><a class="btn kk" href="{KAKAO}" target="_blank" rel="noopener">{kk_ic}카카오톡 상담</a><a class="btn ghost" href="/location/">오시는 길</a></div>
+    hsvc = '<nav class="hf-svc sA" aria-label="업무 분야"><div class="h"><b class="t">업무 분야</b><a href="/services/tax-planning/">신고 전 절세상담도 가능합니다</a></div><div class="g">' + "".join(f'<a href="/services/{k}/"><span>{t}<small>{HOME_SVC_SUB[k]}</small></span></a>' for k, t, d in SERVICES) + '</div></nav>'
+    n_calc = sum(1 for x in SEARCH_TOOLS if x[2] == "계산기"); n_vid = sum(1 for v in VIDEOS if v.get("slug"))
+    chips = "".join(f'<button type="button" data-q="{q}"{c}>{q}</button>' for q, c in (("증여세", ""), ("양도세", ""), ("상속세", ""), ("부가세", ""), ("종합소득세", ' class="hf-pc"'), ("기장료", "")))
+    body = f'''<div class="hf hb"><div class="wrap"><div class="hf-top"><div class="hf-l">
+<h1 class="hf-h1">궁금한 세금, 먼저 검색해 보세요</h1>
+<p class="hf-sub"><span class="hf-pc">단어 하나만 넣으셔도 </span>글과 영상, 계산기를 함께 찾아 드립니다.</p>
 </div>
-<div class="hero-img m" aria-hidden="true"></div>
+<div class="hf-arc">
+<a href="/qa/"><b>세무 Q&amp;A</b><em>{len(posts)}<small>편</small></em></a>
+<a href="/video/"><b><i class="hf-pc">영상으로 보는 Q&amp;A</i><i class="hf-mo">영상 Q&amp;A</i></b><em>{n_vid}<small>편</small></em></a>
+<a href="/calculators/"><b>세금 계산기</b><em>{n_calc}<small>개</small></em></a>
+</div>
+<div class="hf-find" data-search><div class="hf-s"><input id="q" type="search" aria-label="세금 검색" placeholder="예: 부모님께 1억 받으면?" autocomplete="off"><button type="button">검색</button></div>
+<p class="hf-ch"><span>자주 찾는 검색어</span>{chips}</p>
+<div class="search-out" aria-live="polite"></div></div>
+</div>
+{hsvc}
+<div class="hf-act"><a class="p" href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 15h6"/></svg><b>상담 신청</b></a>
+<a class="k" href="{KAKAO}" target="_blank" rel="noopener">{kk_ic}<b>카카오톡<i class="hf-pc"> 상담</i></b></a>
+<a class="l" href="/location/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600z"/></svg><b>오시는 길</b></a></div>
+</div></div>
+<script src="/search.js" defer></script>
+<script>(function(){{var a=document.querySelector(".hf-act");if(!a||!window.IntersectionObserver)return;new IntersectionObserver(function(e){{document.body.classList.toggle("act-in",e[0].isIntersecting)}}).observe(a)}})();</script>
+<div class="wrap hb-pts"><div class="hf-pts">
+<div><b>대표 세무사가 직접 진행합니다</b><p>상담부터 신고서 최종 검토까지 맡습니다.</p></div>
+<div><b>수수료를 미리 공개합니다</b><p>1인 사업자 기장료는 월 70,000원부터입니다.</p></div>
+<div><b>기장 거래처는 20% 할인됩니다</b><p>양도·상속·증여세 등 다른 업무에 적용합니다.</p></div>
 </div></div>
 <section class="h2-rep"><div class="wrap h2-rep-in">
 <div class="h2-rep-ph"><img src="/assets/profile-upper.webp" alt="{PERSON}" width="520" height="525" loading="lazy"></div>
 <div class="h2-rep-tx">
 <h2>김태형 <span>세무사</span></h2>
-<p class="h2-rep-q">상담부터 신고서 최종 검토까지 대표 세무사가 직접 진행합니다.<br>법령과 자료를 근거로 먼저 검토하고, 결과를 명확하게 설명드립니다.</p>
+<p class="h2-rep-q">법령과 자료를 근거로 먼저 검토하고, 결과를 명확하게 설명드립니다.</p>
 <dl class="h2-cv"><dt>학력</dt><dd>고려대학교 공과대학 졸업</dd><dt>경력</dt><dd>現 서울시 마을세무사 (중랑구)<br>前 윤택스<br>前 포스코건설</dd><dt>활동</dt><dd class="h2-act"><a class="act" href="{BLOG}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path fill="#fff" d="M13.6 12.4 10.2 7.5H7.4v9h3v-4.9l3.4 4.9h2.8v-9h-3z"/></svg>네이버 블로그 <span>세금 소식·업무 사례</span></a><a class="act" href="{YOUTUBE}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path fill="#fff" d="M10 8.8v6.4l5.5-3.2z"/></svg>유튜브 세무사 세친구 <span>영상으로 보는 세금</span></a></dd></dl>
 <a class="h2-more" href="/about/">소개 자세히 보기 →</a>
 </div></div></section>
-<section class="block alt"><div class="wrap"><h2 class="sec">업무 분야</h2><div class="grid svc-grid h2-svc">{svc}</div>
-<div class="band"><div><b>절세상담</b><span>어느 분야든 신고·거래 전에 먼저 확인해 보면 선택지가 넓어집니다.</span></div><a class="btn primary" href="/services/tax-planning/">자세히 보기</a></div></div></section>
+<section class="block alt hf-flow"><div class="wrap">{HOME_FLOW_HTML}</div></section>
 <div class="wrap"><section class="block">
 <div class="fee-hd"><h2 class="sec">세무 수수료, <span class="kp">먼저 확인해 보세요</span></h2><p class="ab-more"><a href="/fees/">수수료 안내 전체 보기 →</a><span class="lk-sep"> · </span><a href="/calculators/bookkeeping-fee/">매출액으로 기장료 계산해 보기 →</a></p></div>
 <p class="ln">아래는 월 기장료(부가세 별도)이며, <span class="kp">신고 대리·양도·상속·증여</span> 수수료도 <span class="kp">수수료 안내에</span> 모두 공개해 두었습니다.</p>
@@ -900,17 +923,15 @@ def build_home_v2(posts, out="index.html"):
 </section>
 </div>
 <section class="block alt"><div class="wrap"><h2 class="sec">상담 전에 미리 확인해 보세요</h2>
-<div class="h2-search">{SEARCH_BOX.replace("세금 궁금한 점, 단어나 문장으로 편하게 검색해 보세요","단어나 문장으로 검색하면<br>세무 Q&amp;A와 세금 계산기를 함께 찾아 드립니다").replace("예: 증여세 한도 / 부모님께 1억 받으면 세금 내나요?","예: 부가세 신고 기한 / 증여세 계산기 / 부모님께 1억 받으면?")}</div>
 <div class="h2-learn">
 <div class="h2-lc"><p class="h2-k">세무 Q&amp;A</p><b>자주 묻는 세금 질문을 조문 근거와 함께 정리했습니다</b><ul>{qa3}</ul><a class="h2-more" href="/qa/">Q&amp;A 전체 보기 →</a></div>
 <div class="h2-lc"><p class="h2-k">세금 계산기</p><b>조문 기준으로 만든 간편 계산기입니다</b><div class="h2-chips">{calcs}</div><a class="h2-more" href="/calculators/">계산기 전체 보기 →</a></div>
 </div></div></section>
-<div class="wrap">{HOME_FLOW_HTML}</div>
 <div class="wrap"><section class="block h2-cta cta-photo">
 <h2>세금 고민, 먼저 편하게 남겨 주세요</h2>
 <p>신청 확인과 첫 연락은 무료입니다.<br>사안에 따라 비용이 발생할 수도 있는 경우에는 미리 안내해 드립니다.</p>
-<div class="btns"><a class="btn primary" href="/contact/">상담 신청</a><a class="btn kk" href="{KAKAO}" target="_blank" rel="noopener">{kk_ic}카카오톡 상담</a><a class="btn ghost" href="tel:{TEL}">전화 {TEL}</a></div>
-<p class="h2-sub">이메일 <a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="/location/">오시는 길 (청량리역 4번 출구 도보 1~2분)</a></p>
+<div class="btns"><a class="btn primary" href="/contact/">상담 신청</a><a class="btn kk" href="{KAKAO}" target="_blank" rel="noopener">{kk_ic}<span>카카오톡<i class="pc-only"> 상담</i></span></a><a class="btn loc" href="/location/">오시는 길</a><a class="btn ghost" href="tel:{TEL}">전화 {TEL}</a></div>
+<p class="h2-sub">이메일 <a href="mailto:{EMAIL}">{EMAIL}</a><br>청량리역 4번 출구 도보 1~2분</p>
 <p class="note">외근·상담 중에는 통화 연결이 어려울 수 있습니다. 카카오톡 채널이나 이메일로 남겨 주시면 확인 후 연락드리겠습니다.</p>
 </section></div>'''
     write(out, page(f"{NAME} {PERSON} | 청량리·동대문 양도·상속·기장",

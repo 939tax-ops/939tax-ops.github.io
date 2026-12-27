@@ -26,7 +26,7 @@
     if(!(house&&o.exempt)){ if(o.hold<1) sr=house?0.7:0.5; else if(o.hold<2) sr=house?0.6:0.4; }
     var t;
     if(add){ t=basic(b)+b*add; r.rateNote='기본세율 + '+Math.round(add*100)+'%'; if(sr!==null&&b*sr>t){ t=b*sr; r.rateNote='단기 세율 '+Math.round(sr*100)+'% (더 큰 쪽)'; } }
-    else if(sr!==null){ t=b*sr; r.rateNote='단기 세율 '+Math.round(sr*100)+'%'; }
+    else if(sr!==null){ t=b*sr; r.rateNote='단기 세율 '+Math.round(sr*100)+'%'; if(basic(b)>t){ t=basic(b); r.rateNote='기본세율 6~45% (더 큰 쪽)'; } }  // 제104조① 후단: 둘 이상 세율이면 큰 세액
     else { t=basic(b); r.rateNote='기본세율 6~45%'; }
     r.tax=Math.floor(Math.round(t*1000)/1000); r.local=Math.floor(r.tax*0.1); r.total=r.tax+r.local;
     return r;
