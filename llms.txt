@@ -27,7 +27,7 @@
 - [1주택 취득세 계산기](https://tax939.com/calculators/acquisition-tax/): 1주택 취득세·지방교육세·농어촌특별세, 생애최초 감면 반영
 - [신고기한 계산기](https://tax939.com/calculators/filing-deadline/): 양도·증여·상속·취득세 등 신고기한, 주말·공휴일까지 반영
 - [급여 실수령액·4대보험 계산기](https://tax939.com/calculators/four-insurance/): 4대보험·소득세를 뺀 실수령액, 세후 금액으로 세전 급여 역산
-- [프리랜서 3.3% 계산기](https://tax939.com/calculators/freelancer-withholding/): 3.3%를 뗀 실제 지급액, 세후 금액으로 계약 금액 역산
+- [프리랜서 3.3%·2.2% 계산기](https://tax939.com/calculators/freelancer-withholding/): 세금을 뗀 실제 지급액, 세후 금액으로 계약 금액 역산
 - [기장료 계산기](https://tax939.com/calculators/bookkeeping-fee/): 매출액별 수수료 기준표에 따른 월 기장료, 1인 사업자 할인 반영
 
 ## 세무 Q&A

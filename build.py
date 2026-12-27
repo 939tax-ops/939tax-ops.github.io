@@ -800,8 +800,8 @@ SEARCH_TOOLS = [
  ("급여 실수령액·4대보험 계산기", "/calculators/four-insurance/", "계산기",
   "월 급여를 넣으면 4대보험과 소득세를 뺀 실수령액이, 세후 금액을 넣으면 필요한 세전 급여가 산출됩니다.",
   "4대보험 사대보험 실수령액 월급 급여 국민연금 건강보험 고용보험 소득세 원천징수"),
- ("프리랜서 3.3% 계산기", "/calculators/freelancer-withholding/", "계산기",
-  "지급액을 넣으면 3.3%를 뗀 실제 지급액이, 세후 금액을 넣으면 계약해야 할 지급액이 산출됩니다.",
+ ("프리랜서 3.3%·2.2% 계산기", "/calculators/freelancer-withholding/", "계산기",
+  "지급액을 넣으면 3.3%(2027년 지급분부터 2.2%)를 뗀 실제 지급액이, 세후 금액을 넣으면 계약해야 할 지급액이 산출됩니다.",
   "프리랜서 3.3 삼점삼 원천징수 2.2 인적용역 사업소득 지급액"),
  ("오시는 길", "/location/", "안내",
   "청량리역 4번 출구 도보 1~2분, 롯데캐슬SKY-L65 섹션오피스 13층 1313호. 1호선·기차·버스·자차별 사진 안내.",
@@ -900,11 +900,6 @@ def build_home_v2(posts, out="index.html"):
 </div></div>
 <script src="/search.js" defer></script>
 <script>(function(){{var a=document.querySelector(".hf-act");if(!a||!window.IntersectionObserver)return;new IntersectionObserver(function(e){{document.body.classList.toggle("act-in",e[0].isIntersecting)}}).observe(a)}})();</script>
-<div class="wrap hb-pts"><div class="hf-pts">
-<div><b>대표 세무사가 직접 진행합니다</b><p>상담부터 신고서 최종 검토까지 맡습니다.</p></div>
-<div><b>수수료를 미리 공개합니다</b><p>1인 사업자 기장료는 월 70,000원부터입니다.</p></div>
-<div><b>기장 거래처는 20% 할인됩니다</b><p>양도·상속·증여세 등 다른 업무에 적용합니다.</p></div>
-</div></div>
 <section class="h2-rep"><div class="wrap h2-rep-in">
 <div class="h2-rep-ph"><img src="/assets/profile-upper.webp" alt="{PERSON}" width="520" height="525" loading="lazy"></div>
 <div class="h2-rep-tx">
@@ -912,7 +907,12 @@ def build_home_v2(posts, out="index.html"):
 <p class="h2-rep-q">법령과 자료를 근거로 먼저 검토하고, 결과를 명확하게 설명드립니다.</p>
 <dl class="h2-cv"><dt>학력</dt><dd>고려대학교 공과대학 졸업</dd><dt>경력</dt><dd>現 서울시 마을세무사 (중랑구)<br>前 윤택스<br>前 포스코건설</dd><dt>활동</dt><dd class="h2-act"><a class="act" href="{BLOG}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path fill="#fff" d="M13.6 12.4 10.2 7.5H7.4v9h3v-4.9l3.4 4.9h2.8v-9h-3z"/></svg>네이버 블로그 <span>세금 소식·업무 사례</span></a><a class="act" href="{YOUTUBE}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path fill="#fff" d="M10 8.8v6.4l5.5-3.2z"/></svg>유튜브 세무사 세친구 <span>영상으로 보는 세금</span></a></dd></dl>
 <a class="h2-more" href="/about/">소개 자세히 보기 →</a>
-</div></div></section>
+</div></div><div class="wrap hb-pts"><div class="hf-pts">
+<div><b>대표 세무사가 직접 진행합니다</b><p>상담부터 신고서 최종 검토까지 맡습니다.</p></div>
+<div><b>수수료를 미리 공개합니다</b><p>1인 사업자 기장료는 월 70,000원부터입니다.</p></div>
+<div><b>기장 거래처는 20% 할인됩니다</b><p>양도·상속·증여세 등 다른 업무에 적용합니다.</p></div>
+</div></div>
+</section>
 <section class="block alt hf-flow"><div class="wrap">{HOME_FLOW_HTML}</div></section>
 <div class="wrap"><section class="block">
 <div class="fee-hd"><h2 class="sec">세무 수수료, <span class="kp">먼저 확인해 보세요</span></h2><p class="ab-more"><a href="/fees/">수수료 안내 전체 보기 →</a><span class="lk-sep"> · </span><a href="/calculators/bookkeeping-fee/">매출액으로 기장료 계산해 보기 →</a></p></div>
@@ -1135,7 +1135,7 @@ CALCS = [
     ("신고기한", "신고기한 계산기", "양도·증여·상속·취득세 등 신고기한, <span class=\"nw\">주말·공휴일까지</span> 반영", "/calculators/filing-deadline/"),
     # ("가산세", "가산세 계산기", "신고·납부가 늦었을 때 붙는 가산세"),  # 2026-10-20 숨김(준비 중 카드)
     ("원천세·인건비", "급여 실수령액·4대보험 계산기", "4대보험·소득세를 뺀 실수령액, <span class=\"nw\">세후 금액으로</span> 세전 급여 역산", "/calculators/four-insurance/"),
-    ("원천세·인건비", "프리랜서 3.3% 계산기", "3.3%를 뗀 실제 지급액, <span class=\"nw\">세후 금액으로</span> 계약 금액 역산", "/calculators/freelancer-withholding/"),
+    ("원천세·인건비", "프리랜서 3.3%·2.2% 계산기", "세금을 뗀 실제 지급액, <span class=\"nw\">세후 금액으로</span> 계약 금액 역산", "/calculators/freelancer-withholding/"),
     ("기장료", "기장료 계산기", "매출액별 수수료 기준표에 따른 월 기장료, <span class=\"nw\">1인 사업자 할인</span> 반영", "/calculators/bookkeeping-fee/"),
 ]
 
@@ -1194,7 +1194,7 @@ def build_cg_calc():  # 양도소득세 계산기(2026.10.14) — 주택/상가�
            "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": SITE + "/#org"}}]
     write("calculators/capital-gains/index.html",
-          page(f"양도소득세 계산기 2026 (주택·상가·토지) | {NAME}",
+          page(f"양도소득세 계산기 2026·2027 (주택·상가·토지) | {NAME}",
                "주택(1세대 1주택 비과세·과세·다주택 중과)과 상가·토지(비사업용 토지 포함)를 나눠 보유·거주 기간별 예상 양도소득세와 지방소득세를 계산하는 참고용 계산기입니다.",
                "/calculators/capital-gains/", tpl, "calc", ld))
 
@@ -1224,12 +1224,12 @@ def build_4ins_calc():
 
 def build_free_calc():
     tpl = open(os.path.join(ROOT, "_src", "freelancer-withholding-calc.html"), encoding="utf-8").read()
-    ld = [{"@type": "WebApplication", "name": "프리랜서 3.3% 계산기", "url": SITE + "/calculators/freelancer-withholding/",
+    ld = [{"@type": "WebApplication", "name": "프리랜서 3.3%·2.2% 계산기", "url": SITE + "/calculators/freelancer-withholding/",
            "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": SITE + "/#org"}}]
     write("calculators/freelancer-withholding/index.html",
-          page(f"프리랜서 3.3% 계산기 2026 | {NAME}",
-               "지급액을 넣으면 소득세 3%와 지방소득세 0.3%를 뗀 실제 지급액이, 세후 금액을 넣으면 계약해야 할 지급액이 산출됩니다. 2027년 정부안 2.2%도 함께 비교합니다.",
+          page(f"프리랜서 3.3%·2.2% 계산기 (2026·2027년 지급분) | {NAME}",
+               "지급액을 넣으면 3.3%(2027년 지급분부터 2.2%)를 뗀 실제 지급액이, 세후 금액을 넣으면 계약해야 할 지급액이 산출됩니다.",
                "/calculators/freelancer-withholding/", tpl, "calc", ld))
 
 def build_claim_calc():   # 2026.10.22 09편 경정청구 확인 계산기(1차 무료 검토 신청)

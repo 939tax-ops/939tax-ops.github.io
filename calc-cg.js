@@ -1,5 +1,5 @@
-// 양도소득세 간편 계산기 — 2026.10.14 시행 법령 기준
-// 소득세법 제55조①(기본세율), 제95조②(장기보유특별공제 표1·표2), 제103조①(기본공제 250만원),
+// 양도소득세 간편 계산기 — 2026.10.14 시행 법령 + 2027년 양도분(법률 제22151호) 기준. 2028년 이후 양도는 장기보유특별공제·비사업용 토지 세율이 바뀌어 계산하지 않음
+// 소득세법 제55조①(기본세율), 제95조②(장기보유특별공제 표1·표2), 제103조①(기본공제 250만원, 2027년부터 거주 10년·30억원 이하 1세대 1주택 2,500만원),
 // 제104조①2·3호(단기 세율)·8호(비사업용 토지)·⑦(조정대상지역 다주택 중과), 시행령 제156조①(12억원), 제159조의4(표2 거주 2년), 제160조①(12억원 초과분 안분)
 (function(){
   function basic(b){ // 소득세법 제55조①
@@ -21,7 +21,7 @@
     }
     var tg=Math.floor(r.gain*r.ratio);
     r.taxGain=tg; r.lt=Math.floor(tg*r.ltRate);
-    r.income=tg-r.lt; r.base=Math.max(0,r.income-25e5);
+    r.income=tg-r.lt; r.ded=(o.y27&&house&&o.exempt&&o.live>=10&&o.sale<=30e8)?25e6:25e5; r.base=Math.max(0,r.income-r.ded);
     var b=r.base, add=heavy===2?0.2:heavy===3?0.3:nonbiz?0.1:0, sr=null;
     if(!(house&&o.exempt)){ if(o.hold<1) sr=house?0.7:0.5; else if(o.hold<2) sr=house?0.6:0.4; }
     var t;
@@ -46,7 +46,7 @@
     $('houseWrap').hidden=!house; $('landWrap').hidden=house;
     $('heavyWrap').hidden=!house||exempt; $('liveWrap').hidden=!exempt;
     var o={type:house?'house':'land',exempt:exempt,heavy:Number(val('hv')||0),nonbiz:!house&&$('nb').checked,
-      sale:num('sale'),buy:num('buy'),cost:num('cost'),hold:Number($('hold').value),live:Number($('live').value)};
+      sale:num('sale'),buy:num('buy'),cost:num('cost'),hold:Number($('hold').value),live:Number($('live').value),y27:val('yr')==='27'};
     var m=[], consult=false;
     if(o.heavy&&house&&!exempt){ m.push(RED('중과는 조정대상지역에 있는 주택만 해당하고, 중과에서 빠지는 주택도 많습니다. 상담을 권장드립니다.')); consult=true; }
     if(o.nonbiz){ m.push(RED('비사업용 토지 해당 여부는 사용 기간·지목·지역 등으로 판단합니다. 상담을 권장드립니다.')); consult=true; }
@@ -63,7 +63,7 @@
     t+=row('양도차익 <small>(양도가액 − 취득가액 − 필요경비)</small>',comma(r.gain)+'원');
     if(r.ratio<1) t+=row('12억원 초과분 양도차익 <small>(× '+(Math.round(r.ratio*10000)/100)+'%)</small>',comma(r.taxGain)+'원');
     t+=row('장기보유특별공제'+(r.ltRate?' <small>('+r.ltKind+' '+Math.round(r.ltRate*100)+'%)</small>':''),r.lt?'(−) '+comma(r.lt)+'원':'-');
-    t+=row('기본공제','(−) '+comma(Math.min(25e5,r.income))+'원');
+    t+=row('기본공제','(−) '+comma(Math.min(r.ded,r.income))+'원');
     t+=row('과세표준',comma(r.base)+'원','sub');
     t+=row('양도소득세 <small>('+r.rateNote+')</small>',comma(r.tax)+'원');
     t+=row('지방소득세 <small>(10%)</small>',comma(r.local)+'원');
@@ -72,6 +72,8 @@
     if(exempt) m.unshift('비과세 요건 충족 여부는 이 계산기가 판단하지 않습니다 — 요건을 충족한다는 전제의 결과');
     if(house&&!exempt&&!o.heavy) m.push('현재 2주택자 이상이고 양도하려는 주택이 조정대상지역에 있다면 중과세율이 적용될 수 있습니다');
     if(!r.ltRate&&o.hold<3) m.push('보유 3년 미만은 장기보유특별공제가 없습니다');
+    if(r.ded>25e5) m.push('10년 이상 거주한 1세대 1주택 기본공제 2,500만원 적용 <small>(특수관계인에게 파는 경우는 제외, 세부 요건은 확인 필요)</small>');
+    if(o.y27&&o.heavy&&house&&!exempt) m.push('2027년에 파는 일부 주택은 중과세율이 낮아질 수 있으나, 대상 주택이 정해지지 않아 반영하지 않았습니다');
     m.push('같은 해에 다른 부동산도 팔았다면 합산되어 세액이 달라집니다');
     $('msg').innerHTML='<span class="mi">'+m.join('</span><span class="mi">')+'</span>';
   }
@@ -79,6 +81,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('#cg input[type=radio],#cg input[type=checkbox],#cg select'),function(el){el.addEventListener('change',run);});
   Array.prototype.forEach.call(document.querySelectorAll('#cg .quick button'),function(b){b.addEventListener('click',function(){var id=b.parentNode.getAttribute('data-for'),el=$(id);if(b.hasAttribute('data-clear')){el.value='';}else{el.value=String(num(id)+Number(b.getAttribute('data-add')));}fmt(el);run();});});
   function lock(){ var ok=$('agree').checked; $('cgFs').disabled=!ok; $('cgIn').style.opacity=ok?'':'.45'; $('out').style.opacity=ok?'':'.35'; $('lockMsg').hidden=ok; }
+  if(Date.now()>=Date.UTC(2026,11,31,15)){ var y27=document.querySelector('#cg input[name=yr][value="27"]'); if(y27) y27.checked=true; }  // 2027.1.1(한국 시간)부터 기본값 2027년
   $('agree').addEventListener('change',lock);
   $('cgIn').addEventListener('click',function(){ if($('agree').checked) return; var m=$('lockMsg'); m.textContent='↑ 먼저 위 칸에 체크해 주세요. 체크하시면 계산기를 쓸 수 있습니다.'; $('agree').parentNode.scrollIntoView({behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'),block:'center'}); },true);
   lock();

@@ -1654,3 +1654,8 @@ section.block.hf-flow{padding:0 !important}
 .h2-cta.cta-photo{margin-top:52px}
 @media (min-width:761px){.hf-svc .t{display:block}}
 @media (max-width:760px){.h2-cta.cta-photo{margin-top:36px}}
+
+/* 2026-12-28 차별점 3줄을 대표 소개 아래로 */
+.h2-rep .hb-pts .hf-pts{margin:36px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+.h2-rep{padding:44px 0 40px}
+@media (max-width:760px){.h2-rep{padding:32px 0 26px}.h2-rep .hb-pts .hf-pts{margin-top:24px;padding:0;border-top:0;text-align:left}}
