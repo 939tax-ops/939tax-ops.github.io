@@ -573,7 +573,7 @@ def vcard(v):
             f'<b>{esc(v.get("card") or v["title"])}</b><span class="vd"><span class="vt">{TOPIC_NAME[v["topic"]]}</span>{SEP}{v["date"].replace("-", ".")}</span></a>')
 
 def vstrip():
-    return ('<section class="vstrip" aria-label="영상으로 보는 Q&amp;A"><div class="vhead"><h2>영상으로 보는 Q&amp;A</h2><a href="/video/">전체 보기 →</a></div>'
+    return ('<section class="vstrip" aria-label="영상으로 보는 세무 Q&amp;A"><div class="vhead"><h2>영상으로 보는 세무 Q&amp;A</h2><a href="/video/">전체 보기 →</a></div>'
             '<div class="vgrid">' + "".join(vcard(v) for v in VIDEOS) + '</div></section>')
 
 def vbox(v, label="▶ 영상으로 보기"):
@@ -633,8 +633,8 @@ def build_videos():
     vchips = (f'<div class="qchips vchips" role="group" aria-label="분류별 보기"><button class="on" data-f="all">전체 <em>{len(VIDEOS)}</em></button>'
               + "".join(f'<button data-f="{k}">{t} <em>{vc[k]}</em></button>' for k, t in TOPICS if vc.get(k)) + '</div>')
     body = f'''<div class="wrap" style="padding-top:36px">
-<p class="crumb"><a href="/">홈</a> › <a href="/qa/">세무 Q&amp;A</a> › 영상으로 보는 Q&amp;A</p>
-<h1 style="color:var(--green);margin:6px 0 6px">영상으로 보는 Q&amp;A</h1>
+<p class="crumb"><a href="/">홈</a> › <a href="/qa/">세무 Q&amp;A</a> › 영상으로 보는 세무 Q&amp;A</p>
+<h1 style="color:var(--green);margin:6px 0 6px">영상으로 보는 세무 Q&amp;A</h1>
 <p class="lead" style="margin:0 0 22px">김태형 세무사가 직접 설명하는 세금 영상입니다. 영상은 촬영 시점의 법령을 기준으로 합니다.</p>
 {vchips}
 <div class="vlist">{sstrip_list}</div>
@@ -643,7 +643,7 @@ def build_videos():
 </div>'''
     vjs = """<script>(function(){var bs=document.querySelectorAll('.vchips button'),cs=document.querySelectorAll('.vall .vcard');function go(f){bs.forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});cs.forEach(function(c){c.hidden=!(f==='all'||(' '+c.dataset.t+' ').indexOf(' '+f+' ')>=0)});}
 bs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.f);history.replaceState(null,'',b.dataset.f==='all'?location.pathname:'#'+b.dataset.f);})});var h=location.hash.slice(1);if(h&&document.querySelector('.vchips button[data-f="'+h+'"]'))go(h);})();</script>"""
-    write("video/index.html", page(f"영상으로 보는 Q&A | {NAME}", "세무회계택 김태형 세무사가 직접 설명하는 세금 영상 모음입니다.", "/video/", body + vjs + (SHORTS_JS if SHORTS else ""), "qa"))
+    write("video/index.html", page(f"영상으로 보는 세무 Q&A | {NAME}", "세무회계택 김태형 세무사가 직접 설명하는 세금 영상 모음입니다.", "/video/", body + vjs + (SHORTS_JS if SHORTS else ""), "qa"))
     for v in VIDEOS:
         if not v.get("slug"): continue
         pts = v.get("points") or []  # 2026.11.28 '링크만' 영상(보도자료·개정안·마감 안내처럼 시한형)은 points 없이 lead 한 줄만 — 내용 정리 칸을 뺌
@@ -656,7 +656,7 @@ bs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.f);his
         sin = (f'<section class="sstrip sin" aria-label="이 영상의 쇼츠"><div class="shead"><strong class="sh">▶ 핵심만 콕</strong><span>이 영상의 쇼츠 {len(mine)}개</span></div>'
                f'<div class="srow">{"".join(scard(x, True) for x in mine)}</div></section>\n') if mine else ""
         art = f'''<div class="narrow"><article>
-<p class="crumb"><a href="/">홈</a> › <a href="/qa/">세무 Q&amp;A</a> › <a href="/video/">영상으로 보는 Q&amp;A</a></p>
+<p class="crumb"><a href="/">홈</a> › <a href="/qa/">세무 Q&amp;A</a> › <a href="/video/">영상으로 보는 세무 Q&amp;A</a></p>
 {vid_h1(v["title"])}
 <p class="meta"><a class="b-t" href="/qa/#{v["topic"]}">{TOPIC_NAME[v["topic"]]}</a>{(' <a class="b-t" href="/qa/#' + v["topic2"] + '">' + TOPIC_NAME[v["topic2"]] + '</a>') if v.get("topic2") else ""} {PERSON} 직접 설명, {v["date"].replace("-", ".")} 유튜브 업로드{(' <span class="kp">(' + v["shot"] + ')</span>') if v.get("shot") else ""}<a class="mlink" href="https://youtu.be/{v["yt"]}" target="_blank" rel="noopener">유튜브에서 보기</a></p>
 {asof("이 영상은", v["date"], v.get("shot"))}
@@ -1647,7 +1647,7 @@ def build_llms(posts):  # AI 수집기용 사이트 안내 (2026-11-28). 정식 
     L += ["", "## 세금 계산기"] + [f"- [{t}]({SITE}{u}): {strip(d)}" for _, t, d, u in CALCS]
     L += ["", "## 세무 Q&A"] + [f"- [{p['title']}]({SITE}/qa/{p['slug']}/): {p['description']}" for p in posts]
     vids = [v for v in VIDEOS if v.get("slug")]
-    if vids: L += ["", "## 영상으로 보는 Q&A"] + [f"- [{v['title']}]({SITE}/video/{v['slug']}/)" for v in vids]
+    if vids: L += ["", "## 영상으로 보는 세무 Q&A"] + [f"- [{v['title']}]({SITE}/video/{v['slug']}/)" for v in vids]
     L += ["", "## 안내", f"- 게시된 내용은 일반적인 세무 정보이며, 개별 사안은 사실관계에 따라 결론이 달라질 수 있습니다. [이용 안내 및 면책]({SITE}/disclaimer/)"]
     write("llms.txt", "\n".join(L) + "\n")
 
