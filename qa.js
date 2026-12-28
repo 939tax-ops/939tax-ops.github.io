@@ -23,7 +23,7 @@
     var rest = hit.length - (shown + 1);
     more.hidden = rest <= 0;
     if (rest > 0) more.textContent = '글 ' + rest + '개 더 보기';
-    none.hidden = hit.length > 0;
+    none.hidden = hit.length > 0; if (!none.hidden) none.textContent = '이 분류의 글은 준비 중입니다.';
     chips.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-f') === cur); });
     // 영상 줄도 같은 분류로 거르기: 처음엔 폰 2개·PC 4개만, 버튼(▼/▲)으로 펼치고 접기. 없으면 줄 숨김(2026-10-14, 12-06 펼치기 추가)
     // 영상은 보조 분류(topic2)까지 data-t에 공백으로 들어감(2026-12-06)

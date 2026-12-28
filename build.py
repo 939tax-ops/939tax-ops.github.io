@@ -708,7 +708,7 @@ def build_qa_index(posts):
 <div class="qchips" role="group" aria-label="종류별 보기">{chips}</div>
 {vstrip()}
 <div class="qa-feed">{big}<div class="qgrid">{cards}</div></div>
-<p class="qa-none" hidden>이 분류의 글은 준비 중입니다.</p>
+<p class="qa-none" hidden></p>
 <div class="qa-more-wrap"><button class="qa-more" hidden></button></div>
 <div class="blog-band"><div><span class="k">네이버 블로그</span><b>블로그에는 세금 소식을 먼저 올리고 있습니다</b></div><a class="btn ghost" href="{BLOG}" target="_blank" rel="noopener">블로그 전체 글 보기 →</a></div>
 </div>
@@ -1413,7 +1413,7 @@ def build_contact():
 <tr><th>카카오톡</th><td><a href="{KAKAO}" target="_blank" rel="noopener">카카오톡채널 - 세무회계 택</a></td></tr>
 <tr><th>이메일</th><td><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr>
 <tr><th>전화</th><td><a href="tel:{TEL}">{TEL}</a></td></tr>
-<tr><th>주소</th><td>{ADDR1} {ADDR2}<br><a class="more" href="/location/">오시는 길 보기 →</a></td></tr>
+<tr><th>주소</th><td>{ADDR1} {ADDR2}<br><a class="more" href="/location/">오시는 길 보기 →</a> <span class="lk-sep">·</span> <a class="more" href="{NPLACE}" target="_blank" rel="noopener">네이버 지도에서 보기 →</a></td></tr>
 </table>
 <h2 class="sec" style="margin-top:40px">상담 가능 지역</h2>
 <table class="info area">
