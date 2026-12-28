@@ -65,6 +65,15 @@ CTA_TEXT = {
             "본인의 상황에 맞추어 확인해 보고 싶으시면 편하게 문의해 주세요.", []),
 }
 
+def asof(who, d, shot=None):  # 2026-12-28 글·영상 위 기준일 안내 한 줄(지난 글은 고치지 않고 기준일만 알림)
+    if shot:
+        when = shot if shot.endswith("기준") else shot + " 기준"
+    else:
+        y, m, dd = d.split("-")
+        when = f"{y}년 {int(m)}월 {int(dd)}일 기준"
+    return (f'<p class="asof"><span class="ln">{who} {when}입니다.</span> '
+            f'<span class="ln">이후 법이 바뀔 수 있으니 신고 전에 확인하세요.</span></p>')
+
 def cta_box(p):
     g = CTA_BY_SLUG.get(p.get("slug"), CTA_BY_TOPIC.get(topic_of(p), "etc"))
     text, extra = CTA_TEXT[g]
@@ -470,6 +479,7 @@ def build_post(p, posts=()):
 <p class="crumb"><a href="/">홈</a> › <a href="/qa/">세무 Q&amp;A</a> › <a href="/qa/#{topic_of(p)}">{TOPIC_NAME[topic_of(p)]}</a></p>
 {f'<p class="post-type"><span class="b-case">{type_name(p)}</span></p>' if type_name(p) else ""}<h1>{esc(p["title"])}</h1>
 <p class="meta">{PERSON} 작성, {p["date"].replace("-", ".")}{upd}{blog}</p>
+{asof("이 글은", p.get("updated") or p["date"])}
 <div class="summary"><p class="label">핵심 요약</p>{md(p["summary"])}</div>
 {vbox(VBY[VIDEO_OF_POST[p["slug"]]]) if p["slug"] in VIDEO_OF_POST else ""}{toc_html}{body_html}
 {deadline_box(p)}
@@ -628,6 +638,7 @@ bs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.f);his
 <p class="crumb"><a href="/">홈</a> › <a href="/qa/">세무 Q&amp;A</a> › <a href="/video/">영상으로 보는 Q&amp;A</a></p>
 <h1>{esc(v["title"])}</h1>
 <p class="meta"><a class="b-t" href="/qa/#{v["topic"]}">{TOPIC_NAME[v["topic"]]}</a>{(' <a class="b-t" href="/qa/#' + v["topic2"] + '">' + TOPIC_NAME[v["topic2"]] + '</a>') if v.get("topic2") else ""} {PERSON} 직접 설명, {v["date"].replace("-", ".")} 유튜브 업로드{(' <span class="kp">(' + v["shot"] + ')</span>') if v.get("shot") else ""}<a class="mlink" href="https://youtu.be/{v["yt"]}" target="_blank" rel="noopener">유튜브에서 보기</a></p>
+{asof("이 영상은", v["date"], v.get("shot"))}
 <div class="vplayer" data-yt="{v["yt"]}" role="button" tabindex="0" aria-label="영상 재생"><img src="/assets/yt/v{v["k"]}.jpg" alt="영상 썸네일" width="640" height="360"><i></i></div>
 {sin}<div class="summary"><p class="label">이 영상의 핵심 요약</p><p>{v["lead"]}</p></div>
 {vlist}<div class="cta-box"><p>{vcta}</p><div class="btns"><a class="btn kakao" href="/contact/">상담 신청</a>{more}</div></div>
