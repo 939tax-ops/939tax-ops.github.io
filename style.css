@@ -1666,3 +1666,18 @@ section.block.hf-flow{padding:0 !important}
 /* 2026-12-28 글·영상 기준일 안내 */
 .asof{margin:-12px 0 22px;font-size:14.5px;line-height:1.6;color:var(--ink-5)}.asof .ln{display:inline-block}
 @media (max-width:760px){.asof{font-size:14px}.asof .ln{display:block}}
+
+/* 2026-12-28 화면 정리: 구분점 대신 간격, 영상 작은 제목, 옆으로 미는 표 안내, 각진 버튼 통일 */
+.sp{display:inline-block;width:14px}
+footer .f-br{display:inline-block;width:14px}@media (max-width:560px){footer .f-br{display:block;width:auto}}
+article h1 .h1-sub{display:block;margin-top:6px;font-size:.66em;font-weight:600;line-height:1.5;color:var(--ink-3);letter-spacing:-.01em}
+.tw-hint{margin:14px 0 6px;font-size:13.5px;color:var(--ink-5);text-align:right}.tw-hint[hidden]{display:none}.tw-hint+.table-wrap table{margin-top:0}
+.table-wrap.ov{border-right:2px solid var(--green-line)}
+.area-chips span,.area-other a{border-radius:3px}
+@media (max-width:760px){article th,article td{padding:9px 6px;font-size:14.5px}}
+
+/* 2026-12-28 상담 신청 전 확인: 왼쪽 빨간 세로선 상자 대신 양식과 같은 폭의 글 */
+.lf-pre{margin:26px 0 0;font-size:15px;line-height:1.75;color:var(--ink-3)}
+.lf-pre b{display:block;margin-bottom:4px;font-size:16px;color:var(--ink-1)}.lf-pre p{margin:0}
+.lf-pre+form.lead{margin-top:24px}
+@media (max-width:600px){.lf-pre{margin-top:22px;font-size:14.5px}}

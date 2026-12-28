@@ -65,6 +65,26 @@ CTA_TEXT = {
             "본인의 상황에 맞추어 확인해 보고 싶으시면 편하게 문의해 주세요.", []),
 }
 
+SEP = '<span class="sp"> </span>'
+
+def assume_txt(a):  # 2026-12-28 "않습니다을 가정한 금액입니다"처럼 깨지던 문장 정리
+    a = a.strip().rstrip(".")
+    if a.endswith("다"): return a + ". "
+    pre = "예시 금액은 따로 적지 않은 한 "
+    if a.endswith("가정함"): return pre + a[:-1] + "했습니다. "
+    if a.endswith("금액"): return pre + a + "입니다. "
+    return pre + a + "을 가정한 금액입니다. "
+
+def vid_h1(t):  # 영상 제목의 ' | '는 큰 제목 + 작은 제목으로
+    for sep in (" | ", "｜"):
+        if sep in t:
+            a, b = t.split(sep, 1)
+            return f'<h1>{_segs(esc(a.strip()))} <span class="h1-sub">{esc(b.strip())}</span></h1>'
+    m = re.match(r"^(.+?)\s*\(([^()]{8,})\)$", t)
+    if m:
+        return f'<h1>{_segs(esc(m.group(1)))} <span class="h1-sub">{esc(m.group(2))}</span></h1>'
+    return f"<h1>{esc(t)}</h1>"
+
 def asof(who, d, shot=None):  # 2026-12-28 글·영상 위 기준일 안내 한 줄(지난 글은 고치지 않고 기준일만 알림)
     if shot:
         when = shot if shot.endswith("기준") else shot + " 기준"
@@ -217,7 +237,7 @@ def page(title, desc, path, body, active="", ld=None, extra_head=""):
 </head>
 <body class="p-{active}">
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><img src="/assets/logo-h-dark.png" alt="세무회계 택 로고" width="154" height="40"></a>
+<a class="brand" href="/"><img src="/assets/logo-h-dark.png" alt="세무회계택 로고" width="154" height="40"></a>
 <button class="menu-btn" onclick="document.querySelector('.nav').classList.toggle('open')">메뉴</button>
 <nav class="nav">{navh}<a class="cta" href="/contact/">상담 신청</a></nav>
 </div></header>
@@ -226,11 +246,11 @@ def page(title, desc, path, body, active="", ld=None, extra_head=""):
 </main>
 <footer><div class="wrap f-grid">
 <div class="f-info">
-<img src="/assets/logo-h-dark.png" alt="세무회계 택" width="170" height="44">
-<p>세무회계 택 · {PERSON}<span class="f-br"> · </span><span class="f-nw">사업자등록번호 596-42-01252</span></p>
+<img src="/assets/logo-h-dark.png" alt="세무회계택" width="170" height="44">
+<p>{NAME}<span class="sp"> </span>{PERSON}<span class="f-br"> </span><span class="f-nw">사업자등록번호 596-42-01252</span></p>
 <p>{ADDR1} {ADDR2}</p>
-<p>전화 <a href="tel:{TEL}">{TEL}</a> · 팩스 {FAX}<span class="f-br"> · </span><span class="f-nw">이메일 <a href="mailto:{EMAIL}">{EMAIL}</a></span></p>
-<p class="small">{'<a href="/privacy/"><b>개인정보 처리방침</b></a> · ' if LEAD_ENABLED else ''}<a href="/disclaimer/">이용 안내 및 면책</a><span class="f-br"> · </span><span class="f-nw">© {datetime.date.today().year} {NAME}</span></p>
+<p>전화 <a href="tel:{TEL}">{TEL}</a><span class="sp"> </span>팩스 {FAX}<span class="f-br"> </span><span class="f-nw">이메일 <a href="mailto:{EMAIL}">{EMAIL}</a></span></p>
+<p class="small">{'<a href="/privacy/"><b>개인정보 처리방침</b></a><span class="sp"> </span>' if LEAD_ENABLED else ''}<a href="/disclaimer/">이용 안내 및 면책</a><span class="f-br"> </span><span class="f-nw">© {datetime.date.today().year} {NAME}</span></p>
 </div>
 <nav class="f-sns" aria-label="세무회계택 채널">
 <a href="{KAKAO}" target="_blank" rel="noopener"><span class="m"><img src="/assets/sns-kakao.png" alt="" width="40" height="40"></span><span class="t">카카오톡채널 - 세무회계 택</span></a>
@@ -240,6 +260,7 @@ def page(title, desc, path, body, active="", ld=None, extra_head=""):
 </div></footer>
 <nav class="mbar" aria-label="빠른 연락"><a href="tel:{TEL}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>전화</a><a class="k" href="{KAKAO}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오톡</a><a class="p" href="/contact/" data-mlead>상담 신청</a></nav>
 <script>(function(){{var f=document.querySelector("form.lead");if(f){{document.querySelectorAll("[data-mlead]").forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();f.scrollIntoView({{behavior:"smooth",block:"start"}})}})}})}}}})();</script>
+<script>(function(){{function f(){{document.querySelectorAll(".table-wrap").forEach(function(w){{var o=w.scrollWidth>w.clientWidth+4,h=w.previousElementSibling;h=h&&h.className==="tw-hint"?h:null;if(o&&!h){{h=document.createElement("p");h.className="tw-hint";h.textContent="표를 옆으로 밀어서 보세요";w.parentNode.insertBefore(h,w)}}if(h)h.hidden=!o;w.classList.toggle("ov",o)}})}}f();addEventListener("load",f);addEventListener("resize",f)}})();</script>
 </body>
 </html>
 '''
@@ -269,7 +290,7 @@ def asset_ver(text):
 # R3. 본문 문단은 문장 끝에서 <br>로 끊고 class="ln"을 단다 (좁은 화면에서는 br 해제).
 KEEP_PHRASES = ["세무회계택 김태형 세무사", "동대문구·청량리 세무사", "김태형 세무사",
                 "롯데캐슬SKY-L65", "섹션오피스 1313호", "세무회계 택"]
-_KEEP_RE = re.compile("|".join(map(re.escape, KEEP_PHRASES)) + r"|0\d{1,2}-\d{3,4}-\d{4}")
+_KEEP_RE = re.compile("|".join(map(re.escape, KEEP_PHRASES)) + r"|0\d{1,2}-\d{3,4}-\d{4}|\d[\d,]*억 \d[\d,]*[천백]?만원?")
 _SKIP = {"script", "style", "textarea", "select", "option", "title", "svg", "head"}
 # R4. 가운뎃점(·)으로 이은 말은 줄 첫머리에 '·'가 오지 않게 한다.
 #     짧으면(14자 이하) 통째로 묶고, 길면 '·' 앞에서만 끊기지 않게(WORD JOINER) 한다.
@@ -464,7 +485,7 @@ def build_post(p, posts=()):
                  f'<b>이 글의 블로그 원문 보기</b><span class="s">처음 올린 네이버 블로그 글로 이동합니다.</span></a>') if p.get("blog") else ""
     svc = TOPIC_SERVICE.get(tp)
     svc_link = f'<p class="rel-svc"><a href="/services/{svc}/">{dict((k, t) for k, t, _ in ALL_SERVICES)[svc]} 업무 안내 →</a></p>' if svc else ""
-    more_html = f'<div class="post-more">{blog_card}{rel_html}</div>{svc_link}<p class="rel-back"><a href="/qa/">← 세무 Q&amp;A 목록</a> · <a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 전체 글</a></p>' 
+    more_html = f'<div class="post-more">{blog_card}{rel_html}</div>{svc_link}<p class="rel-back"><a href="/qa/">← 세무 Q&amp;A 목록</a><span class="sp"> </span><a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 전체 글</a></p>' 
     # 목차(2026-10-11): 본문 소제목(h2)에 id를 붙이고, 3개 이상이면 요약 아래에 목차 표시
     body_html, _heads = md(body), []
     def _hid(m):
@@ -489,7 +510,7 @@ def build_post(p, posts=()):
 <div class="box author"><img src="/assets/profile.jpg" alt="김태형 세무사" width="84" height="84"><div><p><b>{PERSON}</b> ({NAME} 대표)</p><p style="color:var(--sub);font-size:15px">서울시 마을세무사(중랑구). 개인·법인사업자 기장, 종합소득세, 양도소득세, <span style="white-space:nowrap">상속·증여세</span>, 경정청구 등의 세무업무를 수행합니다.</p></div></div>
 {cta_box(p)}
 {more_html}
-<p class="fine">{p.get("updated", p["date"])} 기준 법령으로 작성한 일반적인 세법 정보이며, 개별 사안에 따라 결론이 달라질 수 있습니다. {"예시 금액은 따로 적지 않은 한 " + esc(p["assume"]) + "을 가정한 금액입니다. " if p.get("assume") else ""}<a href="/disclaimer/">이용 안내 및 면책</a></p>
+<p class="fine">{p.get("updated", p["date"])} 기준 법령으로 작성한 일반적인 세법 정보이며, 개별 사안에 따라 결론이 달라질 수 있습니다. {esc(assume_txt(p["assume"])) if p.get("assume") else ""}<a href="/disclaimer/">이용 안내 및 면책</a></p>
 </article></div>'''
     ld = [{"@type": "Article", "headline": p["title"], "description": p["description"],
            "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
@@ -509,7 +530,7 @@ def build_post(p, posts=()):
 def qa_item(p):
     return (f'<li><a href="/qa/{p["slug"]}/"><span class="t">{esc(p["title"])}</span>'
             f'<span class="s">{esc(p["description"])}</span>'
-            f'<span class="m">{type_name(p) + " · " if type_name(p) else ""}{TOPIC_NAME[topic_of(p)]} · {p["date"]}</span></a></li>')
+            f'<span class="m">{type_name(p) + SEP if type_name(p) else ""}{TOPIC_NAME[topic_of(p)]}{SEP}{p["date"]}</span></a></li>')
 
 
 # ---------- 유튜브 영상 연결 (세친구 채널 중 김태형 세무사 단독 촬영분만 — 공동 출연분은 넣지 않음) ----------
@@ -549,7 +570,7 @@ def v_href(v):
 def vcard(v):
     h, t = v_href(v)
     return (f'<a class="vcard" href="{h}"{t} data-t="{v.get("topic", "etc")}{(" " + v["topic2"]) if v.get("topic2") else ""}"><span class="vth"><img src="/assets/yt/v{v["k"]}.jpg" alt="" loading="lazy" width="640" height="360"><i></i></span>'
-            f'<b>{esc(v.get("card") or v["title"])}</b><span class="vd"><span class="vt">{TOPIC_NAME[v["topic"]]}</span> · {v["date"].replace("-", ".")}</span></a>')
+            f'<b>{esc(v.get("card") or v["title"])}</b><span class="vd"><span class="vt">{TOPIC_NAME[v["topic"]]}</span>{SEP}{v["date"].replace("-", ".")}</span></a>')
 
 def vstrip():
     return ('<section class="vstrip" aria-label="영상으로 보는 Q&amp;A"><div class="vhead"><h2>영상으로 보는 Q&amp;A</h2><a href="/video/">전체 보기 →</a></div>'
@@ -605,7 +626,7 @@ def build_videos():
     vc = {}
     for v in VIDEOS:
         for t in [v["topic"]] + ([v["topic2"]] if v.get("topic2") else []): vc[t] = vc.get(t, 0) + 1
-    sstrip_list = (f'<section class="sstrip" aria-label="핵심만 콕 — 쇼츠"><div class="shead"><h2>▶ 핵심만 콕</h2><span>쇼츠 {len(SHORTS)}개 · 누르면 바로 재생</span>'
+    sstrip_list = (f'<section class="sstrip" aria-label="핵심만 콕 — 쇼츠"><div class="shead"><h2>▶ 핵심만 콕</h2><span>쇼츠 {len(SHORTS)}개, 누르면 바로 재생</span>'
                    f'<button type="button" class="smore" data-l="전체 보기 ({len(SHORTS)})">전체 보기 ({len(SHORTS)})</button></div>'
                    f'<div class="srow">{"".join(scard(x) for x in SHORTS)}</div></section>') if SHORTS else ""
     vsech = '<div class="shead vsech"><h2>▶ 풀버전으로 끝까지</h2><span>전체 영상과 핵심 요약까지 한 페이지에서</span></div>\n' if SHORTS else ""
@@ -618,7 +639,7 @@ def build_videos():
 {vchips}
 <div class="vlist">{sstrip_list}</div>
 {vsech}<div class="vgrid vall">{cards}</div>
-<p class="rel-back" style="margin:28px 0 48px"><a href="/qa/">← 세무 Q&amp;A 목록</a> · <a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 채널 바로가기</a></p>
+<p class="rel-back" style="margin:28px 0 48px"><a href="/qa/">← 세무 Q&amp;A 목록</a><span class="sp"> </span><a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 채널 바로가기</a></p>
 </div>'''
     vjs = """<script>(function(){var bs=document.querySelectorAll('.vchips button'),cs=document.querySelectorAll('.vall .vcard');function go(f){bs.forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});cs.forEach(function(c){c.hidden=!(f==='all'||(' '+c.dataset.t+' ').indexOf(' '+f+' ')>=0)});}
 bs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.f);history.replaceState(null,'',b.dataset.f==='all'?location.pathname:'#'+b.dataset.f);})});var h=location.hash.slice(1);if(h&&document.querySelector('.vchips button[data-f="'+h+'"]'))go(h);})();</script>"""
@@ -636,13 +657,13 @@ bs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.f);his
                f'<div class="srow">{"".join(scard(x, True) for x in mine)}</div></section>\n') if mine else ""
         art = f'''<div class="narrow"><article>
 <p class="crumb"><a href="/">홈</a> › <a href="/qa/">세무 Q&amp;A</a> › <a href="/video/">영상으로 보는 Q&amp;A</a></p>
-<h1>{esc(v["title"])}</h1>
+{vid_h1(v["title"])}
 <p class="meta"><a class="b-t" href="/qa/#{v["topic"]}">{TOPIC_NAME[v["topic"]]}</a>{(' <a class="b-t" href="/qa/#' + v["topic2"] + '">' + TOPIC_NAME[v["topic2"]] + '</a>') if v.get("topic2") else ""} {PERSON} 직접 설명, {v["date"].replace("-", ".")} 유튜브 업로드{(' <span class="kp">(' + v["shot"] + ')</span>') if v.get("shot") else ""}<a class="mlink" href="https://youtu.be/{v["yt"]}" target="_blank" rel="noopener">유튜브에서 보기</a></p>
 {asof("이 영상은", v["date"], v.get("shot"))}
 <div class="vplayer" data-yt="{v["yt"]}" role="button" tabindex="0" aria-label="영상 재생"><img src="/assets/yt/v{v["k"]}.jpg" alt="영상 썸네일" width="640" height="360"><i></i></div>
 {sin}<div class="summary"><p class="label">이 영상의 핵심 요약</p><p>{v["lead"]}</p></div>
 {vlist}<div class="cta-box"><p>{vcta}</p><div class="btns"><a class="btn kakao" href="/contact/">상담 신청</a>{more}</div></div>
-<p class="rel-back"><a href="/video/">← 영상 목록</a> · <a href="/qa/">세무 Q&amp;A 목록</a></p>
+<p class="rel-back"><a href="/video/">← 영상 목록</a><span class="sp"> </span><a href="/qa/">세무 Q&amp;A 목록</a></p>
 <p class="fine">영상 촬영 시점의 법령을 기준으로 한 일반적인 세법 정보이며, 개별 사안에 따라 결론이 달라질 수 있습니다. <a href="/disclaimer/">이용 안내 및 면책</a></p>
 </article></div>
 {VPLAYER_JS}{SHORTS_JS if mine else ""}'''
@@ -817,7 +838,7 @@ SEARCH_TOOLS = [
  ("오시는 길", "/location/", "안내",
   "청량리역 4번 출구 도보 1~2분, 롯데캐슬SKY-L65 섹션오피스 13층 1313호. 1호선·기차·버스·자차별 사진 안내.",
   "오시는길 오는 길 위치 주소 지도 주차 찾아가는 길 청량리역 사무실 방문 길찾기"),
- ("문의하기", "/contact/", "안내",
+ ("상담 신청", "/contact/", "안내",
   "전화·카카오톡·이메일·상담 신청 양식으로 문의하실 수 있습니다.",
   "문의 상담 신청 연락처 전화번호 카톡 카카오톡 이메일 메일 예약 상담 예약"),
  ("사무소 소개", "/about/", "안내",
@@ -926,11 +947,11 @@ def build_home_v2(posts, out="index.html"):
 </section>
 <section class="block alt hf-flow"><div class="wrap">{HOME_FLOW_HTML}</div></section>
 <div class="wrap"><section class="block">
-<div class="fee-hd"><h2 class="sec">세무 수수료, <span class="kp">먼저 확인해 보세요</span></h2><p class="ab-more"><a href="/fees/">수수료 안내 전체 보기 →</a><span class="lk-sep"> · </span><a href="/calculators/bookkeeping-fee/">매출액으로 기장료 계산해 보기 →</a></p></div>
+<div class="fee-hd"><h2 class="sec">세무 수수료, <span class="kp">먼저 확인해 보세요</span></h2><p class="ab-more"><a href="/fees/">수수료 안내 전체 보기 →</a><span class="lk-sep"> </span><a href="/calculators/bookkeeping-fee/">매출액으로 기장료 계산해 보기 →</a></p></div>
 <p class="ln">아래는 월 기장료(부가세 별도)이며, <span class="kp">신고 대리·양도·상속·증여</span> 수수료도 <span class="kp">수수료 안내에</span> 모두 공개해 두었습니다.</p>
 <div class="area-fee"><div><span>개인사업자 (간이과세자)</span><b>70,000원~</b></div><div><span>개인사업자 (일반과세자)</span><b>80,000원~</b></div><div><span>법인사업자</span><b>120,000원~</b></div></div>
 <p class="note" style="margin-top:10px">* 4대보험 근로자가 없는 1인 사업자에 한해 할인가가 적용된 금액입니다. 기장 거래처는 양도·상속·증여 등 기장 외 업무 수수료도 할인됩니다.</p>
-<p class="ab-more m-only" style="margin-top:14px"><a href="/fees/">수수료 안내 전체 보기 →</a><span class="lk-sep"> · </span><a href="/calculators/bookkeeping-fee/">매출액으로 기장료 계산해 보기 →</a></p>
+<p class="ab-more m-only" style="margin-top:14px"><a href="/fees/">수수료 안내 전체 보기 →</a><span class="lk-sep"> </span><a href="/calculators/bookkeeping-fee/">매출액으로 기장료 계산해 보기 →</a></p>
 </section>
 </div>
 <section class="block alt"><div class="wrap"><h2 class="sec">상담 전에 미리 확인해 보세요</h2>
@@ -1086,7 +1107,7 @@ def build_about():
 <dl class="ab-cv">
 <dt>학력</dt><dd>고려대학교 공과대학 졸업</dd>
 <dt>경력</dt><dd>現 서울시 마을세무사 (중랑구)<br>前 윤택스<br>前 포스코건설</dd>
-{(f'<dt>활동</dt><dd><a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그</a> · <a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 세무사 세친구</a></dd>') if AB2 else ""}
+{(f'<dt>활동</dt><dd><a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그</a><span class="sp"> </span><a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 세무사 세친구</a></dd>') if AB2 else ""}
 </dl>
 </div>
 </section>
@@ -1101,7 +1122,7 @@ def build_about():
 {route_html()}
 <img class="loc-map" style="margin:18px 0 14px" src="/assets/map-location.svg" width="1600" height="905" alt="세무회계택 약도 — 청량리역 1호선과 청량리역·롯데백화점 사이, 청량리롯데캐슬 L65" loading="lazy">
 <table class="info">
-<tr><th>지도</th><td><span style="white-space:nowrap"><a href="{nmap}" target="_blank" rel="noopener">네이버 지도</a> · <a href="{kmap}" target="_blank" rel="noopener">카카오맵</a>에서 보기</span></td></tr>
+<tr><th>지도</th><td><span style="white-space:nowrap"><a href="{nmap}" target="_blank" rel="noopener">네이버 지도</a>, <a href="{kmap}" target="_blank" rel="noopener">카카오맵</a>에서 보기</span></td></tr>
 <tr><th>전화</th><td><span class="nw"><a href="tel:{TEL}">{TEL}</a></span> <span class="nw">(팩스 {FAX})</span></td></tr>
 <tr><th>지역</th><td><a href="/area/dongdaemun/">동대문구 세무사 안내 보기 →</a></td></tr>
 </table>
@@ -1117,8 +1138,8 @@ def build_location():
     nmap = NPLACE
     kmap = "https://map.kakao.com/?q=" + up.quote(q)
     body = f'''<div class="wrap" style="padding-top:36px">
-<p class="crumb"><a href="/">홈</a> › <a href="/about/">사무소 소개</a> › 찾아오는 길</p>
-<h1>세무회계택 찾아오는 길</h1>
+<p class="crumb"><a href="/">홈</a> › <a href="/about/">사무소 소개</a> › 오시는 길</p>
+<h1 style="color:var(--green)">오시는 길</h1>
 <p class="lead">청량리역 4번 출구에서 도보 약 1~2분, 롯데캐슬SKY-L65 섹션오피스 13층 1313호입니다.</p>
 <section class="block" id="location">
 <div class="addr-card"><span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></span><div class="ac-t"><b>{NAME} {PERSON}</b><div class="ac-line"><button type="button" class="ac-copy" data-copy="{ADDR1} {ADDR2}">주소 복사</button><span>{ADDR1} {ADDR2}</span></div></div></div>
@@ -1126,7 +1147,7 @@ def build_location():
 {route_html()}
 <img class="loc-map" style="margin:18px 0 14px" src="/assets/map-location.svg" width="1600" height="905" alt="세무회계택 약도 — 청량리역 1호선과 청량리역·롯데백화점 사이, 청량리롯데캐슬 L65" loading="lazy">
 <table class="info">
-<tr><th>지도</th><td><span style="white-space:nowrap"><a href="{nmap}" target="_blank" rel="noopener">네이버 지도</a> · <a href="{kmap}" target="_blank" rel="noopener">카카오맵</a>에서 보기</span></td></tr>
+<tr><th>지도</th><td><span style="white-space:nowrap"><a href="{nmap}" target="_blank" rel="noopener">네이버 지도</a>, <a href="{kmap}" target="_blank" rel="noopener">카카오맵</a>에서 보기</span></td></tr>
 <tr><th>전화</th><td><span class="nw"><a href="tel:{TEL}">{TEL}</a></span> <span class="nw">(팩스 {FAX})</span></td></tr>
 <tr><th>지역</th><td><a href="/area/dongdaemun/">동대문구 세무사 안내 보기 →</a></td></tr>
 </table>
@@ -1293,12 +1314,13 @@ def check_card():
     return f'''<aside class="check-card"><h2>환급·절세 가능 여부 무료 확인</h2>
 <p>돌려받을 세금이나 줄일 수 있는 세금이 있는지<br>먼저 확인해 연락드립니다.</p>
 <ul>{items}</ul>
-<a class="btn primary" href="/contact/#f-lk">무료 확인 신청하기 →</a>
+<a class="btn primary" href="/contact/#f-lc">무료 확인 신청하기 →</a>
 <p class="cc-foot">가능 여부 확인은 최대한 무료로 진행합니다.<br>복잡한 사안은 비용이 발생할 수도 있으며, 미리 안내해 드립니다.</p></aside>'''
 
-def lead_form(pre=None, uid="lf", kind="consult"):
+def lead_form(pre=None, uid="lf", kind="consult", sub=None, foot=None, head=True):
     if not LEAD_ENABLED:
         return ""
+    sub_, foot_ = sub, foot
     chk = kind == "check"
     lst = CHECK_SERVICES if chk else LEAD_SERVICES
     opts = "".join(f'<label class="lf-opt"><input type="radio" name="{uid}-svc" value="{t}"{" checked" if k == pre else ""}><span>{t}</span><i></i></label>' for k, t in lst)
@@ -1309,8 +1331,9 @@ def lead_form(pre=None, uid="lf", kind="consult"):
     ph = "예: 2023년에 직원을 새로 뽑았습니다" if chk else "예: 작년 종합소득세 공제를 빠뜨린 것 같습니다"
     btn = "무료 확인 신청하기 →" if chk else "상담 신청 →"
     foot = "가능 여부 확인은 최대한 무료로 진행합니다.<br>복잡한 사안은 비용이 발생할 수도 있으며, 미리 안내해 드립니다." if chk else "신청 확인과 첫 연락은 무료입니다.<br>사안에 따라 비용이 발생할 수도 있는 경우에는 미리 안내해 드립니다."
+    sub, foot = sub_ or sub, foot_ or foot
     return f'''<form id="f-{uid}" class="lead{" check" if chk else ""}" data-cfg="{data}" novalidate>
-<h2>{title}</h2>
+{f"<h2>{title}</h2>" if head else ""}
 <p class="lf-sub">{sub}</p>
 <div class="lf-opts">{opts}</div>
 <div class="lf-fields">
@@ -1363,35 +1386,31 @@ def build_privacy():
 <table class="info"><tr><th>저장 서비스 제공업체</th><td>Google LLC<br>문의 googlekrsupport<wbr>@google.com</td></tr><tr><th>국가</th><td>미국 등 Google 데이터센터 소재 국가</td></tr><tr><th>시기·방법</th><td>신청 시 인터넷 전송(암호화 통신)</td></tr><tr><th>항목</th><td>위 2번 항목 전부</td></tr><tr><th>목적·기간</th><td>신청 내용 보관 / 위 3번과 같음</td></tr><tr><th>거부</th><td>해외 서버 저장에 동의하지 않으시면 양식 신청은 할 수 없고, 전화·카카오톡으로 문의하실 수 있습니다.</td></tr></table>
 <h2>6. 정보주체의 권리</h2><p>언제든지 본인 정보의 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다. 아래 연락처로 요청하시면 지체 없이 처리합니다.</p>
 <h2>7. 안전성 확보 조치</h2><p>신청 내용은 접근 권한을 대표 세무사로 한정한 계정에 보관하고, 2단계 인증을 사용합니다.</p>
-<h2>8. 개인정보 보호책임자</h2><table class="info"><tr><th>책임자</th><td>{PERSON} (대표 세무사)</td></tr><tr><th>연락처</th><td><a href="tel:{TEL}">{TEL}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></td></tr></table>
-<p class="note" style="margin-top:24px">시행일: 2026년 9월 20일 · 개정: 2026년 10월 23일(경정청구 확인 계산기 항목 추가)</p>
+<h2>8. 개인정보 보호책임자</h2><table class="info"><tr><th>책임자</th><td>{PERSON} (대표 세무사)</td></tr><tr><th>연락처</th><td><a href="tel:{TEL}">{TEL}</a><span class="sp"> </span><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr></table>
+<p class="note" style="margin-top:24px">시행일: 2026년 9월 20일, 개정: 2026년 10월 23일(경정청구 확인 계산기 항목 추가)</p>
 </div>'''
     write("privacy/index.html", page(f"개인정보 처리방침 | {NAME}", "세무회계택 상담 신청 개인정보 처리방침입니다.", "/privacy/", body, "privacy"))
 
 def build_contact():
     if LEAD_ENABLED:
-        form = '<div class="lead-duo">' + lead_form(None, "lc") + lead_form(None, "lk", "check") + '</div>'
+        form = lead_form(None, "lc", sub="분야를 고르고 연락처를 남겨 주세요.<br>환급·절세가 가능한지도 먼저 확인합니다.", head=False,
+                         foot="가능 여부 확인은 최대한 무료로 진행합니다.<br>비용이 드는 사안은 미리 안내해 드립니다.")
     elif FORM_URL:
         form = f'<div class="form-wrap"><iframe src="{FORM_URL}?embedded=true" title="상담 신청" loading="lazy"></iframe></div>'
     else:
         form = '<div class="placeholder">온라인 문의 접수 양식을 준비 중입니다. 그동안은 카카오톡 채널이나 이메일로 남겨 주세요.</div>'
     body = f'''<div class="narrow" style="padding-top:36px">
-<h1 style="color:var(--green);margin:0 0 6px">문의하기</h1>
-<p class="lead" style="margin:0 0 22px">문의를 남겨 주시면 내용을 확인한 뒤 연락드리겠습니다.</p>
-{flow_html()}
-<section class="block search-block" style="padding-top:0">{SEARCH_BOX}</section>
-<h2 class="sec">상담 신청</h2>
-<div class="notice">
-<p><b>남기시기 전에 확인해 주세요</b></p>
-<ul>
-<li>주민등록번호, 계좌번호, 홈택스 비밀번호 같은 정보는 적지 마세요.</li>
-<li>문의 접수만으로 세무대리 계약이 이루어지지 않으며, 접수 내용은 확인 후 순서대로 연락드립니다.</li>
-</ul>
+<h1 style="color:var(--green);margin:0 0 6px">상담 신청</h1>
+<p class="lead" style="margin:0 0 22px">신청해 주시면 영업일 기준 1~2일 안에 대표 세무사가 직접 연락드립니다.</p>
+<div class="lf-pre">
+<b>신청 전에 확인해 주세요</b>
+<p>주민등록번호, 계좌번호, 비밀번호는 적지 마세요.</p>
+<p>접수만으로 세무대리 계약이 되지는 않습니다.</p>
 </div>
 {form}
 <h2 class="sec" style="margin-top:40px">다른 연락 방법</h2>
 <table class="info">
-<tr><th>카카오톡</th><td><a href="{KAKAO}" target="_blank" rel="noopener">카카오톡채널 - 세무회계택</a></td></tr>
+<tr><th>카카오톡</th><td><a href="{KAKAO}" target="_blank" rel="noopener">카카오톡채널 - 세무회계 택</a></td></tr>
 <tr><th>이메일</th><td><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr>
 <tr><th>전화</th><td><a href="tel:{TEL}">{TEL}</a></td></tr>
 <tr><th>주소</th><td>{ADDR1} {ADDR2}<br><a class="more" href="/location/">오시는 길 보기 →</a></td></tr>
@@ -1401,8 +1420,10 @@ def build_contact():
 <tr><th>상담 지역</th><td>{AREA_TEXT} <a class="more" href="/area/dongdaemun/">동대문구 안내 보기 →</a></td></tr>
 <tr><th>방문 상담</th><td>서울 동대문구 청량리 사무소<br>방문 전 미리 연락 부탁드립니다</td></tr>
 </table>
+<div style="margin-top:44px">{flow_html()}</div>
+<section class="block search-block" style="padding-top:0">{SEARCH_BOX}</section>
 </div>'''
-    write("contact/index.html", page(f"문의하기 | {NAME}", "세무회계택 김태형 세무사 상담 신청 페이지입니다. 경정청구, 양도·상속·증여세, 세무기장과 세금 신고대리, 세무조사 대응 등 분야를 고르고 연락처를 남기시면 영업일 기준 1~2일 이내에 연락드립니다.", "/contact/", body, "contact"))
+    write("contact/index.html", page(f"상담 신청 | {NAME}", "세무회계택 김태형 세무사 상담 신청 페이지입니다. 경정청구, 양도·상속·증여세, 세무기장과 세금 신고대리, 세무조사 대응 등 분야를 고르고 연락처를 남기시면 영업일 기준 1~2일 이내에 연락드립니다.", "/contact/", body, "contact"))
 
 def build_disclaimer():
     body = f'''<div class="narrow" style="padding-top:36px">
@@ -1537,7 +1558,7 @@ def build_area():
 아래는 월 기장료입니다(부가세 별도).</p>
 <div class="area-fee"><div><span>개인사업자 (간이과세자)</span><b>70,000원~</b></div><div><span>개인사업자 (일반과세자)</span><b>80,000원~</b></div><div><span>법인사업자</span><b>120,000원~</b></div></div>
 <p class="note" style="margin-top:10px">* 4대보험 근로자가 없는 1인 사업자에 한해 할인가가 적용된 금액입니다.</p>
-<p class="ab-more" style="margin-top:14px"><a href="/calculators/bookkeeping-fee/">매출액으로 기장료 계산해 보기 →</a><span class="lk-sep"> · </span><a href="/fees/">수수료 안내 전체 보기 →</a></p>
+<p class="ab-more" style="margin-top:14px"><a href="/calculators/bookkeeping-fee/">매출액으로 기장료 계산해 보기 →</a><span class="lk-sep"> </span><a href="/fees/">수수료 안내 전체 보기 →</a></p>
 </section></div>
 
 <section class="block alt"><div class="wrap">
@@ -1561,7 +1582,7 @@ def build_area():
 앞으로 GTX-B·C 노선도 청량리역에서 교차할 예정입니다.</p>
 <table class="info">
 <tr><th>주소</th><td>{ADDR1} {ADDR2}</td></tr>
-<tr><th>지도</th><td><span style="white-space:nowrap"><a href="{nmap}" target="_blank" rel="noopener">네이버 지도</a> · <a href="{kmap}" target="_blank" rel="noopener">카카오맵</a>에서 보기</span></td></tr>
+<tr><th>지도</th><td><span style="white-space:nowrap"><a href="{nmap}" target="_blank" rel="noopener">네이버 지도</a>, <a href="{kmap}" target="_blank" rel="noopener">카카오맵</a>에서 보기</span></td></tr>
 <tr><th>전화</th><td><span class="nw"><a href="tel:{TEL}">{TEL}</a></span> <span class="nw">(팩스 {FAX})</span></td></tr>
 <tr><th>이메일</th><td><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr>
 </table>
@@ -1599,7 +1620,7 @@ def build_fees():
 <p class="note c">수수료표는 4대보험 가입 직원이 있는 사업자를 기준으로 작성했습니다. <span class="kp">기장료 기준 금액은</span> <span class="kp">개인 간이과세 월 87,500원</span>, <span class="kp">개인 일반과세 월 100,000원</span>, <span class="kp">법인 월 150,000원</span>입니다.</p></section>
 <p class="fee-foot">위 금액은 기본 수수료이며, 신고 난이도와 상황에 따라 달라질 수 있습니다.<br>업무에 따라 착수 전 착수금이 발생할 수 있습니다.</p>
 {lead_form(None, "lfe")}
-<p class="rel-svc" style="margin:18px 0 48px"><a href="/assets/fee-guide-a4.pdf" target="_blank" rel="noopener">인쇄용 PDF(A4) 내려받기</a><span class="lk-sep"> · </span><a href="/calculators/bookkeeping-fee/">기장료 계산기 →</a><span class="lk-sep"> · </span><a href="/services/bookkeeping/">기장 서비스 안내 →</a></p>
+<p class="rel-svc" style="margin:18px 0 48px"><a href="/assets/fee-guide-a4.pdf" target="_blank" rel="noopener">인쇄용 PDF(A4) 내려받기</a><span class="lk-sep"> </span><a href="/calculators/bookkeeping-fee/">기장료 계산기 →</a><span class="lk-sep"> </span><a href="/services/bookkeeping/">기장 서비스 안내 →</a></p>
 </div>'''
     ld = [{"@type": "WebPage", "name": "세무 수수료 안내", "url": SITE + "/fees/", "about": {"@id": SITE + "/#org"}},
           {"@type": "BreadcrumbList", "itemListElement": [
@@ -1609,7 +1630,7 @@ def build_fees():
 
 def build_sitemap(posts):
     today = datetime.date.today().isoformat()
-    urls = [("/", today), ("/qa/", today), ("/about/", today), ("/location/", today), ("/calculators/", today), ("/calculators/gift-tax/", today), ("/calculators/bookkeeping-fee/", today), ("/calculators/acquisition-tax/", today), ("/calculators/capital-gains/", today), ("/calculators/filing-deadline/", today), ("/calculators/four-insurance/", today), ("/calculators/freelancer-withholding/", today), ("/contact/", today), ("/disclaimer/", today), ("/services/", today), ("/fees/", today)] + ([("/privacy/", today)] if LEAD_ENABLED else []) + [(f"/services/{k}/", today) for k, _, _ in ALL_SERVICES] + ([("/calculators/one-house-capital-gains/", today)] if YANGDO_ENABLED else [])
+    urls = [("/", today), ("/qa/", today), ("/about/", today), ("/location/", today), ("/calculators/", today), ("/calculators/gift-tax/", today), ("/calculators/bookkeeping-fee/", today), ("/calculators/acquisition-tax/", today), ("/calculators/capital-gains/", today), ("/calculators/filing-deadline/", today), ("/calculators/four-insurance/", today), ("/calculators/freelancer-withholding/", today), ("/calculators/amended-return/", today), ("/contact/", today), ("/disclaimer/", today), ("/services/", today), ("/fees/", today)] + ([("/privacy/", today)] if LEAD_ENABLED else []) + [(f"/services/{k}/", today) for k, _, _ in ALL_SERVICES] + ([("/calculators/one-house-capital-gains/", today)] if YANGDO_ENABLED else [])
     urls += [(f"/qa/{p['slug']}/", p.get("updated", p["date"])) for p in posts]
     urls += [("/area/dongdaemun/", today)]
     urls += [("/video/", today)] + [(f'/video/{v["slug"]}/', v["date"]) for v in VIDEOS if v.get("slug")]
