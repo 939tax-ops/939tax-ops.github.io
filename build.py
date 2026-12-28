@@ -909,7 +909,7 @@ def build_home_v2(posts, out="index.html"):
     qa3 = "".join(f'<li><a href="/qa/{p["slug"]}/">{esc(p["title"])}</a></li>' for p in posts[:3])
     calcs = "".join(f'<a href="{u}">{n}</a>' for u, n in [("/calculators/amended-return/","경정청구"),("/calculators/gift-tax/","증여세"),("/calculators/capital-gains/","양도소득세"),("/calculators/acquisition-tax/","취득세"),("/calculators/filing-deadline/","신고기한"),("/calculators/four-insurance/","4대보험·실수령액"),("/calculators/freelancer-withholding/","프리랜서 3.3%"),("/calculators/bookkeeping-fee/","기장료")])
     kk_ic = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>'
-    hsvc = '<nav class="hf-svc sA" aria-label="업무 분야"><div class="h"><b class="t">업무 분야</b><a href="/services/tax-planning/">신고 전 절세상담도 가능합니다</a></div><div class="g">' + "".join(f'<a href="/services/{k}/"><span>{t}<small>{HOME_SVC_SUB[k]}</small></span></a>' for k, t, d in SERVICES) + '</div></nav>'
+    hsvc = '<nav class="hf-svc sA" aria-label="업무 분야"><div class="h"><b class="t">업무 분야</b><a href="/services/tax-planning/">신고 전 절세상담도 가능합니다</a></div><div class="g">' + "".join(f'<a href="/services/{k}/"><span>{t}<small>{HOME_SVC_SUB[k]}</small></span></a>' for k, t, d in SERVICES) + '</div><a class="hf-fee" href="/fees/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8a9.2 9.2 0 1 0 0 18.4a9.2 9.2 0 1 0 0-18.4zM7 9l2.3 7L12 9.5l2.7 6.500L17 9M6.500 12.300h11"/></svg><span>업무별 수수료 보기<small>기장부터 상속·증여까지</small></span></a></nav>'
     n_calc = sum(1 for x in SEARCH_TOOLS if x[2] == "계산기"); n_vid = sum(1 for v in VIDEOS if v.get("slug"))
     chips = "".join(f'<button type="button" data-q="{q}"{c}>{q}</button>' for q, c in (("증여세", ""), ("양도세", ""), ("상속세", ""), ("부가세", ""), ("종합소득세", ' class="hf-pc"'), ("기장료", "")))
     body = f'''<div class="hf hb"><div class="wrap"><div class="hf-top"><div class="hf-l">
@@ -917,9 +917,9 @@ def build_home_v2(posts, out="index.html"):
 <p class="hf-sub"><span class="hf-pc">단어 하나만 넣으셔도 </span>글과 영상, 계산기를 함께 찾아 드립니다.</p>
 </div>
 <div class="hf-arc">
-<a href="/qa/"><b>세무 Q&amp;A</b><em>{len(posts)}<small>편</small></em></a>
+<a href="/qa/"><b><i class="hf-pc">글로 보는 </i>세무 Q&amp;A</b><em>{len(posts)}<small>편</small></em></a>
 <a href="/video/"><b><i class="hf-pc">영상으로 보는 Q&amp;A</i><i class="hf-mo">영상 Q&amp;A</i></b><em>{n_vid}<small>편</small></em></a>
-<a href="/calculators/"><b>세금 계산기</b><em>{n_calc}<small>개</small></em></a>
+<a href="/calculators/"><b><i class="hf-pc">바로 쓰는 </i>세금 계산기</b><em>{n_calc}<small>개</small></em></a>
 </div>
 <div class="hf-find" data-search><div class="hf-s"><input id="q" type="search" aria-label="세금 검색" placeholder="예: 부모님께 1억 받으면?" autocomplete="off"><button type="button">검색</button></div>
 <p class="hf-ch"><span>자주 찾는 검색어</span>{chips}</p>
