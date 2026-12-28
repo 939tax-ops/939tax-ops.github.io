@@ -1681,3 +1681,19 @@ article h1 .h1-sub{display:block;margin-top:6px;font-size:.66em;font-weight:600;
 .lf-pre b{display:block;margin-bottom:4px;font-size:16px;color:var(--ink-1)}.lf-pre p{margin:0}
 .lf-pre+form.lead{margin-top:24px}
 @media (max-width:600px){.lf-pre{margin-top:22px;font-size:14.5px}}
+
+/* 2026-12-28 검색 결과 닫기 줄: 결과를 내려 봐도 머리줄 아래에 붙어 있음 */
+.s-bar{position:sticky;top:68px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:6px 6px 6px 14px;background:#E6EFE9;font-size:15px;color:#14351F}
+.s-bar p{display:flex;min-width:0;margin:0;white-space:pre}
+.s-bar p span{min-width:0;overflow:hidden;text-overflow:ellipsis}  /* 검색어가 길면 검색어만 줄이고 개수는 남김 */
+.s-bar p b{color:inherit;font-weight:700}
+.s-bar p i{font-style:normal}
+@media (max-width:480px){.s-bar p i{display:none}}  /* 휴대폰은 폭이 좁아 '결과 6개'로 짧게 */
+[data-search] .s-bar .s-close{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:0;padding:0 13px;border:1px solid #14351F;border-radius:3px;background:#fff;color:#14351F;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.s-bar .s-close svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media (hover:hover){[data-search] .s-bar .s-close:hover{background:#14351F;color:#fff}}
+@media (max-width:760px){.s-bar{top:60px}}
+.hf.hb{overflow:clip}  /* hidden이면 닫기 줄이 따라오지 못함 */
+@media (max-width:760px) and (prefers-color-scheme:dark){.s-bar{background:#1F3A2A;color:#E8F1EB}[data-search] .s-bar .s-close{background:#14181B;border-color:#8FD3A6;color:#E8F1EB}}
+/* 검색창 안 지우기 ×: 브라우저 기본 파란색 대신 회색 */
+[data-search] input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin-left:8px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5L5 15' stroke='%23808784' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/20px no-repeat}

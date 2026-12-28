@@ -208,9 +208,15 @@
     SYN.forEach(function(g){ var m=g[0].filter(function(k){return flat.indexOf(k)>=0}); if(m.length) groups.push(g[1].concat(m)); });
     return {words:words,groups:groups};
   }
+  function clear(){ out.innerHTML=''; document.body.classList.remove('searching'); }
+  function shut(){ // 검색 결과 닫기(2026-12-28): 결과를 접고 검색창으로 돌아감
+    input.value=''; clear(); var h=document.querySelector('header'), t=box.getBoundingClientRect().top;
+    if(t<(h?h.offsetHeight:0)) window.scrollBy(0,t-(h?h.offsetHeight:0)-16);
+  }
+  function bar(q,n){ return '<div class="s-bar"><p><span>‘'+esc(q)+'’</span><i> 검색</i> 결과'+(n?' <b>'+n+'개</b>':'')+'</p><button type="button" class="s-close" aria-label="검색 결과 닫기">닫기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>'; }
   function run(){
     var q=input.value.trim();
-    if(!q){ out.innerHTML=''; document.body.classList.remove('searching'); return; }
+    if(!q){ clear(); return; }
     document.body.classList.add('searching');
     load(function(){
       var T=terms(q), P=picks(q), near=P.length>0 && P.every(function(h){return h.near}), boost={}, top={};
@@ -229,10 +235,10 @@
         return {d:d,sc:(ok&&(!P.length||bs||sc>=8)?sc:0)+bs,pin:(ok&&strong&&d.c==='계산기'&&(!P.length||top[d.u]||(bs&&/계산/.test(q))))?1:0};
       }).filter(function(x){return x.sc>0}).sort(function(a,b){return (b.pin-a.pin)||(b.sc-a.sc)}).slice(0,6); // 검색어가 계산기 이름·키워드에 직접 걸리면 계산기를 맨 위로(2026.10.15)
       if(!res.length){
-        out.innerHTML='<div class="s-none"><p>아직 이 질문을 다룬 글이 없습니다. 궁금하신 내용을 남겨 주시면 확인 후 연락드리겠습니다.</p><p><a class="btn primary" href="/contact/">문의 남기기</a></p>'+(document.querySelector('.qa-feed')?'<p class="s-back"><button type="button" class="s-reset">← 전체 목록 보기</button></p>':'')+'</div>';
+        out.innerHTML=bar(q,0)+'<div class="s-none"><p>아직 이 질문을 다룬 글이 없습니다. 궁금하신 내용을 남겨 주시면 확인 후 연락드리겠습니다.</p><p><a class="btn primary" href="/contact/">문의 남기기</a></p>'+(document.querySelector('.qa-feed')?'<p class="s-back"><button type="button" class="s-reset">← 전체 목록 보기</button></p>':'')+'</div>';
         return;
       }
-      out.innerHTML=(near?'<p class="s-rel">‘'+esc(q)+'’만 따로 다룬 글은 아직 없어, 관련 있는 안내를 먼저 보여 드립니다.</p>':'')+res.map(function(x){var d=x.d, calc=d.c==='계산기';return '<a class="s-item'+(calc?' s-calc':'')+'" href="'+d.u+'"><span class="s-cat">'+esc(d.c)+'</span><b>'+esc(d.t)+'</b><span class="s-sum">'+esc(d.s)+'</span><span class="s-go">'+(calc?'바로 계산해 보기':'자세히 보기')+'</span></a>'}).join('')+
+      out.innerHTML=bar(q,res.length)+(near?'<p class="s-rel">‘'+esc(q)+'’만 따로 다룬 글은 아직 없어, 관련 있는 안내를 먼저 보여 드립니다.</p>':'')+res.map(function(x){var d=x.d, calc=d.c==='계산기';return '<a class="s-item'+(calc?' s-calc':'')+'" href="'+d.u+'"><span class="s-cat">'+esc(d.c)+'</span><b>'+esc(d.t)+'</b><span class="s-sum">'+esc(d.s)+'</span><span class="s-go">'+(calc?'바로 계산해 보기':'자세히 보기')+'</span></a>'}).join('')+
         '<p class="s-note">본인의 상황에 맞추어 확인이 필요하시면 <a href="/contact/">편하게 문의해 주세요</a>. 확인 후 연락드리겠습니다.</p>'+
         (document.querySelector('.qa-feed')?'<p class="s-back"><button type="button" class="s-reset">← 전체 목록 보기</button></p>':'');
     });
@@ -240,7 +246,8 @@
   window.__searchTerms=terms;
   btn.addEventListener('click',run);
   document.querySelectorAll('[data-q]').forEach(function(b){ b.addEventListener('click',function(){ input.value=b.getAttribute('data-q'); run(); }); });
-  out.addEventListener('click',function(e){ if(e.target.closest('.s-reset')){ input.value=''; out.innerHTML=''; document.body.classList.remove('searching'); input.focus(); } });
-  input.addEventListener('input',function(){ if(!input.value.trim()){ out.innerHTML=''; document.body.classList.remove('searching'); } });
+  out.addEventListener('click',function(e){ if(e.target.closest('.s-close')){ shut(); return; } if(e.target.closest('.s-reset')){ input.value=''; out.innerHTML=''; document.body.classList.remove('searching'); input.focus(); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!e.isComposing&&out.querySelector('.s-close')) shut(); }); // PC: Esc로도 닫기
+  input.addEventListener('input',function(){ if(!input.value.trim()) clear(); });
   input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run();}});
 })();
