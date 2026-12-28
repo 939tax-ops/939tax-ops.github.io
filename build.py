@@ -918,7 +918,7 @@ def build_home_v2(posts, out="index.html"):
 </div>
 <div class="hf-arc">
 <a href="/qa/"><b><i class="hf-pc">글로 보는 </i>세무 Q&amp;A</b><em>{len(posts)}<small>편</small></em></a>
-<a href="/video/"><b><i class="hf-pc">영상으로 보는 Q&amp;A</i><i class="hf-mo">영상 Q&amp;A</i></b><em>{n_vid}<small>편</small></em></a>
+<a href="/video/"><b><i class="hf-pc">영상으로 보는 세무 Q&amp;A</i><i class="hf-mo">영상 Q&amp;A</i></b><em>{n_vid}<small>편</small></em></a>
 <a href="/calculators/"><b><i class="hf-pc">바로 쓰는 </i>세금 계산기</b><em>{n_calc}<small>개</small></em></a>
 </div>
 <div class="hf-find" data-search><div class="hf-s"><input id="q" type="search" aria-label="세금 검색" placeholder="예: 부모님께 1억 받으면?" autocomplete="off"><button type="button">검색</button></div>
