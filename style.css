@@ -1841,3 +1841,5 @@ h1 .h1-sub,h1 .h1-sub .kp{font-weight:500}
 /* 상속세·증여세 페이지: 처음 상담 준비물 한 줄(2026-12-29) */
 .inh-ready .inh-first{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:6px 20px;margin:0;padding:18px 24px;border:1px solid var(--line);border-top-color:var(--ink-1);border-radius:3px}
 @media (max-width:760px){.inh-ready .inh-first{grid-template-columns:1fr;padding:14px 18px}}
+.svc-page .inh-ready .box.fold>summary.label{font-size:17.5px;font-weight:600;line-height:1.5}
+@media (max-width:760px){.svc-page .inh-ready .box.fold>summary.label{font-size:16.5px}}

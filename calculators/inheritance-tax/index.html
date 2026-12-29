@@ -5,14 +5,14 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>상속세 계산기 (배우자·자녀 수로 보는 예상 상속세) | 세무회계택</title>
-<meta name="description" content="배우자와 자녀 수, 상속재산과 빚만 넣으면 상속세가 나올지와 예상 금액 범위를 보여 줍니다. 일괄공제와 배우자 상속공제를 반영한 참고용 계산기입니다.">
+<meta name="description" content="배우자와 자녀 수, 상속재산과 채무만 넣으면 상속세가 나올지와 예상 금액 범위를 보여 줍니다. 일괄공제와 배우자 상속공제를 반영한 참고용 계산기입니다.">
 <link rel="canonical" href="https://tax939.com/calculators/inheritance-tax/">
 <meta name="naver-site-verification" content="e074d43c1aa971b277361693bbff22e6a1cf9253" />
 <meta name="google-site-verification" content="H_CwM250NOvT-HL7Ky2uBmvKYMq18bXleFuTAcapo3k" />
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="세무회계택">
 <meta property="og:title" content="상속세 계산기 (배우자·자녀 수로 보는 예상 상속세) | 세무회계택">
-<meta property="og:description" content="배우자와 자녀 수, 상속재산과 빚만 넣으면 상속세가 나올지와 예상 금액 범위를 보여 줍니다. 일괄공제와 배우자 상속공제를 반영한 참고용 계산기입니다.">
+<meta property="og:description" content="배우자와 자녀 수, 상속재산과 채무만 넣으면 상속세가 나올지와 예상 금액 범위를 보여 줍니다. 일괄공제와 배우자 상속공제를 반영한 참고용 계산기입니다.">
 <meta property="og:url" content="https://tax939.com/calculators/inheritance-tax/">
 <meta property="og:image" content="https://tax939.com/assets/og-logo.png">
 <meta property="og:locale" content="ko_KR">
@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="세무회계택 세무 Q&amp;A" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/style.css?v=2a0a86ee">
+<link rel="stylesheet" href="/style.css?v=32d3f87e">
 <script src="/lead.js?v=841aa73f" defer></script>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AccountingService", "@id": "https://tax939.com/#org", "name": "세무회계택", "alternateName": ["세무회계 택", "세무회계택 김태형 세무사"], "url": "https://tax939.com/", "logo": "https://tax939.com/assets/icon-512.png", "image": "https://tax939.com/assets/profile.jpg", "telephone": "+82-2-6952-6357", "faxNumber": "+82-2-6952-6359", "email": "tax939@naver.com", "address": {"@type": "PostalAddress", "streetAddress": "왕산로 200, 롯데캐슬SKY-L65 섹션오피스 1313호", "addressLocality": "동대문구", "addressRegion": "서울특별시", "addressCountry": "KR"}, "sameAs": ["https://blog.naver.com/tax939", "https://www.youtube.com/@taxfriends3", "https://pf.kakao.com/_TVxdkn", "https://map.naver.com/p/entry/place/2003070557"], "founder": {"@id": "https://tax939.com/about/#person"}}, {"@type": "WebApplication", "name": "상속세 간단 계산기", "url": "https://tax939.com/calculators/inheritance-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": "https://tax939.com/#org"}}]}</script>
@@ -50,8 +50,8 @@
 <div class="won" data-for="est"></div>
 <div class="quick" data-for="est"><button type="button" data-add="10000000">+1천만</button><button type="button" data-add="100000000">+1억</button><button type="button" data-add="1000000000">+10억</button><button type="button" data-clear>지우기</button></div>
 <p class="ld-tip">집은 공시가격이 아니라 시세로 넣어 주세요.</p>
-<p class="c-q ld-q"><span>4</span>빚 <small>대출, 돌려줄 전세보증금 등</small></p>
-<div class="amt"><input type="text" id="debt" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="빚"><em>원</em></div>
+<p class="c-q ld-q"><span>4</span>채무 <small>대출, 돌려줄 전세보증금 등</small></p>
+<div class="amt"><input type="text" id="debt" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="채무"><em>원</em></div>
 <div class="won" data-for="debt"></div>
 <div class="quick" data-for="debt"><button type="button" data-add="10000000">+1천만</button><button type="button" data-add="100000000">+1억</button><button type="button" data-add="1000000000">+10억</button><button type="button" data-clear>지우기</button></div>
 <p class="ld-tip">없으면 비워 두셔도 됩니다.</p>
@@ -100,7 +100,7 @@
 
 <details class="box fold" style="margin-top:16px"><summary class="label">계산 기준</summary>
 <ul>
-<li>과세가액 = 상속재산 - 빚 - 장례비 500만원(⁠영수증이 없어도 빼 주는 금액)</li>
+<li>과세가액 = 상속재산 - 채무 - 장례비 500만원(⁠영수증이 없어도 빼 주는 금액)</li>
 <li>일괄공제 5억원. 기초공제 2억원과 자녀 1명당 5천만원을 더한 금액이 더 크면 그 금액</li>
 <li>법정상속분은 배우자 1.5, 자녀 1의 비율</li>
 <li>세율 10~50%, 기한 안에 신고하면 3% 공제. 과세표준이 50만원 미만이면 상속세가 없습니다.</li>
@@ -112,7 +112,7 @@
 <p class="fine" style="margin-top:28px"><b>면책 고지</b>&nbsp; 이 계산기는 2026년 12월 29일까지 공포된 법령을 기준으로 한 참고용 산출 결과로, 세무 자문이나 실제 신고 세액이 아닙니다. 고르신 조건대로만 계산하며, 개별 <span class="kp">사정·입력</span> <span class="kp">오류·계산기</span> 자체의 오류로 실제 세액과 다를 수 있습니다. 이 결과만을 근거로 한 <span class="kp">판단·신고로</span> 생긴 손해에 대하여는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. <a href="/disclaimer/">전문 보기</a></p>
 <!--제안신고--><details class="fb fb-top" data-cfg="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLSe7TndIZ2Qx9rO_1Eumh5uQlBAxGaGvrXLFDneITC5RKjafqw/formResponse&quot;, &quot;calc&quot;: &quot;entry.1631199236&quot;, &quot;body&quot;: &quot;entry.16688267&quot;, &quot;name&quot;: &quot;상속세 계산기 (배우자·자녀 수로 보는 예상 상속세)&quot;}"><summary>계산기 <span class="kp">제안·오류</span> 신고</summary><form onsubmit="return false"><textarea maxlength="1000" aria-label="제안 또는 오류 내용" placeholder="바뀌었으면 하는 점이나 계산이 이상한 부분을 적어 주세요."></textarea><div class="fb-row"><button type="submit" class="btn">보내기</button><span class="fb-msg" role="status"></span></div><p class="fb-note">계산기 제안이나 오류를 적어 주시면 확인하고 빠르게 수정 반영하겠습니다.<br>감사합니다.</p></form></details>
 </div>
-<script src="/calc-inh.js?v=d680362c" defer></script>
+<script src="/calc-inh.js?v=d29c322a" defer></script>
 <script src="/feedback.js?v=a0e0944e" defer></script>
 </main>
 <footer><div class="wrap f-grid">

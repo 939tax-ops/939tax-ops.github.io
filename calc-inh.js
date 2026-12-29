@@ -30,18 +30,18 @@
     if(o.est&&o.est<1e6){ empty(); show('입력 확인','상속재산은 원 단위로 넣어 주세요. 10억원이면 1,000,000,000입니다.',false); return; }
     if(!o.est||!o.kid){ empty(); show('0원',$('kid').value!==''&&!o.kid?'자녀가 없으면 상속인이 달라집니다. 상담으로 확인하세요.':!o.est?'자녀 수와 상속재산을 넣으면 바로 계산됩니다.':'자녀 수를 넣어 주세요.',false); return; }
     var r=calc(o), h=r.hi;
-    if(!h.pay) show('0원',o.debt>o.est?'빚이 재산보다 많습니다. 상속포기나 한정승인 기한(3개월)부터 확인하세요.':'상속세가 나오지 않을 가능성이 높습니다. 부동산이 있다면 그래도 신고를 검토하세요.',true);
+    if(!h.pay) show('0원',o.debt>o.est?'채무가 재산보다 많습니다. 상속포기나 한정승인 기한(3개월)부터 확인하세요.':'상속세가 나오지 않을 가능성이 높습니다. 부동산이 있다면 그래도 신고를 검토하세요.',true);
     else show((S&&r.lo.pay<h.pay?'최대 ':'약 ')+up(h.pay),S?(r.lo.pay===h.pay?'배우자가 더 많이 받으셔도 이 금액대에서는 공제가 5억원으로 같습니다.':r.lo.pay?'배우자가 얼마나 받는지에 따라 줄어들 수도 있습니다.':'배우자가 얼마나 받는지에 따라 0원이 될 수도 있습니다.'):'배우자가 안 계시면 공제가 5억원으로 줄어듭니다.'.replace('5억원',kor(h.lump)),true);
     $('cmp').innerHTML=S?li(A,'배우자 공제 '+kor(Math.floor(r.lo.s/1e4)*1e4),comma(r.lo.pay)+'원')+li(B,'배우자 공제 5억원',comma(h.pay)+'원',1):li(C,'일괄공제 '+kor(h.lump),comma(h.pay)+'원',1);
     var K=S?[r.lo,h]:[h];
     function row(t,f,m,c){ return '<tr'+(c?' class="total"':'')+'><th scope="row">'+t+'</th>'+K.map(function(k){var n=f(k);return '<td>'+(n?(m?'(-) ':'')+comma(n):'-')+'</td>'}).join('')+'</tr>'; }
     $('th').innerHTML='<tr><th scope="col"></th>'+(S?'<th scope="col">법정상속분</th><th scope="col">5억원 이하</th>':'<th scope="col">자녀만 상속</th>')+'</tr>';
-    $('tb').innerHTML=row('상속재산',function(){return o.est})+row('빚',function(){return o.debt},1)+row('장례비',function(){return Math.min(5e6,Math.max(0,o.est-o.debt))},1)+row('일괄공제',function(k){return k.lump},1)+(S?row('배우자 공제',function(k){return k.s},1):'')+row('과세표준',function(k){return k.base})+row('산출세액',function(k){return k.tax})+row('신고 공제',function(k){return k.cr},1)+row('낼 세금',function(k){return k.pay},0,1);
+    $('tb').innerHTML=row('상속재산',function(){return o.est})+row('채무',function(){return o.debt},1)+row('장례비',function(){return Math.min(5e6,Math.max(0,o.est-o.debt))},1)+row('일괄공제',function(k){return k.lump},1)+(S?row('배우자 공제',function(k){return k.s},1):'')+row('과세표준',function(k){return k.base})+row('산출세액',function(k){return k.tax})+row('신고 공제',function(k){return k.cr},1)+row('낼 세금',function(k){return k.pay},0,1);
     $('ldHow').classList.toggle('n1',!S);
     $('ldHow').hidden=false; LAST={o:o,r:r};
   }
   function memo(){
-    var s='[상속세 간단 계산기]\n배우자 '+(sp()?'있음':'없음')+(num('kid')?', 자녀 '+num('kid')+'명':'')+(num('est')?', 상속재산 '+kor(num('est')):'')+(num('debt')?', 빚 '+kor(num('debt')):'')+'\n';
+    var s='[상속세 간단 계산기]\n배우자 '+(sp()?'있음':'없음')+(num('kid')?', 자녀 '+num('kid')+'명':'')+(num('est')?', 상속재산 '+kor(num('est')):'')+(num('debt')?', 채무 '+kor(num('debt')):'')+'\n';
     if(LAST) s+='예상 상속세: '+(LAST.r.lo&&LAST.r.lo.pay<LAST.r.hi.pay?kor(LAST.r.lo.pay)+' ~ ':'')+kor(LAST.r.hi.pay)+'\n';
     var p=picks(); if(p.length) s+='해당 사항: '+p.join(', ')+'\n'; return s;
   }
