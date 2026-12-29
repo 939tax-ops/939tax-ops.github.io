@@ -57,7 +57,7 @@
   // 자주 찾는 단어 → 먼저 보여 줄 페이지 순서(2026-12-27). 더 긴 단어가 걸리면 짧은 단어는 무시. '='로 시작하면 그 단어만 쳤을 때
   // q=세무 Q&A, v=영상, s=업무 안내, c=계산기
   var BEST=[
-    ['증여,증여세,면제한도,증여공제,비과세증여,가족증여,자녀증여,증여한도','c:gift-tax q:gift-tax-limit v:child-gift-methods s:inheritance-gift q:gift-detection-routes'],
+    ['증여,증여세,면제한도,증여공제,비과세증여,가족증여,자녀증여,증여한도','c:gift-tax q:gift-tax-limit v:child-gift-methods s:gift-tax q:gift-detection-routes'],
     ['현금증여,주식증여,미성년,적금,유기정기금','v:child-gift-methods q:gift-tax-limit c:gift-tax'],
     ['배우자증여,부부증여,부부간','q:gift-tax-limit c:gift-tax'],
     ['축의금,결혼식','q:wedding-gift-money v:family-gift-misconceptions q:marriage-gift-deduction'],
@@ -71,11 +71,11 @@
     ['손주,손자,손녀,할머니,할아버지,조부모,세대생략','q:grandchild-gift-surcharge q:gift-tax-limit c:gift-tax'],
     ['며느리,사위,시부모,=장인,장인어른,장모,형제,남매,친척,삼촌,이모,조카,친구','q:gift-deduction-by-relationship q:gift-tax-limit c:gift-tax'],
     ['가족매매,저가양도,저가매매,가족간매매,직거래','q:family-direct-property-deal v:parent-house-gift-inherit-sale'],
-    ['상속,상속세,상속공제,유산','q:inheritance-tax-exemption-prior-gift q:inheritance-filing-schedule q:inheritance-lump-sum-deduction v:seoul-one-house-inheritance-tax s:inheritance-gift'],
+    ['상속,상속세,상속공제,유산','q:inheritance-tax-exemption-prior-gift q:inheritance-filing-schedule q:inheritance-lump-sum-deduction v:seoul-one-house-inheritance-tax s:inheritance-tax'],
     ['상속세면제,상속세한도,상속면제,일괄공제,상속세공제','q:inheritance-lump-sum-deduction q:inheritance-tax-exemption-prior-gift v:inheritance-exemption-limit-prior-gift v:inheritance-under-exemption-why-file'],
     ['배우자상속,배우자공제','q:spouse-inheritance-deduction-limit q:inheritance-death-order-tax-gap'],
     ['상속세신고,상속신고,사망신고,돌아가,사망,장례','q:inheritance-filing-schedule q:inheritance-lump-sum-deduction q:pre-death-cash-withdrawal q:inheritance-tax-exemption-prior-gift'],
-    ['상속포기,한정승인,상속등기','q:inheritance-filing-schedule s:inheritance-gift'],
+    ['상속포기,한정승인,상속등기','q:inheritance-filing-schedule s:inheritance-tax'],
     ['상속주택,상속받은집,상속받은아파트','q:shared-inherited-house-minor-share q:inherited-property-appraisal-value v:inheritance-zero-tax-appraisal'],
     ['동거주택','q:cohabiting-house-deduction-daughter-in-law v:seoul-one-house-inheritance-tax'],
     ['사전증여,미리증여','q:inheritance-tax-exemption-prior-gift v:inheritance-exemption-limit-prior-gift'],
@@ -160,9 +160,9 @@
   ];
   // 아직 딱 맞는 글이 없는 단어 → 가까운 안내를 보여 주고, 그렇다고 한 줄로 밝힘. 글을 새로 쓰면 여기서 빼고 BEST로 옮길 것
   var NEAR=[
-    ['유류분,유언,유언장,신탁','s:inheritance-gift q:inheritance-filing-schedule /contact/'],
-    ['가업승계,가업상속','s:inheritance-gift s:tax-planning /contact/'],
-    ['부담부증여,부담부','v:parent-house-gift-inherit-sale q:capital-gains-filing-deadline s:inheritance-gift'],
+    ['유류분,유언,유언장,신탁','s:inheritance-tax q:inheritance-filing-schedule /contact/'],
+    ['가업승계,가업상속','s:inheritance-tax s:tax-planning /contact/'],
+    ['부담부증여,부담부','v:parent-house-gift-inherit-sale q:capital-gains-filing-deadline s:gift-tax'],
     ['위자료,재산분할','s:tax-planning s:capital-gains /contact/'],
     ['재개발,재건축,입주권,조합원,분담금','s:capital-gains q:final-one-house-holding-period-reset c:capital-gains'],
     ['공공기관이전,지방이전,혁신도시','s:capital-gains q:temporary-two-houses-after-three-houses c:capital-gains'],

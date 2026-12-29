@@ -26,10 +26,10 @@ TOPICS = [("biz", "사업자 세금"), ("worker", "근로자·프리랜서"), ("
           ("income", "종합소득세"), ("corp", "법인세"), ("payroll", "인건비·4대보험")]
 TOPIC_NAME = dict(TOPICS)
 TOPIC_SERVICE = {"income": "tax-filing", "biz": "tax-filing", "vat": "tax-filing", "corp": "tax-filing", "payroll": "bookkeeping",
-                 "capital-gains": "capital-gains", "gift": "inheritance-gift", "refund": "refund-claim", "audit": "tax-audit"}
+                 "capital-gains": "capital-gains", "gift": "gift-tax", "refund": "refund-claim", "audit": "tax-audit"}
 # 업무 페이지에 노출할 관련 Q&A 세목(업무 → Q&A 방향)
 SERVICE_TOPICS = {"bookkeeping": ["biz", "vat", "corp"], "tax-filing": ["biz", "vat", "income", "corp"],
-                  "capital-gains": ["capital-gains"], "inheritance-gift": ["gift"], "refund-claim": ["refund"],
+                  "capital-gains": ["capital-gains"], "inheritance-tax": ["gift"], "gift-tax": ["gift"], "refund-claim": ["refund"],
                   "tax-audit": ["audit"], "tax-planning": ["capital-gains", "gift"]}
 
 # ---------- Q&A 글 하단 상담 유도(CTA) — 읽는 사람에 따라 갈라 쓴다 ----------
@@ -485,6 +485,7 @@ def build_post(p, posts=()):
     blog_card = (f'<a class="blog-card" href="{esc(p["blog"])}" target="_blank" rel="noopener"><span class="k">네이버 블로그</span>'
                  f'<b>이 글의 블로그 원문 보기</b><span class="s">처음 올린 네이버 블로그 글로 이동합니다.</span></a>') if p.get("blog") else ""
     svc = TOPIC_SERVICE.get(tp)
+    if tp == "gift" and ("상속" in p["title"] or p["slug"].startswith("inherit")): svc = "inheritance-tax"  # 상속세·증여세 페이지 분리(2026-12-29)
     svc_link = f'<p class="rel-svc"><a href="/services/{svc}/">{dict((k, t) for k, t, _ in ALL_SERVICES)[svc]} 업무 안내 →</a></p>' if svc else ""
     more_html = f'<div class="post-more">{blog_card}{rel_html}</div>{svc_link}<p class="rel-back"><a href="/qa/">← 세무 Q&amp;A 목록</a><span class="sp"> </span><a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 전체 글</a></p>' 
     # 목차(2026-10-11): 본문 소제목(h2)에 id를 붙이고, 3개 이상이면 요약 아래에 목차 표시
@@ -561,7 +562,7 @@ def load_videos():
 VIDEOS = load_videos()
 VBY = {v["k"]: v for v in VIDEOS}
 # 업무 분야 페이지에 붙일 관련 영상(영상이 생기면 여기에 추가)
-SERVICE_VIDEO = {"bookkeeping": "04", "tax-filing": "05", "inheritance-gift": "01", "tax-planning": "02"}
+SERVICE_VIDEO = {"bookkeeping": "04", "tax-filing": "05", "tax-planning": "02"}
 VIDEO_OF_POST = {"simplified-taxpayer-tax-invoice": "03", "gift-tax-limit": "01", "input-vat-non-deduction": "05"}
 
 def v_href(v):
@@ -743,12 +744,13 @@ SERVICES = [
     ("bookkeeping", "세무기장", "개인·법인사업자의 장부를 작성하고 매달 세무 이슈를 관리해 드립니다."),
     ("tax-filing", "세금 신고대리", "부가가치세·종합소득세·법인세·원천세 등을 신고해 드립니다."),
     ("capital-gains", "양도소득세", "주택·토지 등을 팔기 전 세액 검토와 매도 후 신고를 해 드립니다."),
-    ("inheritance-gift", "상속·증여세", "상속·증여 전 예상 세액 안내와 발생 후 신고를 해 드립니다."),
+    ("inheritance-tax", "상속세", "예상 상속세 계산과 재산 평가, 상속세 신고를 해 드립니다."),
+    ("gift-tax", "증여세", "증여 전 방법별 세액 비교와 증여세 신고를 해 드립니다."),
     ("refund-claim", "경정청구", "이미 낸 세금에서 빠뜨린 공제·감면을 찾은 후 환급을 청구해 드립니다."),
-    ("tax-audit", "세무조사 대응", "세무조사·소명 요청에 필요한 자료를 준비하고 대응해 드립니다."),
 ]
 PLANNING = ("tax-planning", "절세상담", "신고·거래 전에 선택지별 세금을 미리 비교해 드립니다.")
-ALL_SERVICES = SERVICES + [PLANNING]
+AUDIT = ("tax-audit", "세무조사 대응", "세무조사·소명 요청에 필요한 자료를 준비하고 대응해 드립니다.")  # 소수 업무라 첫 화면에서 빼고 목록 맨 뒤로(2026-12-29 대표님)
+ALL_SERVICES = SERVICES + [PLANNING, AUDIT]
 
 # 서비스별 상세 — 사실 확인이 필요한 수치·기한·조문은 넣지 않음(개별 Q&A 글에서 조문과 함께 다룸)
 SERVICE_DETAIL = {
@@ -769,11 +771,15 @@ SERVICE_DETAIL = {
         "for": ["매도 시기나 방법을 정하기 전이신 분", "비과세가 되는지 확신이 없으신 분", "이미 계약을 마치고 신고를 앞두신 분"],
         "calc": ("/calculators/capital-gains/", "양도소득세 계산기로 먼저 확인해 보기"),
     },
-    "inheritance-gift": {
-        "intro": "증여는 하기 전에 방법별 세액을 비교하고, 상속은 재산 평가부터 신고까지 함께 진행합니다.",
-        "do": ["증여 전 방법·시기별 세액 비교", "증여세 신고", "상속 재산 파악과 평가", "상속세 신고"],
-        "for": ["자녀에게 자금·부동산 증여를 계획하시는 분", "가족이 돌아가신 뒤 상속 절차를 앞두신 분"],
-        "calc": ("/calculators/gift-tax/", "증여세 계산기로 먼저 확인해 보기"),
+    "inheritance-tax": {
+        "intro": "예상 상속세 계산과 재산 평가부터 상속세 신고까지 함께 진행합니다.",
+        "do": ["예상 상속세 계산", "상속 재산 파악과 평가", "상속세 신고"],
+        "for": ["가족이 돌아가신 뒤 상속 절차를 앞두신 분", "상속세가 나올지 미리 확인하고 싶으신 분"],
+    },
+    "gift-tax": {
+        "intro": "증여하기 전에 방법별 세액을 비교하고, 증여세 신고까지 함께 진행합니다.",
+        "do": ["예상 증여세 계산", "증여 전 방법·시기별 세액 비교", "증여세 신고"],
+        "for": ["자녀에게 자금·부동산 증여를 계획하시는 분", "가족에게 이미 재산을 받아 신고를 앞두신 분"],
     },
     "refund-claim": {
         "intro": "이미 신고·납부한 세금 가운데 받지 못한 공제·감면이 있는지 찾아보고, 있으면 돌려받는 절차(경정청구)를 진행합니다.",
@@ -805,7 +811,8 @@ SVC_KW = {
  "bookkeeping": "세무기장 기장 장부 기장료 기장 맡기기 세무사 사무실 개인사업자 법인사업자 매출 매입 정리 월 기장료",
  "tax-filing": "신고대리 세금 신고 대행 부가세 부가가치세 종소세 종합소득세 법인세 원천세 사업장현황신고 면세사업자",
  "capital-gains": "양도세 양도소득세 집 팔 때 주택 매도 상가 토지 1세대 1주택 비과세 다주택 중과 장특 장기보유특별공제",
- "inheritance-gift": "상속세 증여세 상증세 상속 증여 부모님 자녀 재산 물려받기 사전증여 신고",
+ "inheritance-tax": "상속세 상증세 상속 부모님 재산 물려받기 유산 상속재산 상속 신고",
+ "gift-tax": "증여세 상증세 증여 부모님 자녀 재산 물려주기 사전증여 증여 신고",
  "refund-claim": "경정청구 환급 돌려받기 더 낸 세금 잘못 낸 세금 빠뜨린 공제 감면 누락 5년",
  "tax-audit": "세무조사 소명 해명 자료 요청 통지 조세불복 이의신청 심사청구 심판청구 국세청",
  "tax-planning": "절세 절세상담 세금 줄이기 미리 상담 세무 상담 상담료 사전 검토",
@@ -911,7 +918,7 @@ def build_home(posts):
 
 # 홈 첫 화면 업무 분야 짧은 설명(2026-12-27)
 HOME_SVC_SUB = {"bookkeeping": "매달 장부 작성과 관리", "tax-filing": "부가세, 종합소득세 등", "capital-gains": "팔기 전 검토부터 신고까지",
-                "inheritance-gift": "사전 검토부터 신고까지", "refund-claim": "더 낸 세금 환급 청구", "tax-audit": "소명 자료 준비부터 대응까지"}
+                "inheritance-tax": "재산 평가부터 신고까지", "gift-tax": "방법별 비교부터 신고까지", "refund-claim": "더 낸 세금 환급 청구"}
 
 def build_home_v2(posts, out="index.html"):
     """홈 구조 개편 시안(2026-10-14): 첫 화면 → 대표 세무사 → 업무 분야 → 수수료 → 진행 → 더 알아보기 → 연락."""
@@ -937,9 +944,10 @@ def build_home_v2(posts, out="index.html"):
 <div class="search-out" aria-live="polite"></div></div>
 </div>
 {hsvc}
-<div class="hf-act"><a class="p" href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 15h6"/></svg><b>상담 신청</b></a>
+<div class="hf-act act4"><a class="p" href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 15h6"/></svg><b>상담 신청</b></a>
 <a class="k" href="{KAKAO}" target="_blank" rel="noopener">{kk_ic}<b>카카오톡<i class="hf-pc"> 상담</i></b></a>
-<a class="l" href="/location/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600z"/></svg><b>오시는 길</b></a></div>
+<a class="l" href="/location/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600z"/></svg><b>오시는 길</b></a>
+<a class="t" href="tel:{TEL}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.800c1.400 2.800 3.700 5 6.500 6.500l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.4 0 .7-.2 1z"/></svg><b>{TEL}</b></a></div>
 </div></div>
 <script src="/search.js" defer></script>
 <script>(function(){{var a=document.querySelector(".hf-act");if(!a||!window.IntersectionObserver)return;new IntersectionObserver(function(e){{document.body.classList.toggle("act-in",e[0].isIntersecting)}}).observe(a)}})();</script>
@@ -1345,7 +1353,7 @@ LEAD = {"action": "https://docs.google.com/forms/d/e/1FAIpQLSc_2XhlImW6OV6sCAvE4
 LEAD_ENABLED = bool(LEAD["action"]) or bool(os.environ.get("LEAD_PREVIEW"))
 LEAD_SERVICES = [("refund-claim", "경정청구 (낸 세금 환급 검토)"), ("property", "양도·상속·증여세"),
                  ("tax-planning", "절세상담"), ("bookkeeping", "세무기장·신고대리"), ("tax-audit", "세무조사·조세불복"), ("etc", "기타 세무상담")]
-SVC_TO_LEAD = {"bookkeeping": "bookkeeping", "tax-filing": "bookkeeping", "capital-gains": "property", "inheritance-gift": "property",
+SVC_TO_LEAD = {"bookkeeping": "bookkeeping", "tax-filing": "bookkeeping", "capital-gains": "property", "inheritance-tax": "property", "gift-tax": "property",
                "refund-claim": "refund-claim", "tax-audit": "tax-audit", "tax-planning": "tax-planning"}
 PRIVACY_KEEP = "상담 종료 후 1년"
 
@@ -1498,15 +1506,16 @@ SVC_PRICE = {
     "bookkeeping": '월 70,000원~ <small>(1인 사업자 할인 적용, 부가세 별도)</small>',
     "tax-filing": '<span class="kp">부가가치세 150,000원~</span>, <span class="kp">종합소득세 200,000원~</span> <small>(부가세 별도)</small>',
     "capital-gains": '500,000원~ <small>(양도가액 5억원 초과분 0.1% 추가, 부가세 별도)</small>',
-    "inheritance-gift": '<span class="kp">증여세 300,000원~</span>, <span class="kp">상속세 2,000,000원~</span> <small>(간단 신고 기준, 부가세 별도)</small>',
+    "inheritance-tax": '2,000,000원~ <small>(간단 신고 기준, 부가세 별도)</small>',
+    "gift-tax": '300,000원~ <small>(증여가액 3억원 초과분 0.1% 추가, 부가세 별도)</small>',
     "refund-claim": '환급 가능 여부 확인은 최대한 무료로 진행합니다',
     "tax-audit": '<span class="kp">세무조사 대응 1,500,000원~</span>, <span class="kp">불복 감액세액의 20%~</span> <small>(부가세 별도)</small>',
     "tax-planning": '상담 30분 100,000원~ <small>(사전 서류 검토 200,000원~, 부가세 별도)</small>',
 }
 
-# 상속·증여세 페이지: 고민별 입구와 상담 전 준비물(2026-12-29). 답은 이미 올린 글과 영상 내용만 씀
+# 상속세·증여세 페이지: 고민별 입구와 상담 전 준비물(2026-12-29, 같은 날 두 페이지로 나눔). 답은 이미 올린 글과 영상 내용만 씀
 INH_ASK = [
-    ("상속세가 나올지 궁금합니다", "배우자와 자녀가 있으면 10억원, 자녀만 있으면 5억원까지는 보통 상속세가 나오지 않습니다. 미리 증여한 재산이 있으면 달라질 수도 있습니다.",
+    ("상속세가 나올지 궁금합니다", "배우자와 자녀가 있으면 10억원, 자녀만 있으면 5억원까지는 보통 상속세가 없습니다. 미리 증여한 재산이 있으면 달라질 수도 있습니다.",
      [("계산", "상속세 간단 계산기", "/calculators/inheritance-tax/"), ("영상", "서울 집 한 채도 상속세 대상입니다", "/video/seoul-one-house-inheritance-tax/"), ("글", "상속세 일괄공제는 얼마인가요?", "/qa/inheritance-lump-sum-deduction/")]),
     ("상속세가 0원인데 신고해야 하나요?", "집이나 땅을 받으셨다면 신고를 검토하시는 게 좋습니다. 상속 때 평가한 가격이 나중에 팔 때 취득가액이 되기 때문입니다.",
      [("영상", "상속세 0원이어도 신고하는 이유", "/video/inheritance-zero-tax-appraisal/"), ("글", "감정평가에 따른 양도세 차이", "/qa/inherited-property-appraisal-value/")]),
@@ -1514,32 +1523,36 @@ INH_ASK = [
      [("영상", "부모님 집, 증여·상속·매매 비교", "/video/parent-house-gift-inherit-sale/"), ("글", "미리 증여하면 면제한도가 줄어드는 이유", "/qa/inheritance-tax-exemption-prior-gift/")]),
     ("자녀에게 미리 증여하고 싶습니다", "부모·조부모에게 받은 금액을 모두 합쳐 10년 동안 성인 자녀는 5천만원, 미성년 자녀는 2천만원까지 증여세가 없습니다.",
      [("계산", "증여세 계산기", "/calculators/gift-tax/"), ("영상", "자녀 증여 방법 세 가지 비교", "/video/child-gift-methods/"), ("글", "가족별 증여세 한도", "/qa/gift-tax-limit/")]),
-    ("언제까지 신고해야 하나요?", "상속세는 돌아가신 달의 말일부터 6개월, 증여세는 받은 달의 말일부터 3개월입니다.",
+    ("상속세는 언제까지 신고해야 하나요?", "돌아가신 달의 말일부터 6개월 안에 신고합니다.",
      [("계산", "상속 날짜표 보기", "/calculators/filing-deadline/#inh"), ("글", "돌아가신 뒤 세금 일정 정리", "/qa/inheritance-filing-schedule/")]),
+    ("증여세는 언제까지 신고해야 하나요?", "받은 달의 말일부터 3개월 안에 신고합니다.",
+     [("계산", "신고기한 계산기", "/calculators/filing-deadline/")]),
 ]
 # 서류는 대표님 '세무회계택 서류 안내' 아티팩트(상속 간단 유형 2026.10.23, 증여)와 상증법 시행령 제64조②·제65조② 기준
 INH_LATER = [("상속인 확인", "고인의 기본증명서, 고인의 말소자 초본 (주민센터 발급), 상속인 신분증"), ("부동산", "등기부등본, 임대 중이면 임대차계약서"), ("예금·주식", "돌아가신 날 기준 잔액증명서, 10년 치 거래내역 (해지한 계좌 포함)"), ("보험금·퇴직금", "받으신 지급 내역"), ("빚", "대출 잔액증명서, 전세 계약서, 차용증"), ("돌아가신 뒤 낸 돈", "병원비 영수증, 카드대금 명세서, 세금 납부 영수증"), ("장례비", "장례식장 영수증, 봉안시설 계약서"), ("미리 증여한 재산", "그때의 증여세 신고서"), ("유언·재산 분할", "유언장, 분할협의서 (상담 후 작성 가능)")]
-GIFT_LATER = [("기본", "가족관계증명서, 받는 분 신분증"), ("현금", "이체 내역, 증여계약서 (양식을 드립니다)"), ("부동산", "증여계약서, 등기부등본, 임대 중이면 임대차계약서, 감정평가서 (받으셨다면)"), ("주식", "증권사 잔고증명서, 거래내역"), ("빚도 함께 넘길 때", "대출 잔액증명서, 전세 계약서, 주시는 분의 취득 계약서"), ("10년 안에 받은 증여", "그때의 증여세 신고서 (아버지·어머니는 합산)"), ("혼인·출산 공제", "혼인관계증명서, 자녀의 기본증명서")]
-def inh_ask():
-    r = "".join(f'<details{" open" if i == 0 else ""}><summary>{esc(q)}</summary><p>{esc(a)}</p><ul>' + "".join(f'<li><a href="{u}"><span>{k}</span>{esc(t)}</a></li>' for k, t, u in L) + "</ul></details>" for i, (q, a, L) in enumerate(INH_ASK))
+GIFT_LATER = [("기본", "가족관계증명서, 받는 분 신분증"), ("현금", "이체 내역, 증여계약서"), ("부동산", "증여계약서, 등기부등본, 임대 중이면 임대차계약서, 감정평가서 (받으셨다면)"), ("주식", "증권사 잔고증명서, 거래내역"), ("빚도 함께 넘길 때", "대출 잔액증명서, 전세 계약서, 주시는 분의 취득 계약서"), ("10년 안에 받은 증여", "그때의 증여세 신고서 (아버지·어머니는 합산)"), ("혼인·출산 공제", "혼인관계증명서, 자녀의 기본증명서")]
+INH_ASK_OF = {"inheritance-tax": [0, 1, 2, 4], "gift-tax": [3, 2, 5]}  # 위 목록의 순번
+def inh_ask(k):
+    r = "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p><ul>' + "".join(f'<li><a href="{u}"><span>{c}</span>{esc(t)}</a></li>' for c, t, u in L) + "</ul></details>" for q, a, L in (INH_ASK[i] for i in INH_ASK_OF[k]))
     return f'<section class="inh-ask"><h2>어떤 점이 고민이신가요?</h2>{r}<p class="rel-svc"><a href="/qa/#gift">상속·증여세 Q&amp;A 더 보기 →</a></p></section>'
-def inh_ready():
-    tbl = lambda T: "<table>" + "".join(f"<tr><th scope=\"row\">{a}</th><td>" + " ".join(f"<span class=\"it\">{x}</span>" for x in b.replace(", ", ",|").replace(" (", "|(").split("|")) + "</td></tr>" for a, b in T) + "</table>"
+INH_FIRST_OF = {"inheritance-tax": ["안심상속 원스톱서비스 조회 결과", "돌아가신 분의 가족관계증명서", "재산 메모 (집 1채, 예금 얼마쯤)"],
+                "gift-tax": ["주시는 분과 받는 분의 관계", "증여할 재산과 금액", "10년 안에 증여한 내역"]}
+def inh_ready(k):
+    T, n = (INH_LATER, "상속세") if k == "inheritance-tax" else (GIFT_LATER, "증여세")
+    tbl = "<table>" + "".join(f"<tr><th scope=\"row\">{a}</th><td>" + " ".join(f"<span class=\"it\">{x}</span>" for x in b.replace(", ", ",|").replace(" (", "|(").split("|")) + "</td></tr>" for a, b in T) + "</table>"
+    li = "".join(f"<li>{x}</li>" for x in INH_FIRST_OF[k])
     return f'''<section class="inh-ready"><h2>처음 상담은 이것만 있으면 됩니다</h2>
-<div class="svc-cols"><section><h3>상속</h3><ul class="ticks"><li>안심상속 원스톱서비스 조회 결과</li><li>돌아가신 분의 가족관계증명서</li><li>재산 메모 (집 1채, 예금 얼마쯤)</li></ul></section>
-<section><h3>증여</h3><ul class="ticks"><li>누가 누구에게 주시는지</li><li>무엇을 얼마나 주시는지</li><li>10년 안에 증여한 적이 있는지</li></ul></section></div>
+<ul class="ticks inh-first">{li}</ul>
 <p class="inh-easy">다 준비하지 못하셨어도 먼저 연락 주세요. 나머지는 상황에 맞춰 하나씩 안내해 드립니다.</p>
-<details class="box fold"><summary class="label">상속세 신고를 진행하면 필요한 서류</summary>{tbl(INH_LATER)}</details>
-<details class="box fold" style="margin-top:10px"><summary class="label">증여세 신고를 진행하면 필요한 서류</summary>{tbl(GIFT_LATER)}</details>
+<details class="box fold"><summary class="label">{n} 신고 필요서류</summary>{tbl}</details>
 <p class="inh-note">해당하는 항목만 준비하시면 됩니다.</p></section>'''
 
 # 주요 서비스 목록(2026-12-29). 서류 안내는 대표님 검토 전이라 '준비 중'만 표시
 SVC_GROUPS = [  # (묶음 이름, 어떤 때, [(서비스 키, 한 줄 설명)])
     ("사업자 세금", "사업을 하고 계실 때", [("bookkeeping", "장부 작성과 매달 세무 관리"), ("tax-filing", "부가가치세, 종합소득세, 법인세 신고")]),
-    ("양도·상속·증여세", "재산을 팔거나 물려줄 때", [("capital-gains", "팔기 전 세액 검토와 양도 후 신고"), ("inheritance-gift", "예상 세액 검토와 신고")]),
+    ("양도·상속·증여세", "재산을 팔거나 물려줄 때", [("capital-gains", "팔기 전 세액 검토와 양도 후 신고"), ("inheritance-tax", "재산 평가와 상속세 신고"), ("gift-tax", "방법별 세액 비교와 증여세 신고")]),
     ("세금 환급", "더 낸 세금이 있을 때", [("refund-claim", "빠뜨린 공제·감면 확인과 환급 청구")]),
-    ("세무조사", "세무서 연락을 받았을 때", [("tax-audit", "소명 자료 준비와 조사 대응")]),
-    ("기타", "결정하기 전에", [("tax-planning", "선택지별 세금 비교")]),
+    ("기타", "미리 확인하거나 대응할 때", [("tax-planning", "선택지별 세금 비교"), ("tax-audit", "소명 자료 준비와 조사 대응")]),
 ]
 
 SVC2 = True  # 서비스 페이지 정리 적용(2026-10-14) — False로 바꾸면 이전 배치로 돌아감
@@ -1552,6 +1565,13 @@ def build_services(posts):
 <p class="lead" style="margin:0 0 24px">개인·법인 사업자 세무부터 부동산·가족 간 세금까지, 세무회계택이 수행하는 업무입니다.</p>
 {sec}<section id="docs"><h2>서류 안내 <small>신고를 맡기실 때</small></h2><p class="doc-soon">준비 중</p></section></div>'''
     write("services/index.html", page(f"주요 서비스 | {NAME} {PERSON}", "세무회계택 김태형 세무사의 수행 업무 — 세무기장, 세금 신고대리, 양도소득세, 상속·증여세, 경정청구, 세무조사·조세불복, 절세상담.", "/services/", body, "svc"))
+    # 예전 주소(상속·증여세 한 페이지): 검색과 지난 글에서 들어오는 분을 두 페이지로 안내(2026-12-29)
+    write("services/inheritance-gift/index.html", page(f"상속·증여세 | {NAME} {PERSON}", "상속세와 증여세 업무 안내입니다. 세무회계택 김태형 세무사가 예상 세액 계산부터 신고까지 진행합니다.", "/services/inheritance-gift/",
+        f'''<div class="wrap calc-idx svc-idx" style="padding-top:28px">
+<p class="crumb"><a href="/">홈</a> › <a href="/services/">주요 서비스</a> › 상속·증여세</p>
+<h1 style="color:var(--green);margin:0 0 6px">상속·증여세</h1>
+<p class="lead" style="margin:0 0 24px">필요하신 업무를 골라 주세요.</p>
+<section><h2>상속·증여세 <small>재산을 물려주고 받을 때</small></h2><ul><li><a href="/services/inheritance-tax/"><b>상속세</b><span>재산 평가와 상속세 신고</span></a></li><li><a href="/services/gift-tax/"><b>증여세</b><span>방법별 세액 비교와 증여세 신고</span></a></li></ul></section></div>''', "svc"))
     for k, t, d in ALL_SERVICES:
         x = SERVICE_DETAIL[k]
         do = "".join(f"<li>{esc(v)}</li>" for v in x["do"])
@@ -1572,17 +1592,17 @@ def build_services(posts):
         vid_b = (f'<section class="svc-vid"><h2>영상으로 먼저 보기</h2>{vbox(VBY[_vk], "▶ 김태형 세무사 직접 설명")}</section>' if _vk and _vk in VBY else "")
         why_b = (f'<section class="why-svc"><h2>기장 거래처 혜택</h2><div class="grid why-grid">{why_cards(wb)}</div></section>' if k == "bookkeeping" else "")
         ask_b = ready_b = ""
-        if k == "inheritance-gift":  # 고민별 입구가 관련 글·영상·계산기 링크를 대신함
-            ask_b, ready_b, calc, rel_q, vid_b = inh_ask(), inh_ready(), "", "", ""
+        if k in INH_ASK_OF:  # 고민별 입구가 관련 글·영상·계산기 링크를 대신함
+            ask_b, ready_b, calc, rel_q, vid_b = inh_ask(k), inh_ready(k), "", "", ""
         body = f'''<div class="wrap svc-page{" v2" if SVC2 else ""}" style="padding-top:28px">
 <p class="crumb"><a href="/">홈</a> › <a href="/services/">주요 서비스</a> › {t}</p>
 <h1>{t}</h1>
 <p class="lead">{esc(x["intro"])}</p>
 <div class="svc-top"><p class="svc-price"><span class="lb">수수료</span><span class="v">{SVC_PRICE.get(k, "")}</span><a href="/fees/">수수료 안내 전체 →</a></p><div class="btns"><a class="btn primary" href="/contact/" data-mlead>상담 신청</a><a class="btn kk" href="{KAKAO}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오톡 상담</a><a class="btn ghost" href="tel:{TEL}">전화 {TEL}</a></div></div>
-{ask_b}<div class="svc-cols">
+<div class="svc-cols">
 <section><h2>수행 업무</h2><ul class="ticks">{do}</ul></section>
 <section><h2>이런 분께 필요합니다</h2><ul class="ticks">{fr}</ul></section>
-</div>{note}{calc}{rel_q}{vid_b}{why_b}{ready_b}
+</div>{note}{calc}{rel_q}{vid_b}{why_b}{ask_b}{ready_b}
 {flow_html()}
 {"" if SVC2 else '<p class="rel-svc"><a href="/fees/">수수료 안내 보기 →</a></p>'}
 {lead_form(SVC_TO_LEAD.get(k), "ls")}
