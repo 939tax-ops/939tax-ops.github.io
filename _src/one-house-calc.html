@@ -5,11 +5,13 @@
 
 <form class="calc2" id="ld" data-kind="one" onsubmit="return false">
 <div class="c-in">
+<div class="ld-top"><span id="exNote">어떤 결과가 나오나요?</span><button type="button" id="ex">예시로 보기</button></div>
 <p class="c-q ld-q"><span>1</span>보유기간 <small>몇 년을 가지고 계셨나요?</small></p>
 <div class="ld-ym"><div class="amt"><input type="text" id="hold" inputmode="numeric" maxlength="2" placeholder="0" autocomplete="off" aria-label="보유기간 년"><em>년</em></div><div class="amt"><input type="text" id="holdM" inputmode="numeric" maxlength="2" placeholder="0" autocomplete="off" aria-label="보유기간 개월"><em>개월</em></div></div>
 <p class="c-q ld-q"><span>2</span>거주기간 <small>그중 몇 년을 거주하셨나요?</small></p>
 <div class="ld-ym"><div class="amt"><input type="text" id="live" inputmode="numeric" maxlength="2" placeholder="0" autocomplete="off" aria-label="거주기간 년"><em>년</em></div><div class="amt"><input type="text" id="liveM" inputmode="numeric" maxlength="2" placeholder="0" autocomplete="off" aria-label="거주기간 개월"><em>개월</em></div></div>
 <p class="ld-tip">거주하지 않으셨다면 0을 넣어 주세요.</p>
+<p class="ld-rate" id="rate" hidden></p>
 <p class="c-q ld-q"><span>3</span>양도가액 <small>얼마에 파시나요?</small></p>
 <div class="amt"><input type="text" id="sale" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="양도가액"><em>원</em></div>
 <div class="won" data-for="sale"></div>
@@ -22,7 +24,7 @@
 <div class="amt"><input type="text" id="cost" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="필요경비"><em>원</em></div>
 <p class="ld-tip">모르시면 비워 두셔도 됩니다.</p>
 <div class="won" data-for="cost"></div>
-<div class="quick" data-for="cost"><button type="button" data-add="10000000">+1천만</button><button type="button" data-add="100000000">+1억</button><button type="button" data-add="1000000000">+10억</button><button type="button" data-clear>지우기</button></div>
+<div class="quick" data-for="cost"><button type="button" data-add="1000000">+100만</button><button type="button" data-add="10000000">+1천만</button><button type="button" data-add="100000000">+1억</button><button type="button" data-clear>지우기</button></div>
 <p class="mini" id="mini" hidden><span>더 내는 세금</span> <b id="miniPay">0원</b> <a href="#out">자세히 ↓</a></p>
 </div>
 <div class="c-out">
@@ -92,6 +94,7 @@
 
 
 <p class="fine" style="margin-top:28px"><b>면책 고지</b>&nbsp; 이 계산기는 2026년 12월 29일까지 공포된 법령을 기준으로 한 참고용 산출 결과로, 세무 자문이나 실제 신고 세액이 아닙니다. 고르신 조건대로만 계산하며, 개별 사정·입력 오류·계산기 자체의 오류로 실제 세액과 다를 수 있습니다. 이 결과만을 근거로 한 판단·신고로 생긴 손해에 대하여는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. <a href="/disclaimer/">전문 보기</a></p>
+<!--제안신고-->
 </div>
 <script src="/calc-cg.js" defer></script>
 <script src="/calc-cmp.js" defer></script>

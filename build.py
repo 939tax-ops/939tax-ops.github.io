@@ -196,7 +196,8 @@ def feedback_box(title):
 def page(title, desc, path, body, active="", ld=None, extra_head=""):
     canon = SITE + path
     if path.startswith("/calculators/") and path != "/calculators/":
-        body = body.replace('</h1>', '</h1>' + feedback_box(title), 1) + '<script src="/feedback.js" defer></script>'
+        at = '<!--제안신고-->' if '<!--제안신고-->' in body else '</h1>'  # 새 계산기는 맨 아래에(PC에서는 어디에 있든 오른쪽 위에 보임)
+        body = body.replace(at, at + feedback_box(title), 1) + '<script src="/feedback.js" defer></script>'
     og_img = SITE + og_for(path)
     graph = [org_ld()] + (ld or [])
     on = ' class="on"'
