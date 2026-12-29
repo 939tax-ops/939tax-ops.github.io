@@ -20,8 +20,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="세무회계택 세무 Q&amp;A" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/style.css?v=2fdfbaed">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css?v=f53ffc0b">
 <script src="/lead.js?v=841aa73f" defer></script>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AccountingService", "@id": "https://tax939.com/#org", "name": "세무회계택", "alternateName": ["세무회계 택", "세무회계택 김태형 세무사"], "url": "https://tax939.com/", "logo": "https://tax939.com/assets/icon-512.png", "image": "https://tax939.com/assets/profile.jpg", "telephone": "+82-2-6952-6357", "faxNumber": "+82-2-6952-6359", "email": "tax939@naver.com", "address": {"@type": "PostalAddress", "streetAddress": "왕산로 200, 롯데캐슬SKY-L65 섹션오피스 1313호", "addressLocality": "동대문구", "addressRegion": "서울특별시", "addressCountry": "KR"}, "sameAs": ["https://blog.naver.com/tax939", "https://www.youtube.com/@taxfriends3", "https://pf.kakao.com/_TVxdkn", "https://map.naver.com/p/entry/place/2003070557"], "founder": {"@id": "https://tax939.com/about/#person"}}, {"@type": "WebApplication", "name": "양도소득세 계산기", "url": "https://tax939.com/calculators/capital-gains/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": "https://tax939.com/#org"}}]}</script>
@@ -39,15 +39,15 @@
 <p class="lead" style="margin:0 0 18px">2026년과 2027년에 파는 <b>주택</b>과 <b><span class="kp">상가·토지</span></b>의 예상 양도세를 계산합니다</p>
 
 <div class="ref-box" style="border:2px solid var(--green);background:var(--tint-2);padding:14px 18px;margin:0 0 18px;font-family:var(--sans);border-radius:2px">
-<p style="margin:0 0 2px;font-weight:800;color:var(--green);font-size:17px">참고용 계산기입니다</p>
-<p style="margin:0 0 8px;font-weight:700;font-size:15px;color:var(--ink-2)">이 결과만으로 신고하거나 매매를 결정하지 마세요.</p>
+<p style="margin:0 0 2px;font-weight:600;color:var(--green);font-size:17px">참고용 계산기입니다</p>
+<p style="margin:0 0 8px;font-weight:600;font-size:15px;color:var(--ink-2)">이 결과만으로 신고하거나 매매를 결정하지 마세요.</p>
 <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.75;color:var(--ink-2)">
 <li><span class="kp">비과세·중과·비사업용</span> 토지 여부는 판단하지 않고, 고른 대로만 계산합니다.</li>
 <li>주택 <span class="kp">수·취득</span> <span class="kp">경위·공동명의</span> 등에 따라 실제 세액은 달라질 수 있습니다.</li>
 <li>파시기 전에 반드시 전문가에게 확인하세요.</li>
 </ul>
-<label style="display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;background:#fff;border:1px solid var(--green);cursor:pointer;font-weight:700;font-size:15px;color:var(--green)"><input type="checkbox" id="agree" style="width:20px;height:20px;flex:none;accent-color:#13391E">꼭 읽어 주세요 — 위 내용을 확인했고, 결과는 참고용으로만 쓰겠습니다</label>
-<p id="lockMsg" style="margin:10px 0 0;font-size:15px;font-weight:800;color:#c62828">↑ 위 칸에 체크하시면 아래 계산기를 쓸 수 있습니다.</p>
+<label style="display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;background:#fff;border:1px solid var(--green);cursor:pointer;font-weight:600;font-size:15px;color:var(--green)"><input type="checkbox" id="agree" style="width:20px;height:20px;flex:none;accent-color:#13391E">꼭 읽어 주세요 — 위 내용을 확인했고, 결과는 참고용으로만 쓰겠습니다</label>
+<p id="lockMsg" style="margin:10px 0 0;font-size:15px;font-weight:600;color:#c62828">↑ 위 칸에 체크하시면 아래 계산기를 쓸 수 있습니다.</p>
 </div>
 <ol class="steps">
 <li><b>주택</b>인지 <b><span class="kp">상가·토지</span></b>인지 고르고</li>
@@ -126,7 +126,7 @@
 <p class="r-sub" id="sub">양도가액과 취득가액을 넣으면 바로 산출됩니다.</p>
 <details class="how" open><summary>계산 과정 보기</summary><table id="tbl"></table></details>
 <p class="note" id="msg"></p>
-<p class="note" style="border-top:1px solid rgba(255,255,255,.25);padding-top:10px;color:var(--yellow);font-weight:700">참고용 추정치입니다. 실제 신고 세액이 아니며, <span class="kp">신고·매매</span> 전에 반드시 확인하세요.</p>
+<p class="note" style="border-top:1px solid rgba(255,255,255,.25);padding-top:10px;color:var(--yellow);font-weight:600">참고용 추정치입니다. 실제 신고 세액이 아니며, <span class="kp">신고·매매</span> 전에 반드시 확인하세요.</p>
 </div>
 </div>
 </form>

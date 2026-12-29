@@ -309,7 +309,7 @@ function won(m){ return Math.round((m||0)*10000).toLocaleString('ko-KR')+'원'; 
       if(ind==='food'||ind==='beauty') R.sp='음식점·미용실 등은 중소기업 특별세액감면 대상 업종이 아닙니다.'; }
     ['st','sp'].forEach(function(k){ var row=document.querySelector('#crItemRows .cr-irow[data-k='+k+']'); if(!row) return; var na=!!R[k], el=row.querySelector('.cr-na');
       row.classList.toggle('na',na); el.hidden=!na; el.textContent=R[k]; row.querySelectorAll('input').forEach(function(i){ i.disabled=na; if(na) i.checked=false; }); }); }
-  document.head.insertAdjacentHTML('beforeend','<style>.cr-irow.na>label{opacity:.35}.cr-irow.na b{color:#888}.cr-irow small.cr-na{display:block;color:#666;font-weight:700;margin-top:3px}.cr-yt td,.cr-yt th{white-space:nowrap}.cr-det .cr-yt td:first-child,.cr-det .cr-yt th:first-child{position:sticky;left:-14px;background:var(--bg,#fff);z-index:1}</style>');
+  document.head.insertAdjacentHTML('beforeend','<style>.cr-irow.na>label{opacity:.35}.cr-irow.na b{color:#888}.cr-irow small.cr-na{display:block;color:#666;font-weight:600;margin-top:3px}.cr-yt td,.cr-yt th{white-space:nowrap}.cr-det .cr-yt td:first-child,.cr-det .cr-yt th:first-child{position:sticky;left:-14px;background:var(--bg,#fff);z-index:1}</style>');
   document.querySelectorAll('input[name=crt]').forEach(function(i){ i.addEventListener('change',types); });
   // 개업 연월
   var oy=$('crOpenY'); oy.innerHTML='<option value="">연도</option>'+(function(){var s='';for(var y=2025;y>=1990;y--) s+='<option value="'+y+'">'+y+'년</option>';return s})();
@@ -345,7 +345,7 @@ function won(m){ return Math.round((m||0)*10000).toLocaleString('ko-KR')+'원'; 
   })();
   // 2026.11.02 중소기업 취업자 감면 입력(근로자 표 아래)
   (function(){ var yo=function(a,b,first){ var h='<option value="">연도</option>'+(first||''); for(var y=b;y>=a;y--) h+='<option value="'+y+'">'+y+'년</option>'; return h; }, mo='<option value="">월</option>'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<option value="'+m+'">'+m+'월</option>'}).join('');
-    $('crWorkTbl').parentNode.insertAdjacentHTML('afterend','<div id="crSme" hidden style="margin:14px 0 4px;padding:12px 14px;border:1.5px solid var(--line,#ddd);border-radius:10px"><p style="margin:0 0 10px;font-weight:800">중소기업 취업자 소득세 감면 정보</p><div class="cr-grid2">'+
+    $('crWorkTbl').parentNode.insertAdjacentHTML('afterend','<div id="crSme" hidden style="margin:14px 0 4px;padding:12px 14px;border:1.5px solid var(--line,#ddd);border-radius:10px"><p style="margin:0 0 10px;font-weight:600">중소기업 취업자 소득세 감면 정보</p><div class="cr-grid2">'+
       '<label>대상<select id="crSmeK"><option value="">눌러서 선택</option><option value="y">청년 (취업 당시 만 34세 이하)</option><option value="o">60세 이상·장애인·경력단절 여성</option><option value="u">잘 모르겠음</option></select></label>'+
       '<label>그 회사에 처음 취업한 연월<span class="cr-ym"><select id="crSmeY">'+yo(2016,2025,'<option value="2015">2015년 이전</option>')+'</select><select id="crSmeM">'+mo+'</select></span></label>'+
       '<label>회사 업종<select id="crSmeI"><option value="">눌러서 선택</option><option value="ok">제조·건설·도소매·운수·숙박·음식·IT·광고 등</option><option value="no">병원·의원, 법무·회계·세무, 금융·보험, 일반 학원, 공공기관</option><option value="u">잘 모르겠음</option></select></label>'+
