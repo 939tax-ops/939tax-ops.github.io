@@ -12,17 +12,17 @@
 - [세무 수수료 안내](https://tax939.com/fees/)
 - [찾아오는 길](https://tax939.com/location/)
 - [주요 서비스](https://tax939.com/services/)
-- [세무기장](https://tax939.com/services/bookkeeping/): 개인·법인사업자의 장부를 작성하고 매달 세무 이슈를 관리해 드립니다.
+- [세무기장](https://tax939.com/services/bookkeeping/): 개인사업자·법인사업자의 장부를 작성하고 매달 세무 업무를 관리해 드립니다.
 - [세금 신고대리](https://tax939.com/services/tax-filing/): 부가가치세·종합소득세·법인세·원천세 등을 신고해 드립니다.
 - [양도소득세](https://tax939.com/services/capital-gains/): 주택·토지 등을 팔기 전 세액 검토와 매도 후 신고를 해 드립니다.
 - [상속세](https://tax939.com/services/inheritance-tax/): 예상 상속세 계산과 재산 평가, 상속세 신고를 해 드립니다.
 - [증여세](https://tax939.com/services/gift-tax/): 증여 전 방법별 세액 비교와 증여세 신고를 해 드립니다.
-- [경정청구](https://tax939.com/services/refund-claim/): 이미 낸 세금에서 빠뜨린 공제·감면을 찾은 후 환급을 청구해 드립니다.
+- [경정청구](https://tax939.com/services/refund-claim/): 이미 납부한 세금에서 누락된 공제·감면을 확인해 환급을 청구해 드립니다.
 - [절세상담](https://tax939.com/services/tax-planning/): 신고·거래 전에 선택지별 세금을 미리 비교해 드립니다.
 - [세무조사 대응](https://tax939.com/services/tax-audit/): 세무조사·소명 요청에 필요한 자료를 준비하고 대응해 드립니다.
 
 ## 세금 계산기
-- [경정청구 확인 계산기](https://tax939.com/calculators/amended-return/): 2021~2025년분 놓친 감면·공제 확인, 1차 무료 검토
+- [경정청구 확인 계산기](https://tax939.com/calculators/amended-return/): 2021~2025년분 누락된 감면·공제 확인, 1차 무료 검토
 - [증여세 계산기](https://tax939.com/calculators/gift-tax/): 관계별 공제·10년 합산·혼인출산 공제를 반영한 예상 증여세
 - [양도소득세 계산기](https://tax939.com/calculators/capital-gains/): 주택·상가·토지를 나눠 보유·거주 기간별로 계산한 예상 양도세
 - [1주택 양도세 연도별 비교 계산기](https://tax939.com/calculators/one-house-capital-gains/): 12억원 넘는 1주택, 2027·2028·2029년에 팔 때 세금 비교
@@ -31,7 +31,7 @@
 - [1주택 취득세 계산기](https://tax939.com/calculators/acquisition-tax/): 1주택 취득세·지방교육세·농어촌특별세, 생애최초 감면 반영
 - [신고기한 계산기](https://tax939.com/calculators/filing-deadline/): 양도·증여·상속·취득세 등 신고기한, 주말·공휴일까지 반영
 - [급여 실수령액·4대보험 계산기](https://tax939.com/calculators/four-insurance/): 4대보험·소득세를 뺀 실수령액, 세후 금액으로 세전 급여 역산
-- [프리랜서 3.3%·2.2% 계산기](https://tax939.com/calculators/freelancer-withholding/): 세금을 뗀 실제 지급액, 세후 금액으로 계약 금액 역산
+- [프리랜서 3.3%·2.2% 계산기](https://tax939.com/calculators/freelancer-withholding/): 원천징수 후 실제 지급액, 세후 금액으로 계약 금액 역산
 - [기장료 계산기](https://tax939.com/calculators/bookkeeping-fee/): 매출액별 수수료 기준표에 따른 월 기장료, 1인 사업자 할인 반영
 
 ## 세무 Q&A

@@ -61,8 +61,8 @@
     var r=calc(o);
     $('mini').hidden=false;
     if(r.err==='need2'){ $('pay').textContent='계산 불가'; $('miniPay').textContent='계산 불가'; $('sub').textContent='비과세는 2년 이상 보유가 기본 요건입니다. 2년 미만이면 과세로 계산해 보세요.'; $('tbl').innerHTML=''; $('msg').innerHTML=''; return; }
-    if(r.exemptAll){ $('pay').textContent='0원'; $('miniPay').textContent='0원'; $('sub').textContent='양도가액 12억원 이하 — 비과세 요건을 충족하면 낼 세금이 없습니다.'; $('tbl').innerHTML=row('양도가액',comma(o.sale)+'원')+row('결과','비과세 (12억원 이하)','total'); $('msg').innerHTML='<span class="mi">'+['비과세 요건 충족 여부는 이 계산기가 판단하지 않습니다 — 요건을 충족한다는 전제의 결과']. concat(m).join('</span><span class="mi">')+'</span>'; return; }
-    if(!r.gain){ $('pay').textContent='0원'; $('miniPay').textContent='0원'; $('sub').textContent='양도차익이 없습니다(판 금액이 산 금액·필요경비 이하) — 낼 양도세가 없습니다.'; $('tbl').innerHTML=row('양도차익','0원','total'); $('msg').innerHTML='<span class="mi">같은 해에 다른 부동산도 팔았다면 합산 계산이 달라지므로 상담을 권장드립니다.</span>'; return; }
+    if(r.exemptAll){ $('pay').textContent='0원'; $('miniPay').textContent='0원'; $('sub').textContent='양도가액 12억원 이하 — 비과세 요건을 충족하면 납부할 세금이 없습니다.'; $('tbl').innerHTML=row('양도가액',comma(o.sale)+'원')+row('결과','비과세 (12억원 이하)','total'); $('msg').innerHTML='<span class="mi">'+['비과세 요건 충족 여부는 이 계산기가 판단하지 않습니다 — 요건을 충족한다는 전제의 결과']. concat(m).join('</span><span class="mi">')+'</span>'; return; }
+    if(!r.gain){ $('pay').textContent='0원'; $('miniPay').textContent='0원'; $('sub').textContent='양도차익이 없습니다(양도가액이 취득가액과 필요경비의 합계 이하) — 납부할 양도소득세가 없습니다.'; $('tbl').innerHTML=row('양도차익','0원','total'); $('msg').innerHTML='<span class="mi">같은 해에 다른 부동산도 양도했다면 합산 계산이 달라지므로 상담을 권장드립니다.</span>'; return; }
     $('pay').textContent=comma(r.total)+'원'; $('miniPay').textContent=comma(r.total)+'원';
     $('sub').textContent=r.rateNote+(r.ltRate?', 장기보유특별공제 '+Math.round(r.ltRate*100)+'%':', 장기보유특별공제 없음')+(consult?'. 상담을 권장드립니다':'');
     var t='';
@@ -78,9 +78,9 @@
     if(exempt) m.unshift('비과세 요건 충족 여부는 이 계산기가 판단하지 않습니다 — 요건을 충족한다는 전제의 결과');
     if(house&&!exempt&&!o.heavy) m.push('현재 2주택자 이상이고 양도하려는 주택이 조정대상지역에 있다면 중과세율이 적용될 수 있습니다');
     if(!r.ltRate&&o.hold<3) m.push('보유 3년 미만은 장기보유특별공제가 없습니다');
-    if(r.ded>25e5) m.push('10년 이상 거주한 1세대 1주택 기본공제 2,500만원 적용 <small>(특수관계인에게 파는 경우는 제외, 세부 요건은 확인 필요)</small>');
-    if(o.y27&&o.heavy&&house&&!exempt) m.push('2027년에 파는 일부 주택은 중과세율이 낮아질 수 있으나, 대상 주택이 정해지지 않아 반영하지 않았습니다');
-    m.push('같은 해에 다른 부동산도 팔았다면 합산되어 세액이 달라집니다');
+    if(r.ded>25e5) m.push('10년 이상 거주한 1세대 1주택 기본공제 2,500만원 적용 <small>(특수관계인에게 양도하는 경우는 제외, 세부 요건은 확인 필요)</small>');
+    if(o.y27&&o.heavy&&house&&!exempt) m.push('2027년에 양도하는 일부 주택은 중과세율이 낮아질 수 있으나, 대상 주택이 정해지지 않아 반영하지 않았습니다');
+    m.push('같은 해에 다른 부동산도 양도했다면 합산되어 세액이 달라집니다');
     $('msg').innerHTML='<span class="mi">'+m.join('</span><span class="mi">')+'</span>';
   }
   ['sale','buy','cost'].forEach(function(id){ $(id).addEventListener('input',function(){fmt(this);run();}); });

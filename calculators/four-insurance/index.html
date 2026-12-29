@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="세무회계택 세무 Q&amp;A" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/style.css?v=32d3f87e">
+<link rel="stylesheet" href="/style.css?v=04143cd5">
 <script src="/lead.js?v=841aa73f" defer></script>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AccountingService", "@id": "https://tax939.com/#org", "name": "세무회계택", "alternateName": ["세무회계 택", "세무회계택 김태형 세무사"], "url": "https://tax939.com/", "logo": "https://tax939.com/assets/icon-512.png", "image": "https://tax939.com/assets/profile.jpg", "telephone": "+82-2-6952-6357", "faxNumber": "+82-2-6952-6359", "email": "tax939@naver.com", "address": {"@type": "PostalAddress", "streetAddress": "왕산로 200, 롯데캐슬SKY-L65 섹션오피스 1313호", "addressLocality": "동대문구", "addressRegion": "서울특별시", "addressCountry": "KR"}, "sameAs": ["https://blog.naver.com/tax939", "https://www.youtube.com/@taxfriends3", "https://pf.kakao.com/_TVxdkn", "https://map.naver.com/p/entry/place/2003070557"], "founder": {"@id": "https://tax939.com/about/#person"}}, {"@type": "WebApplication", "name": "급여 실수령액·4대보험 계산기", "url": "https://tax939.com/calculators/four-insurance/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": "https://tax939.com/#org"}}]}</script>
@@ -51,7 +51,7 @@
 <div class="c-in">
 <p class="c-q"><span>1</span>계산 방향</p>
 <div class="tabs" id="mode">
-<label><input type="radio" name="mode" value="g" checked><span>세전 급여로 계산<small>세금 떼기 전 급여</small></span></label>
+<label><input type="radio" name="mode" value="g" checked><span>세전 급여로 계산<small>공제 전 급여</small></span></label>
 <label><input type="radio" name="mode" value="n"><span>세후 급여로 계산<small>통장에 들어오는 금액</small></span></label>
 </div>
 
@@ -92,10 +92,10 @@
 <section class="calc-next"><p>직원을 채용하시면서 <span class="kp">급여·4대보험을</span> 어떻게 잡을지 상의해 보고 싶으시면 연락 주세요.<br>기장을 맡기시면 급여대장과 원천세 신고까지 함께 처리합니다.</p><a class="btn primary" href="/contact/#f-lc"><span class="kp">급여·인건비</span> 상담 신청하기</a></section>
 
 
-<details class="box fold" style="margin-top:28px"><summary class="label">매달 떼는 소득세는 어떻게 정해지나요?</summary>
-<p>매달 급여에서 떼는 소득세는 <b>근로소득 간이세액표</b>로 정해집니다. 월 <span class="nw">급여(⁠<span class="kp">비과세·학자금</span> 제외)⁠와</span> <b>공제대상 가족 수</b>, 그중 <b>8세 이상 20세 이하 자녀 수</b>에 따라 금액이 달라집니다. 이 계산기는 2026년 3월 1일 시행 간이세액표를 그대로 넣어 계산합니다.</p>
+<details class="box fold" style="margin-top:28px"><summary class="label">매달 원천징수하는 소득세는 어떻게 정해지나요?</summary>
+<p>매달 급여에서 원천징수하는 소득세는 <b>근로소득 간이세액표</b>로 정해집니다. 월 <span class="nw">급여(⁠<span class="kp">비과세·학자금</span> 제외)⁠와</span> <b>공제대상 가족 수</b>, 그중 <b>8세 이상 20세 이하 자녀 수</b>에 따라 금액이 달라집니다. 이 계산기는 2026년 3월 1일 시행 간이세액표를 그대로 넣어 계산합니다.</p>
 <p>간이세액표 세액의 <span class="kp">80%·120%</span>⁠를 선택해 원천징수할 수도 있지만<span class="nw">(⁠원천징수의무자에게 신청),</span> 이 계산기는 <b>100% 기준</b>으로만 계산합니다.</p>
-<p>매달 떼는 금액은 1년 세금의 선납금일 뿐입니다. 실제 1년 세금은 다음 해 <b>연말정산</b>에서 <span class="kp">의료비·보험료·기부금</span> 등 개인별 공제를 반영해 다시 정해지고, 그 차액을 돌려받거나 더 냅니다.</p>
+<p>매달 원천징수하는 금액은 1년 세금의 선납금일 뿐입니다. 실제 1년 세금은 다음 해 <b>연말정산</b>에서 <span class="kp">의료비·보험료·기부금</span> 등 개인별 공제를 반영해 다시 정해지고, 그 차액을 환급받거나 추가로 납부합니다.</p>
 <p class="src">소득세법 제134조 제1항, 같은 법 시행령 제194조 제1항 및 [별표 2] 근로소득 간이세액표<span class="nw">(⁠2026.3.1. 시행)</span></p>
 </details>
 
@@ -104,7 +104,7 @@
 <li>계산 결과는 그 달 기준입니다. 부양가족이 바뀌거나 <span class="kp">요율·간이세액표가</span> 개정되면 같은 세전 급여라도 실수령액이 달라집니다</li>
 <li>세후 금액을 약속하면 그 차액은 회사가 부담하게 됩니다. 연말정산에서 추가 납부가 나오는 경우까지 회사가 부담하는지는 근로계약에서 따로 정해야 합니다</li>
 <li>사업주는 계산된 세전 급여를 기준으로 4대보험 사업주 부담분과 고용안정⁠·직업능력개발⁠·산재보험료를 추가로 부담합니다</li>
-<li><span class="kp">입사·퇴사한</span> 달은 1일 재직 여부에 따라 <span class="kp">국민연금·건강보험</span> 한 달치가 붙거나 빠지므로, 같은 세전 급여라도 그 달 실수령액이 달라집니다</li>
+<li><span class="kp">입사·퇴사한</span> 달은 1일 재직 여부에 따라 <span class="kp">국민연금·건강보험</span> 한 달치가 부과되거나 제외되므로, 같은 세전 급여라도 그 달 실수령액이 달라집니다</li>
 <li>세전 급여는 10원 단위로 찾습니다. 목표 실수령액과 딱 떨어지지 않으면 목표보다 조금 넘는 금액이 나오며, 차이는 10원 미만입니다</li>
 <li>간이세액표가 급여 구간별 계단식이라 같은 실수령액이 되는 세전 급여가 여러 개일 수 있습니다. 이 계산기는 그중 가장 낮은 금액을 보여 줍니다</li>
 </ul>
@@ -112,7 +112,7 @@
 
 <details class="box fold" style="margin-top:16px"><summary class="label">계산 기준</summary>
 <ul>
-<li>보험료가 붙는 기준 금액<span class="nw">(⁠<span class="kp">보수월액·기준소득월액</span>)</span> = 월 급여 − 비과세 금액</li>
+<li>보험료가 부과되는 기준 금액<span class="nw">(⁠<span class="kp">보수월액·기준소득월액</span>)</span> = 월 급여 − 비과세 금액</li>
 <li>국민연금: 기준소득월액<span class="nw">(⁠천원 미만 버림)</span> × 4.75%(⁠2026년 보험료율 9.5%⁠를 <span class="kp">근로자·사업주가</span> 절반씩 부담)</li>
 <li>건강보험: 보수월액 × 3.595%(⁠<span class="kp">근로자·사업주</span> 각각, 보험료율 7.19%⁠의 절반)</li>
 <li>장기요양: 건강보험료 × 13.14%(⁠장기요양보험료율 0.9448%⁠를 건강보험료율로 나눈 비율)</li>
@@ -129,8 +129,8 @@
 
 <details class="box fold" style="margin-top:16px"><summary class="label"><span class="kp">입사·퇴사한</span> 달은 계산이 다릅니다</summary>
 <ul>
-<li><span class="kp">국민연금·건강보험은</span> <b>그 달 1일에 재직했는지</b>로 그 달 보험료가 정해집니다. 1일에 입사하면 그 달부터 붙고, 월중에 입사하면 다음 달부터 붙습니다</li>
-<li>말일에 퇴사하면 그 달까지, 1일에 퇴사하면 하루만 근무해도 그 달치가 붙습니다</li>
+<li><span class="kp">국민연금·건강보험은</span> <b>그 달 1일에 재직했는지</b>로 그 달 보험료가 정해집니다. 1일에 입사하면 그 달부터 부과되고, 월중에 입사하면 다음 달부터 부과됩니다</li>
+<li>말일에 퇴사하면 그 달까지, 1일에 퇴사하면 하루만 근무해도 그 달 보험료가 부과됩니다</li>
 <li>퇴사할 때는 건강보험⁠·장기요양⁠·고용보험을 실제 받은 보수로 다시 계산해 정산하며, 국민연금은 정산이 없습니다</li>
 </ul>
 <p>중도 <span class="kp">입·퇴사한</span> 달의 보험료와 퇴직정산은 <a href="/qa/mid-month-resignation-social-insurance/">중도퇴사 4대보험 정산 Q&amp;A</a>에 정리해 두었습니다.</p>
@@ -140,10 +140,10 @@
 <section class="calc-read"><h2>실수령액은 무엇을 빼고 남는 금액인가요</h2>
 <p>실수령액은 세전 급여에서 4대보험 근로자 부담분과 <span class="kp">소득세·지방소득세를</span> 뺀 금액입니다. 4대보험 중 산재보험은 회사가 전액 부담하므로 급여에서는 빠지지 않습니다.</p>
 <p>국민연금은 기준소득월액에 상한과 하한이 있어, 급여가 아주 높거나 낮으면 보험료가 그 선에서 멈춥니다. 식대처럼 비과세로 보는 수당이 있으면 그만큼을 뺀 금액으로 보험료와 세금을 계산합니다.</p>
-<p>매달 떼는 소득세는 확정된 세금이 아니라 근로소득 간이세액표에 따른 임시 금액입니다. 이듬해 연말정산으로 1년치를 정산하면 더 낼 수도, 돌려받을 수도 있습니다.</p>
+<p>매달 원천징수하는 소득세는 확정된 세금이 아니라 근로소득 간이세액표에 따른 임시 금액입니다. 이듬해 연말정산으로 1년치를 정산하면 추가로 납부할 수도, 환급받을 수도 있습니다.</p>
 <div class="post-more"><div class="rel-col"><p class="label">함께 보면 좋은 글</p><ul><li><a href="/qa/mid-month-resignation-social-insurance/">월중에 퇴사하면 4대보험 정산은</a></li><li><a href="/qa/retirement-income-tax/">퇴직금에도 세금이 붙나요</a></li></ul></div></div></section>
 <div class="cta-box"><p>기장을 맡기시면 <span class="kp">급여·4대보험</span> 신고와 세금 신고까지 사업 전반의 세무를 함께 챙겨 드립니다.</p><div class="btns"><a class="btn kakao" href="/contact/">상담 신청</a></div></div>
-<p class="fine" id="disclaimer"><b>면책 고지</b>&nbsp; 이 계산기는 2026년 요율과 2026년 3월 1일 시행 근로소득 <span class="nw">간이세액표(⁠100% 기준)⁠로</span> 계산한 참고용 결과이며, 공단이 고지하는 보험료나 실제 원천징수세액이 아닙니다. 부양가족 요건 해당 여부는 판단하지 않고 입력한 대로 계산하며, 소득세는 매달 떼는 금액일 뿐 1년 세금은 연말정산으로 다시 정해집니다. <span class="kp">기준소득월액·보수월액의</span> <span class="kp">상·하한,</span> 원 단위 처리, 중도 <span class="kp">입·퇴사,</span> 비과세 항목 판단, <span class="kp">요율·세액표</span> 개정 등에 따라 실제 금액과 다를 수 있으며, 이 결과만을 근거로 한 판단이나 급여 지급으로 생긴 손해에 대하여는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. <a href="/disclaimer/">전문 보기</a></p>
+<p class="fine" id="disclaimer"><b>면책 고지</b>&nbsp; 이 계산기는 2026년 요율과 2026년 3월 1일 시행 근로소득 <span class="nw">간이세액표(⁠100% 기준)⁠로</span> 계산한 참고용 결과이며, 공단이 고지하는 보험료나 실제 원천징수세액이 아닙니다. 부양가족 요건 해당 여부는 판단하지 않고 입력한 대로 계산하며, 소득세는 매달 원천징수하는 금액일 뿐 1년 세금은 연말정산으로 다시 정해집니다. <span class="kp">기준소득월액·보수월액의</span> <span class="kp">상·하한,</span> 원 단위 처리, 중도 <span class="kp">입·퇴사,</span> 비과세 항목 판단, <span class="kp">요율·세액표</span> 개정 등에 따라 실제 금액과 다를 수 있으며, 이 결과만을 근거로 한 판단이나 급여 지급으로 생긴 손해에 대하여는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. <a href="/disclaimer/">전문 보기</a></p>
 </div>
 <script src="/simple-tax-2026.js?v=0077deeb" defer></script>
 <script src="/calc-4ins.js?v=6fe7d44b" defer></script>

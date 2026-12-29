@@ -36,7 +36,7 @@
     var K=S?[r.lo,h]:[h];
     function row(t,f,m,c){ return '<tr'+(c?' class="total"':'')+'><th scope="row">'+t+'</th>'+K.map(function(k){var n=f(k);return '<td>'+(n?(m?'(-) ':'')+comma(n):'-')+'</td>'}).join('')+'</tr>'; }
     $('th').innerHTML='<tr><th scope="col"></th>'+(S?'<th scope="col">법정상속분</th><th scope="col">5억원 이하</th>':'<th scope="col">자녀만 상속</th>')+'</tr>';
-    $('tb').innerHTML=row('상속재산',function(){return o.est})+row('채무',function(){return o.debt},1)+row('장례비',function(){return Math.min(5e6,Math.max(0,o.est-o.debt))},1)+row('일괄공제',function(k){return k.lump},1)+(S?row('배우자 공제',function(k){return k.s},1):'')+row('과세표준',function(k){return k.base})+row('산출세액',function(k){return k.tax})+row('신고 공제',function(k){return k.cr},1)+row('낼 세금',function(k){return k.pay},0,1);
+    $('tb').innerHTML=row('상속재산',function(){return o.est})+row('채무',function(){return o.debt},1)+row('장례비',function(){return Math.min(5e6,Math.max(0,o.est-o.debt))},1)+row('일괄공제',function(k){return k.lump},1)+(S?row('배우자 공제',function(k){return k.s},1):'')+row('과세표준',function(k){return k.base})+row('산출세액',function(k){return k.tax})+row('신고 공제',function(k){return k.cr},1)+row('납부할 세금',function(k){return k.pay},0,1);
     $('ldHow').classList.toggle('n1',!S);
     $('ldHow').hidden=false; LAST={o:o,r:r};
   }

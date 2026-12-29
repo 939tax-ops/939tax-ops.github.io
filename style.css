@@ -1799,7 +1799,7 @@ h1 .h1-sub,h1 .h1-sub .kp{font-weight:500}
 .inh-ask details ul{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .inh-ask li a{display:block;height:100%;box-sizing:border-box;padding:12px 14px;background:var(--tint-2);border-radius:3px;color:var(--text);text-decoration:none;font-size:15.5px;line-height:1.5}
 .inh-ask li a:hover{background:var(--tint)}
-.inh-ask li a>span:first-child{display:block;font-size:13.5px;font-weight:600;color:var(--green)}
+.inh-ask li a>span:first-child{display:block;font-size:15.5px;font-weight:600;color:var(--green)}
 .inh-ready h3{margin:0 0 8px;font-size:17.5px;color:var(--green)}
 .inh-ready .inh-easy{margin:14px 0;font-size:16px;color:var(--ink-2)}
 .inh-ready table{width:100%;border-collapse:collapse;margin:8px 0 0;font-size:15.5px}

@@ -43,7 +43,7 @@
   // 기간 확인. 1주택은 금액을 넣기 전에 공제율만 먼저 비교
   function terms(o){
     function stop(b,t){ clear('-'); show(b,t,b==='입력 확인'); return false; }
-    if(ONE){ $('lbl').textContent='2029년부터 팔면 더 내는 세금'; $('rate').hidden=true; }
+    if(ONE){ $('lbl').textContent='2029년부터 팔면 추가되는 세금'; $('rate').hidden=true; }
     if(num('holdM')>11||(ONE&&num('liveM')>11)) return stop('입력 확인','개월은 0부터 11까지 넣어 주세요.');
     if(blank('hold')||(ONE&&blank('live'))) return stop('0원',ONE?'보유기간과 거주기간을 넣으면 공제율부터 비교됩니다.':'보유기간과 금액을 넣으면 바로 비교됩니다.');
     if(ONE&&mon('live')>mon('hold')) return stop('입력 확인','거주기간이 보유기간보다 길 수 없습니다.');
@@ -60,10 +60,10 @@
     var o={sale:num('sale'),buy:num('buy'),cost:num('cost'),hold:num('hold'),live:ONE?num('live'):0};  // 공제율·세율은 다 채운 햇수로 정함(개월은 입력 확인에만 씀)
     if(!terms(o)) return;
     if(ONE&&o.sale<=12e8){ clear('0원'); show('0원','12억원 이하로 팔면 비과세 요건을 갖춘 경우 양도세가 없습니다.'+low(o),true); return; }
-    if(o.sale-o.buy-o.cost<=0){ clear('0원'); show('0원','양도차익이 없어 낼 양도세가 없습니다.',true); return; }
+    if(o.sale-o.buy-o.cost<=0){ clear('0원'); show('0원','양도차익이 없어 납부할 양도소득세가 없습니다.',true); return; }
     var r=T.calc(o), A=T.amt, d=r[T.to][A]-r[T.from][A], cap=K.some(function(k){return r[k].capped});
     K.forEach(function(k){ $('p-'+k).textContent=won(r[k][A])+(r[k].capped?' 이상':''); $('s-'+k).textContent=(ONE?'공제율 '+(r[k].ltRate?lt(r[k]):'0%'):'세율 '+rate(r[k]).replace('단기 세율 ','')+', 공제 '+lt(r[k])); });
-    show(cap&&!d?'확인 필요':cap?kor(Math.floor(d/1e4)*1e4)+' 이상':won(d),cap?'공제 한도에 걸려 세금이 더 많을 수도 있습니다. 상담으로 확인하세요.':(d?T.diff:T.same)+low(o),true);
+    show(cap&&!d?'확인 필요':cap?kor(Math.floor(d/1e4)*1e4)+' 이상':won(d),cap?'공제 한도가 적용되어 세금이 더 많을 수도 있습니다. 상담으로 확인하세요.':(d?T.diff:T.same)+low(o),true);
     $('tb').innerHTML=row('양도차익',function(k){return amt(r[k].gain)})+
       (ONE?row('12억 초과분',function(k){return amt(r[k].taxGain)}):'')+
       row(ONE?'공제율':'세율',function(k){return ONE?(r[k].ltRate?lt(r[k]):'-'):rate(r[k])})+

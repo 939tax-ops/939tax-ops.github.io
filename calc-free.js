@@ -29,8 +29,8 @@
     var back=val('fmode')==='n', y27=val('fdate')==='27', rate=y27&&!$('fkeep').checked?2:3, label=rate===3?'3.3%':'2.2%';
     $('fkeepWrap').hidden=!y27;
     $('fq1').textContent=back?'주려는 실수령액':'지급액';
-    $('fq1s').textContent=back?'(세금 뗀 뒤 실제로 받는 금액)':'(세금 떼기 전, 계약 금액)';
-    $('frlabel').innerHTML='<span class="n">4</span>'+(back?'계약해야 할 지급액 <small>(세금 떼기 전)</small>':'실제 지급할 금액 <small>('+label+' 공제 후)</small>');
+    $('fq1s').textContent=back?'(원천징수 후 실제로 받는 금액)':'(원천징수 전, 계약 금액)';
+    $('frlabel').innerHTML='<span class="n">4</span>'+(back?'계약해야 할 지급액 <small>(원천징수 전)</small>':'실제 지급할 금액 <small>('+label+' 공제 후)</small>');
     var input=num('famt');
     if(!input){ $('fsum').textContent='0원'; $('fsub').textContent=(back?'주려는 실수령액':'지급액')+'을 넣으면 바로 산출됩니다.'; $('ftbl').innerHTML=''; $('fmsg').textContent=''; $('fmini').hidden=true; return; }
     var pay=back?payFor(input,rate):input, r=calc(pay,rate), head=back?pay:r.net;
