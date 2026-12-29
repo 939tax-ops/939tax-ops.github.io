@@ -1761,3 +1761,5 @@ h2.sec{border-bottom-width:1.5px}
 h1 .h1-sub,h1 .h1-sub .kp{font-weight:500}
 .ref-box{border-width:1px !important}
 @media (max-width:760px){.ld-ask h2{font-weight:600}}
+/* 2026-12-29 글과 영상 글: 경로 표시 줄이 상단 메뉴에 붙지 않게(계산기·업무 안내와 같은 28px) */
+.narrow>article>.crumb{padding-top:28px}
