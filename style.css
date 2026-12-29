@@ -1822,3 +1822,4 @@ h1 .h1-sub,h1 .h1-sub .kp{font-weight:500}
 @media (min-width:761px){.h2-rep-tx{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}.h2-rep-tx .h2-more{align-self:start}.h2-rep-tx .h2-rep-q,.h2-rep-tx .h2-cv{grid-column:1/-1}.h2-rep-tx .h2-cv{margin-bottom:0}}
 @media (max-width:760px){.h2-rep-ph{grid-row:1/3}.h2-rep-tx h2{align-self:end;margin:0}.h2-rep-tx .h2-more{grid-column:2;grid-row:2;align-self:start}.h2-rep-tx .h2-cv{margin-bottom:0}}
 @media (max-width:340px){.mini{font-size:13px}.mini b{font-size:16px}}
+@media (min-width:761px){.h2-rep-in{grid-template-columns:260px minmax(0,max-content);justify-content:center;gap:56px}.h2-rep-tx{align-items:center}.h2-rep-tx h2{margin:0}.h2-rep-tx .h2-more{align-self:center}.h2-rep-tx .h2-rep-q{margin-top:14px}}
