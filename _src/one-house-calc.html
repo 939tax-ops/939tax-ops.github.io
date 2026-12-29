@@ -1,0 +1,97 @@
+<div class="wrap ldw" style="padding-top:28px;max-width:980px">
+<p class="crumb"><a href="/">홈</a> › <a href="/calculators/">세금 계산기</a> › <span class="nw">1주택 양도세 연도별 비교 계산기</span></p>
+<h1 style="color:var(--green);margin:6px 0 8px;font-size:30px">1주택 양도세 연도별 비교 계산기</h1>
+<p class="lead" style="margin:0 0 18px"><b>1세대 1주택 비과세 요건을 갖춘 12억원 초과 주택</b>용입니다. 보유기간과 거주기간이 같을 때 <span class="nw">파는 해에 따라</span> 세금이 얼마나 다른지 비교합니다.</p>
+
+<form class="calc2" id="ld" data-kind="one" onsubmit="return false">
+<div class="c-in">
+<p class="c-q ld-q"><span>1</span>보유기간 <small>몇 년을 가지고 계셨나요?</small></p>
+<div class="ld-ym"><div class="amt"><input type="text" id="hold" inputmode="numeric" maxlength="2" placeholder="0" autocomplete="off" aria-label="보유기간 년"><em>년</em></div><div class="amt"><input type="text" id="holdM" inputmode="numeric" maxlength="2" placeholder="0" autocomplete="off" aria-label="보유기간 개월"><em>개월</em></div></div>
+<p class="c-q ld-q"><span>2</span>거주기간 <small>그중 몇 년을 거주하셨나요?</small></p>
+<div class="ld-ym"><div class="amt"><input type="text" id="live" inputmode="numeric" maxlength="2" placeholder="0" autocomplete="off" aria-label="거주기간 년"><em>년</em></div><div class="amt"><input type="text" id="liveM" inputmode="numeric" maxlength="2" placeholder="0" autocomplete="off" aria-label="거주기간 개월"><em>개월</em></div></div>
+<p class="ld-tip">거주하지 않으셨다면 0을 넣어 주세요.</p>
+<p class="c-q ld-q"><span>3</span>양도가액 <small>얼마에 파시나요?</small></p>
+<div class="amt"><input type="text" id="sale" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="양도가액"><em>원</em></div>
+<div class="won" data-for="sale"></div>
+<div class="quick" data-for="sale"><button type="button" data-add="10000000">+1천만</button><button type="button" data-add="100000000">+1억</button><button type="button" data-add="1000000000">+10억</button><button type="button" data-clear>지우기</button></div>
+<p class="c-q ld-q"><span>4</span>취득가액 <small>얼마에 사셨나요?</small></p>
+<div class="amt"><input type="text" id="buy" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="취득가액"><em>원</em></div>
+<div class="won" data-for="buy"></div>
+<div class="quick" data-for="buy"><button type="button" data-add="10000000">+1천만</button><button type="button" data-add="100000000">+1억</button><button type="button" data-add="1000000000">+10억</button><button type="button" data-clear>지우기</button></div>
+<p class="c-q ld-q"><span>5</span>필요경비 <small>취득세, 부동산 중개비 등</small></p>
+<div class="amt"><input type="text" id="cost" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="필요경비"><em>원</em></div>
+<p class="ld-tip">모르시면 비워 두셔도 됩니다.</p>
+<div class="won" data-for="cost"></div>
+<div class="quick" data-for="cost"><button type="button" data-add="10000000">+1천만</button><button type="button" data-add="100000000">+1억</button><button type="button" data-add="1000000000">+10억</button><button type="button" data-clear>지우기</button></div>
+<p class="mini" id="mini" hidden><span>더 내는 세금</span> <b id="miniPay">0원</b> <a href="#out">자세히 ↓</a></p>
+</div>
+<div class="c-out">
+<div class="result2" id="out" aria-live="polite">
+<p class="r-label" id="lbl">2029년부터 팔면 더 내는 세금</p>
+<p class="big" id="big">0원</p>
+<p class="r-sub" id="sub">보유기간과 거주기간을 넣으면 공제율부터 비교됩니다.</p>
+<ul class="ld-cmp">
+<li><span><b>2027년</b><small id="s-y27" data-d="보유기간 + 거주기간 공제">보유기간 + 거주기간 공제</small></span><em id="p-y27">-</em></li>
+<li><span><b>2028년</b><small id="s-y28" data-d="거주기간 공제가 커짐">거주기간 공제가 커짐</small></span><em id="p-y28">-</em></li>
+<li class="hot"><span><b>2029년부터</b><small id="s-y29" data-d="거주기간만 공제">거주기간만 공제</small></span><em id="p-y29">-</em></li>
+</ul>
+<p class="note">양도소득세와 지방소득세를 합한 참고용 예상 금액입니다. <br>계속 거주하면 거주기간이 늘어 <span class="nw">차이가 줄어들 수도 있습니다.</span></p>
+</div>
+</div>
+</form>
+
+<details class="how ld-how" id="ldHow" hidden><summary>계산 과정 보기</summary>
+<table><thead><tr><th scope="col">(만원)</th><th scope="col">2027년</th><th scope="col">2028년</th><th scope="col">2029년부터</th></tr></thead><tbody id="tb"></tbody></table>
+</details>
+
+<section class="ld-ask" id="ldCase">
+<h2>이런 경우는 세금이 달라질 수도 있습니다</h2>
+<p>해당하는 항목을 고르고 상담을 신청하시면, 계산한 금액과 함께 전달됩니다.</p>
+<div class="ld-opts one"><label><input type="checkbox" value="비과세가 되는지 모르겠음"><span>비과세가 되는지 잘 모르겠습니다</span></label><label><input type="checkbox" value="전근·치료 등으로 살지 못한 기간"><span>전근이나 치료로 살지 못한 기간이 있습니다</span></label><label><input type="checkbox" value="공동명의·상속 등 다른 사정"><span>공동명의나 상속 등 다른 사정이 있습니다</span></label></div>
+<div class="ld-btns"><a class="btn primary" href="/contact/#f-lc">이 내용으로 상담 신청하기</a><a class="btn kk" href="https://pf.kakao.com/_TVxdkn/chat" target="_blank" rel="noopener">카카오톡 상담</a></div>
+</section>
+
+<details class="box fold" style="margin-top:28px" open><summary class="label">해마다 달라지는 공제율과 공제 한도</summary>
+<p>2027년까지는 <b>장기보유특별공제</b>, 2028년부터는 <b>장기거주 소득공제</b>라고 합니다.</p>
+<table class="ld-t"><thead><tr><th></th><th>2027년</th><th>2028년</th><th>2029년부터</th></tr></thead><tbody>
+<tr><th>보유기간</th><td>1년에 4%<br>최대 40%</td><td>1년에 2%<br>최대 20%</td><td>-</td></tr>
+<tr><th>거주기간</th><td>1년에 4%<br>최대 40%</td><td>1년에 6%<br>최대 60%</td><td>1년에 8%<br>최대 80%</td></tr>
+<tr><th>공제 한도</th><td>없음</td><td><b>20억원</b></td><td><b>10억원</b></td></tr>
+</tbody></table>
+<ul>
+<li>3년 이상 보유하고 2년 이상 거주해야 이 공제율이 적용됩니다.</li>
+<li>10년 이상 거주했다면 어느 해에 팔아도 공제율은 80%로 같습니다.</li>
+<li><b>공제 한도</b>: 2028년부터는 공제율이 높아도 정해진 금액까지만 빼 줍니다. 공제율이 80%라면 양도차익이 2028년에는 25억원, 2029년부터는 12억 5천만원을 넘을 때 한도를 확인하셔야 합니다. 한도를 적용하는 순서는 시행령에 따라 달라질 수도 있습니다.</li>
+<li>2027년부터 10년 이상 거주한 30억원 이하 주택은 기본공제가 250만원에서 2,500만원으로 늘어납니다. 가족 등 특수관계인에게 파는 경우는 제외됩니다.</li>
+</ul>
+<p>계약한 날이 아니라 <b>잔금일과 등기접수일 중 빠른 날</b>로 나뉩니다.<br>계약을 먼저 해도 잔금과 등기가 해를 넘기면 다음 해 기준으로 계산합니다.</p>
+</details>
+
+<details class="box fold" style="margin-top:16px"><summary class="label">이 계산기에 반영하지 않은 내용</summary>
+<ul>
+<li>집이 2채 이상인 경우, 일시적 2주택이나 상속주택 등 1주택으로 보는 특례</li>
+<li>비과세 요건을 갖췄는지에 대한 판단. 2년 이상 보유해야 하고, 취득 당시 조정대상지역이었다면 2년 이상 거주도 필요합니다.</li>
+<li>공동명의, 상속이나 증여로 받은 집, 재건축·재개발한 집, 상가와 함께 있는 집</li>
+<li>전근이나 치료 등으로 살지 못한 기간의 인정(2028년부터)</li>
+<li>공제 한도에 걸리는 집의 정확한 세금: '이상' 또는 '확인 필요'로 표시하며, 상담으로 확인하셔야 합니다.</li>
+<li>보유기간과 거주기간은 어느 해에 팔아도 같다고 보고 비교합니다.</li>
+</ul>
+<p class="src">소득세법 제95조 제5항, 제6항, 제8항</p>
+</details>
+
+<details class="box fold" style="margin-top:16px"><summary class="label">계산 기준</summary>
+<ul>
+<li>양도차익 = 양도가액 - 취득가액 - 필요경비</li>
+<li>12억원까지는 비과세, 넘는 부분만 과세: 양도차익 × (양도가액 - 12억원) ÷ 양도가액</li>
+<li>보유기간과 거주기간은 1년을 다 채운 햇수로 공제율을 정합니다. 10년 8개월은 10년으로 계산합니다.</li>
+<li>거주 2년 미만: 2027년은 1년에 2%(최대 30%), 2028년은 1년에 1%(최대 15%), 2029년부터는 공제 없음. 2028년 이후 시행령이 바뀌면 달라질 수도 있습니다.</li>
+<li>세율 6~45%, 지방소득세는 양도소득세의 10%</li>
+</ul>
+<p class="src">소득세법 제55조 제1항, 제89조 제1항 제3호, 제95조, 제103조 제1항, 같은 법 시행령 제154조 제1항, 제159조의4, 제160조 제1항, 부칙(법률 제22151호, 2026.12.22. 공포) 제1조 제1호, 제11조, 제13조</p>
+</details>
+
+
+<p class="fine" style="margin-top:28px"><b>면책 고지</b>&nbsp; 이 계산기는 2026년 12월 29일까지 공포된 법령을 기준으로 한 참고용 산출 결과로, 세무 자문이나 실제 신고 세액이 아닙니다. 고르신 조건대로만 계산하며, 개별 사정·입력 오류·계산기 자체의 오류로 실제 세액과 다를 수 있습니다. 이 결과만을 근거로 한 판단·신고로 생긴 손해에 대하여는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. <a href="/disclaimer/">전문 보기</a></p>
+</div>
+<script src="/calc-cg.js" defer></script>
+<script src="/calc-cmp.js" defer></script>

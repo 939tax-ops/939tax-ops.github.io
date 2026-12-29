@@ -823,6 +823,12 @@ SEARCH_TOOLS = [
  ("양도소득세 계산기", "/calculators/capital-gains/", "계산기",
   "주택(비과세·과세·다주택 중과)과 상가·토지(비사업용 토지 포함)를 나눠 보유·거주 기간별 예상 양도세를 계산합니다. 참고용입니다.",
   "양도세 양도소득세 집 팔 때 주택 매도 1주택 비과세 12억 고가주택 장기보유특별공제 다주택 중과 2주택 3주택 상가 토지 비사업용"),
+ ("1주택 양도세 연도별 비교 계산기", "/calculators/one-house-capital-gains/", "계산기",
+  "12억원이 넘는 1세대 1주택을 2027년, 2028년, 2029년부터 팔 때의 세금을 나란히 비교합니다.",
+  "1주택 양도세 양도소득세 고가주택 12억 장기보유특별공제 장기거주 소득공제 거주기간 보유기간 2028년 2029년 개편"),
+ ("비사업용 토지 양도세 계산기", "/calculators/non-business-land/", "계산기",
+  "비사업용 토지를 2027년까지 팔 때와 2028년부터 팔 때의 양도세를 나란히 비교합니다.",
+  "비사업용 토지 땅 시골 땅 농지 밭 논 임야 산 나대지 양도세 양도소득세 2028년 장기보유특별공제 배제 중과 10% 20%"),
  ("1주택 취득세 계산기", "/calculators/acquisition-tax/", "계산기",
   "주택 1채를 살 때 취득세·지방교육세·농어촌특별세를 생애최초 감면 적용 여부별로 계산합니다.",
   "취득세 지방세 생애최초 감면 집 매수 아파트 지방교육세 농어촌특별세"),
@@ -1156,13 +1162,12 @@ def build_location():
 </section></div>'''
     write("location/index.html", page(f"찾아오는 길 | {NAME} {PERSON}", "청량리역 4번 출구 도보 1~2분, 롯데캐슬SKY-L65 섹션오피스 13층 1313호. 1호선·버스·기차·경의중앙선·자차(지하 4층 주차, 2시간 무료)별로 사진으로 안내합니다.", "/location/", body, "about", [{"@type": "WebPage", "@id": SITE + "/location/", "name": "세무회계택 오시는 길", "description": "청량리역 4번 출구에서 도보 약 1~2분. 1호선·버스(청량리역 버스환승센터)는 4번 출구, 기차·경의중앙선은 1번 출구로 나와 4번 출구 앞으로. 롯데캐슬SKY-L65 섹션오피스 입구로 들어와 13층 1313호. 자차는 내비에 동대문구 왕산로 200 검색 후 지하 4층 주차(업무시설 엘리베이터 이용, 2시간 무료 등록).", "url": SITE + "/location/"}]))
 
-# 1주택 양도세 연도별 비교 계산기: 원본은 _draft/(git 제외). 공개하려면 True 로 바꾸고 build 후 push
-YANGDO_ENABLED = False
-
 CALCS = [
     ("경정청구", "경정청구 확인 계산기", "2021~2025년분 놓친 감면·공제 확인, <span class=\"nw\">1차 무료 검토</span>", "/calculators/amended-return/"),
     ("증여세", "증여세 계산기", "관계별 공제·10년 합산·혼인출산 공제를 반영한 예상 증여세", "/calculators/gift-tax/"),
     ("양도소득세", "양도소득세 계산기", "주택·상가·토지를 나눠 <span class=\"nw\">보유·거주 기간별로</span> 계산한 예상 양도세", "/calculators/capital-gains/"),
+    ("양도소득세", "1주택 양도세 연도별 비교 계산기", "12억원 넘는 1주택, <span class=\"nw\">2027·2028·2029년에</span> 팔 때 세금 비교", "/calculators/one-house-capital-gains/"),
+    ("양도소득세", "비사업용 토지 양도세 계산기", "2027년까지 팔 때와 <span class=\"nw\">2028년부터 팔 때</span> 양도세 비교", "/calculators/non-business-land/"),
     ("취득세", "1주택 취득세 계산기", "1주택 취득세·지방교육세·농어촌특별세, 생애최초 감면 반영", "/calculators/acquisition-tax/"),
     ("신고기한", "신고기한 계산기", "양도·증여·상속·취득세 등 신고기한, <span class=\"nw\">주말·공휴일까지</span> 반영", "/calculators/filing-deadline/"),
     # ("가산세", "가산세 계산기", "신고·납부가 늦었을 때 붙는 가산세"),  # 2026-10-20 숨김(준비 중 카드)
@@ -1230,6 +1235,16 @@ def build_cg_calc():  # 양도소득세 계산기(2026.10.14) — 주택/상가�
                "주택(1세대 1주택 비과세·과세·다주택 중과)과 상가·토지(비사업용 토지 포함)를 나눠 보유·거주 기간별 예상 양도소득세와 지방소득세를 계산하는 참고용 계산기입니다.",
                "/calculators/capital-gains/", tpl, "calc", ld))
 
+def build_land_calc():  # 비사업용 토지 양도세 계산기(2026.12.29) — 2027년까지/2028년부터 비교. 세율은 calc-cg.js, 화면은 calc-cmp.js(1주택 비교와 함께 씀)
+    tpl = open(os.path.join(ROOT, "_src", "land-calc.html"), encoding="utf-8").read()
+    ld = [{"@type": "WebApplication", "name": "비사업용 토지 양도세 계산기", "url": SITE + "/calculators/non-business-land/",
+           "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko",
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": SITE + "/#org"}}]
+    write("calculators/non-business-land/index.html",
+          page(f"비사업용 토지 양도세 계산기 (2027년·2028년 비교) | {NAME}",
+               "비사업용 토지를 2027년까지 팔 때와 2028년부터 팔 때의 양도소득세를 나란히 계산합니다. 2028년부터 세율 20% 추가, 장기보유특별공제 배제를 반영한 참고용 계산기입니다.",
+               "/calculators/non-business-land/", tpl, "calc", ld))
+
 def build_deadline_calc():  # 신고기한 계산기(2026.10.20) — 양도·증여·상속·취득세·사업자등록, 주말·공휴일 연기 반영
     tpl = open(os.path.join(ROOT, "_src", "filing-deadline-calc.html"), encoding="utf-8").read()
     ld = [{"@type": "WebApplication", "name": "신고기한 계산기", "url": SITE + "/calculators/filing-deadline/",
@@ -1278,18 +1293,14 @@ def build_claim_calc():   # 2026.10.22 09편 경정청구 확인 계산기(1차 
                "2021~2025년분 놓친 창업감면, 중소기업 특별세액감면, 통합고용세액공제와 근로자 부양가족·월세 공제를 연도별로 넣으면 돌려받을 수 있는 세금 범위를 보여 주고, 1차 무료 검토를 접수합니다.",
                "/calculators/amended-return/", tpl, "calc", ld))
 
-def build_yangdo_calc():
-    if not YANGDO_ENABLED:
-        return
-    import shutil
-    shutil.copyfile(os.path.join(ROOT, "_draft", "calc-yangdo.js"), os.path.join(ROOT, "calc-yangdo.js"))
-    tpl = open(os.path.join(ROOT, "_draft", "yangdo-1house-calc.html"), encoding="utf-8").read()
+def build_one_calc():  # 1주택 양도세 연도별 비교 계산기(2026.12.29) — 2027/2028/2029년부터. 세율·공제율은 calc-cg.js, 화면은 calc-cmp.js(비사업용 토지와 함께 씀)
+    tpl = open(os.path.join(ROOT, "_src", "one-house-calc.html"), encoding="utf-8").read()
     ld = [{"@type": "WebApplication", "name": "1주택 양도세 연도별 비교 계산기", "url": SITE + "/calculators/one-house-capital-gains/",
            "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": SITE + "/#org"}}]
     write("calculators/one-house-capital-gains/index.html",
-          page(f"1주택 양도세 계산기 2026~2029 연도별 비교 | {NAME}",
-               "1세대 1주택을 2026년, 2027년, 2028년, 2029년 이후에 팔 때 장기보유특별공제 개편(장기거주 소득공제, 정부안)에 따라 달라지는 양도소득세를 나란히 계산합니다.",
+          page(f"1주택 양도세 계산기 (2027·2028·2029년 비교) | {NAME}",
+               "12억원이 넘는 1세대 1주택을 2027년, 2028년, 2029년 이후에 팔 때의 양도소득세를 나란히 계산합니다. 거주기간 중심으로 바뀌는 장기보유특별공제 개편을 반영한 참고용 계산기입니다.",
                "/calculators/one-house-capital-gains/", tpl, "calc", ld))
 
 FORM_URL = ""  # 구글 폼 주소가 정해지면 넣는다
@@ -1630,7 +1641,7 @@ def build_fees():
 
 def build_sitemap(posts):
     today = datetime.date.today().isoformat()
-    urls = [("/", today), ("/qa/", today), ("/about/", today), ("/location/", today), ("/calculators/", today), ("/calculators/gift-tax/", today), ("/calculators/bookkeeping-fee/", today), ("/calculators/acquisition-tax/", today), ("/calculators/capital-gains/", today), ("/calculators/filing-deadline/", today), ("/calculators/four-insurance/", today), ("/calculators/freelancer-withholding/", today), ("/calculators/amended-return/", today), ("/contact/", today), ("/disclaimer/", today), ("/services/", today), ("/fees/", today)] + ([("/privacy/", today)] if LEAD_ENABLED else []) + [(f"/services/{k}/", today) for k, _, _ in ALL_SERVICES] + ([("/calculators/one-house-capital-gains/", today)] if YANGDO_ENABLED else [])
+    urls = [("/", today), ("/qa/", today), ("/about/", today), ("/location/", today), ("/calculators/", today), ("/calculators/gift-tax/", today), ("/calculators/bookkeeping-fee/", today), ("/calculators/acquisition-tax/", today), ("/calculators/capital-gains/", today), ("/calculators/one-house-capital-gains/", today), ("/calculators/non-business-land/", today), ("/calculators/filing-deadline/", today), ("/calculators/four-insurance/", today), ("/calculators/freelancer-withholding/", today), ("/calculators/amended-return/", today), ("/contact/", today), ("/disclaimer/", today), ("/services/", today), ("/fees/", today)] + ([("/privacy/", today)] if LEAD_ENABLED else []) + [(f"/services/{k}/", today) for k, _, _ in ALL_SERVICES]
     urls += [(f"/qa/{p['slug']}/", p.get("updated", p["date"])) for p in posts]
     urls += [("/area/dongdaemun/", today)]
     urls += [("/video/", today)] + [(f'/video/{v["slug"]}/', v["date"]) for v in VIDEOS if v.get("slug")]
@@ -1699,7 +1710,7 @@ if __name__ == "__main__":
     posts.sort(key=lambda p: (p["date"], p["title"]), reverse=True)
     for p in posts: build_post(p, posts)
     build_qa_index(posts); build_home_v2(posts)  # 홈 개편 적용(2026-10-14) — 이전 홈은 build_home()에 보관
-    build_about(); build_location(); build_calc_index(); build_gift_calc(); build_fee_calc(); build_acq_calc(); build_4ins_calc(); build_free_calc(); build_claim_calc(); build_yangdo_calc(); build_cg_calc(); build_deadline_calc(); build_contact(); build_area(); build_disclaimer(); build_404(); build_videos(); build_search_index(posts); build_services(posts); build_fees(); build_privacy()
+    build_about(); build_location(); build_calc_index(); build_gift_calc(); build_fee_calc(); build_acq_calc(); build_4ins_calc(); build_free_calc(); build_claim_calc(); build_one_calc(); build_cg_calc(); build_land_calc(); build_deadline_calc(); build_contact(); build_area(); build_disclaimer(); build_404(); build_videos(); build_search_index(posts); build_services(posts); build_fees(); build_privacy()
     build_sitemap(posts); build_feed(posts); build_llms(posts)
     print("built", len(posts), "posts")
     check_js()

@@ -24,6 +24,8 @@
 - [경정청구 확인 계산기](https://tax939.com/calculators/amended-return/): 2021~2025년분 놓친 감면·공제 확인, 1차 무료 검토
 - [증여세 계산기](https://tax939.com/calculators/gift-tax/): 관계별 공제·10년 합산·혼인출산 공제를 반영한 예상 증여세
 - [양도소득세 계산기](https://tax939.com/calculators/capital-gains/): 주택·상가·토지를 나눠 보유·거주 기간별로 계산한 예상 양도세
+- [1주택 양도세 연도별 비교 계산기](https://tax939.com/calculators/one-house-capital-gains/): 12억원 넘는 1주택, 2027·2028·2029년에 팔 때 세금 비교
+- [비사업용 토지 양도세 계산기](https://tax939.com/calculators/non-business-land/): 2027년까지 팔 때와 2028년부터 팔 때 양도세 비교
 - [1주택 취득세 계산기](https://tax939.com/calculators/acquisition-tax/): 1주택 취득세·지방교육세·농어촌특별세, 생애최초 감면 반영
 - [신고기한 계산기](https://tax939.com/calculators/filing-deadline/): 양도·증여·상속·취득세 등 신고기한, 주말·공휴일까지 반영
 - [급여 실수령액·4대보험 계산기](https://tax939.com/calculators/four-insurance/): 4대보험·소득세를 뺀 실수령액, 세후 금액으로 세전 급여 역산

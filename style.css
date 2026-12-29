@@ -1707,3 +1707,32 @@ article h1 .h1-sub{display:block;margin-top:6px;font-size:.66em;font-weight:600;
 @media (hover:hover){.hf-fee:hover{background:var(--tint)}}
 @media (min-width:761px){.hf-svc .h{grid-area:1/1}.hf-svc .g{grid-area:1/2/3/3}.hf-fee{grid-area:2/1;align-self:end}}
 @media (max-width:760px){.hf-fee{margin-top:14px;padding:11px 14px;font-size:15.5px}.hf-svc .hf-fee small{display:block;font-size:13px}}
+
+/* 2026-12-29 파는 해별 비교 계산기(비사업용 토지, 1주택) */
+.ldw .r-sub{word-break:keep-all;text-wrap:balance}
+.ld-cmp{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.25)}
+.ld-cmp li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.ld-cmp b{display:block;font-size:16px}
+.ld-cmp small{display:block;font-size:13px;opacity:.85;margin-top:1px;word-break:keep-all}
+.ld-cmp em{font-style:normal;font-weight:800;font-size:18px;white-space:nowrap}
+.ld-cmp .hot b,.ld-cmp .hot em{color:var(--yellow)}
+.ld-how{margin-top:16px;border:1px solid var(--line);border-radius:3px;padding:14px 18px}
+.ld-how table,.ld-t{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.ld-t{margin:4px 0 14px}
+.ld-how th,.ld-how td,.ld-how td:last-child,.ld-t th,.ld-t td{padding:9px 4px;text-align:center;border:0;border-bottom:1px solid var(--line);font-weight:400;background:none;color:var(--text);white-space:nowrap}
+.ld-how thead th,.ld-t thead th{font-weight:700;border-bottom:3px double var(--ink-7);line-height:1.4}
+.ld-how tbody th,.ld-t tbody th{font-weight:700}
+.ld-how tr.total th,.ld-how tr.total td{font-weight:800;color:var(--green);border-top:2px solid var(--text);border-bottom:0}
+.ld-ask{margin-top:28px;padding:22px;border:1px solid var(--green);border-radius:3px;background:var(--surface);font-family:var(--sans)}
+.ld-ask h2{margin:0 0 6px;font-size:21px;color:var(--green)}
+.ld-ask p{margin:0 0 14px;font-size:15.5px;color:var(--ink-3)}
+.ld-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.ld-opts label{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}
+.ld-opts input{width:20px;height:20px;flex:none;margin:0;accent-color:#13391E}
+.ld-opts.one{grid-template-columns:1fr}
+.ld-q small{font-weight:400;font-size:15.5px;color:var(--sub);margin-left:4px}
+.ld-ym{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ld-tip{margin:6px 0 0;font-size:14px;color:var(--sub);word-break:keep-all}
+.ld-btns{display:flex;gap:10px;margin-top:18px}
+.ld-btns .btn{flex:1;justify-content:center;text-align:center;margin:0}
+@media (max-width:760px){.ld-q small{display:block;margin:2px 0 0 32px}.ld-yr{display:block}.ld-ask{padding:18px 16px}.ld-ask h2{font-size:18.5px}.ld-ask p{font-size:15px}.ld-opts{grid-template-columns:1fr}.ld-opts label{font-size:15.5px}.ld-btns{flex-direction:column}.ld-how{padding:12px 10px}.ld-how table,.ld-t{font-size:13.5px}.ld-how th,.ld-how td,.ld-how td:last-child,.ld-t th,.ld-t td{padding:8px 1px}.ld-how thead th:first-child{width:29%}.ldw .quick button{padding:5px 10px}.ld-cmp em{font-size:17px}.ldw .mini span{font-size:14px;white-space:nowrap}.ldw .mini b{font-size:17px;white-space:nowrap}.ldw .mini{flex-wrap:wrap}.ldw .big{overflow-wrap:anywhere}.ld-cmp li{flex-wrap:wrap}.ld-cmp li>span{flex:1 1 0}.ld-cmp em{margin-left:auto}}

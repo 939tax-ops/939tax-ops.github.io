@@ -15,14 +15,20 @@
       r.ratio=(o.sale-12e8)/o.sale;
     }
     var heavy=house&&!o.exempt?o.heavy:0, nonbiz=!house&&o.nonbiz;
-    if(o.hold>=3&&!heavy){
+    if(o.hold>=3&&!heavy&&!(nonbiz&&o.y28)){  // 2028.1.1. 이후 양도하는 비사업용 토지는 공제 배제(개정 제95조④3)
       if(house&&o.exempt&&o.live>=2){ r.ltRate=Math.min(0.04*o.hold,0.4)+Math.min(0.04*o.live,0.4); r.ltKind='표2 (1세대 1주택·거주 2년 이상)'; }
       else { r.ltRate=Math.min(0.02*o.hold,0.3); r.ltKind='표1'; }
     }
     var tg=Math.floor(r.gain*r.ratio);
-    r.taxGain=tg; r.lt=Math.floor(tg*r.ltRate);
+    r.taxGain=tg;
+    if(house&&o.exempt&&o.yr>=2028){ // 1주택 2028년·2029년 이후 양도(비교 계산기 전용): 개정 제95조② 표1·표2, ⑤ 한도
+      var H=o.hold,L=o.live,p=0; r.ltKind='';
+      if(H>=3){ if(o.yr===2028) p=L>=2?Math.min(2*H,20)+Math.min(6*L,60):Math.min(H,15); else p=L>=2?Math.min(8*L,80):0; }
+      r.ltRate=p/100; r.lt=Math.floor(tg*p/100); var lim=o.yr===2028?20e8:10e8;
+      if(Math.floor(r.gain*p/100)>lim){ r.capped=true; r.lt=Math.min(r.lt,lim); }
+    } else r.lt=Math.floor(tg*r.ltRate);
     r.income=tg-r.lt; r.ded=(o.y27&&house&&o.exempt&&o.live>=10&&o.sale<=30e8)?25e6:25e5; r.base=Math.max(0,r.income-r.ded);
-    var b=r.base, add=heavy===2?0.2:heavy===3?0.3:nonbiz?0.1:0, sr=null;
+    var b=r.base, add=heavy===2?0.2:heavy===3?0.3:nonbiz?(o.y28?0.2:0.1):0, sr=null;  // y28·yr: 비교 계산기(calc-cmp.js)에서만 씀. 개정 제104조①8(법률 제22151호)
     if(!(house&&o.exempt)){ if(o.hold<1) sr=house?0.7:0.5; else if(o.hold<2) sr=house?0.6:0.4; }
     var t;
     if(add){ t=basic(b)+b*add; r.rateNote='기본세율 + '+Math.round(add*100)+'%'; if(sr!==null&&b*sr>t){ t=b*sr; r.rateNote='단기 세율 '+Math.round(sr*100)+'% (더 큰 쪽)'; } }
