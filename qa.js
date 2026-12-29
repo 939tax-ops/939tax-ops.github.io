@@ -40,7 +40,7 @@
       vbtn.parentNode.hidden = !vopen || vhit.length <= vmax;
       vbtn.textContent = '영상 접기 ▲';
       vtop.hidden = vhit.length <= vmax;
-      vtop.textContent = vopen ? '영상 접기 ▲' : '영상 ' + (vhit.length - vmax) + '개 펼치기 ▼';
+      vtop.textContent = vopen ? '영상 접기 ▲' : '영상 펼치기 ▼';
       vtop.setAttribute('aria-expanded', vopen ? 'true' : 'false');
     }
   }

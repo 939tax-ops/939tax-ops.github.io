@@ -538,7 +538,7 @@ def qa_item(p):
 # 순서 = 목록·Q&A 상단 노출 순서(앞 4개). 조회수 기준 정렬은 월 1회 확인해 이 순서를 바꿈. slug가 있는 영상만 요약 페이지를 만들고, 없으면 유튜브로 바로 연결
 # 영상 데이터: content/video/<번호>-<slug>.json 한 편에 파일 하나 (2026.10.11 build.py에서 분리 — 예약 작업이 새 영상 초안을 파일로만 추가하도록)
 #   '링크만' 영상(2026.11.28): points를 []로 두고 lead 한 줄만 — 상세 페이지에 영상 재생·한 줄 설명·상담 버튼만 나옴(목록·검색에는 똑같이 보임). cta 없으면 기본 문구
-#   필수 키: k(편 번호 2자리), yt(유튜브 ID), title(유튜브 제목 그대로), card(목록 카드용 짧은 제목 — 2줄에 맞게 25자 이내, 2026-10-25), date(업로드일 YYYY-MM-DD), topic(세무 Q&A 분류 키 — TOPICS 중 하나: biz·worker·vat·capital-gains·gift·audit·etc), slug, shot, lead, points[[소제목, 설명]...], cta, more[주소, 버튼글자](선택)
+#   필수 키: k(편 번호 2자리), yt(유튜브 ID), title(유튜브 제목 그대로), card(목록 카드용 짧은 제목 — PC 한 줄(223px)에 맞게 19~20자 이내, 2026-12-29), date(업로드일 YYYY-MM-DD), topic(세무 Q&A 분류 키 — TOPICS 중 하나: biz·worker·vat·capital-gains·gift·audit·etc), slug, shot, lead, points[[소제목, 설명]...], cta, more[주소, 버튼글자](선택)
 #   topic2(선택, 2026.12.06): 보조 분류 하나 — 영상 목록 분류 버튼에서 두 분류 모두에 보이고 개수에도 들어감
 #   썸네일: assets/yt/v<k>.jpg (640x360)
 def load_videos():
@@ -554,8 +554,8 @@ def load_videos():
         if v.get("topic2") and (v["topic2"] not in TOPIC_NAME or v["topic2"] == v["topic"]):  # 보조 분류(2026.12.06) — 두 분류에 다 걸치는 편(예: 13편 증여·상속·매매 → 상속·증여세 + 양도소득세)
             print(f'  [영상 보조 분류 확인 필요] {v.get("k")} topic2 {v.get("topic2")!r} → 무시')
             v.pop("topic2")
-        if len(v.get("card") or v["title"]) > 25:  # 카드 제목은 2줄 고정(2026-10-25) — 넘치면 뒤가 잘리므로 card 키로 짧게
-            print(f'  [영상 카드 제목 김 — card 키로 25자 이내로 줄이기] {v.get("k")} {(v.get("card") or v["title"])[:30]}')
+        if sum(13 if "가" <= c <= "힣" else 6.2 if c in " ,·" else 8.5 for c in (v.get("card") or v["title"])) > 222:  # 카드 제목은 PC에서 한 줄(2026-12-29) — 넘치면 두 줄이 되므로 card 키로 짧게
+            print(f'  [영상 카드 제목 김 — card 키로 20자 안팎으로 줄이기] {v.get("k")} {(v.get("card") or v["title"])[:30]}')
     return out
 
 VIDEOS = load_videos()
@@ -973,7 +973,7 @@ def build_home_v2(posts, out="index.html"):
 <div class="wrap"><section class="block h2-cta cta-photo">
 <h2>세금 고민, 먼저 편하게 남겨 주세요</h2>
 <p>신청 확인과 첫 연락은 무료입니다.<br>사안에 따라 비용이 발생할 수도 있는 경우에는 미리 안내해 드립니다.</p>
-<div class="btns"><a class="btn primary" href="/contact/">상담 신청</a><a class="btn kk" href="{KAKAO}" target="_blank" rel="noopener">{kk_ic}<span>카카오톡<i class="pc-only"> 상담</i></span></a><a class="btn loc" href="/location/">오시는 길</a><a class="btn ghost" href="tel:{TEL}">전화 {TEL}</a></div>
+<div class="hf-act act4"><a class="p" href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 15h6"/></svg><b>상담 신청</b></a><a class="k" href="{KAKAO}" target="_blank" rel="noopener">{kk_ic}<b>카카오톡<i class="pc-only"> 상담</i></b></a><a class="l" href="/location/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600z"/></svg><b>오시는 길</b></a><a class="t" href="tel:{TEL}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.800c1.400 2.800 3.700 5 6.500 6.500l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.4 0 .7-.2 1z"/></svg><b>{TEL}</b></a></div>
 <p class="h2-sub">이메일 <a href="mailto:{EMAIL}">{EMAIL}</a><br>청량리역 4번 출구 도보 1~2분</p>
 <p class="note">외근·상담 중에는 통화 연결이 어려울 수 있습니다. 카카오톡 채널이나 이메일로 남겨 주시면 확인 후 연락드리겠습니다.</p>
 </section></div>'''
@@ -1196,11 +1196,11 @@ def calc_cards(hide_soon=False):
 
 # 계산기 목록 묶음(2026-12-29): 상황별로 나눔. 새 계산기는 여기에도 한 줄 넣을 것(빠지면 빌드가 멈춤)
 CALC_GROUPS = [  # (id, 묶음 이름, 어떤 때, 계산기) — 세금 이름 + 상황 형식으로 통일(2026-12-29)
-    ("re", "양도소득세와 취득세", "부동산을 사고팔 때", [("/calculators/capital-gains/", "집, 상가, 토지를 팔 때 내는 세금"), ("/calculators/one-house-capital-gains/", "12억원 넘는 1주택의 연도별 양도세 비교"), ("/calculators/non-business-land/", "2028년 전후의 토지 양도세 비교"), ("/calculators/acquisition-tax/", "집을 살 때 내는 세금")]),
-    ("gift", "상속세와 증여세", "재산을 물려주고 받을 때", [("/calculators/gift-tax/", "가족에게 재산을 받을 때 내는 세금"), ("/calculators/inheritance-tax/", "가족이 돌아가셨을 때 내는 세금")]),
-    ("biz", "사업자 세금과 4대보험", "급여를 주고받을 때", [("/calculators/four-insurance/", "세금과 보험료를 뺀 월급"), ("/calculators/freelancer-withholding/", "프리랜서가 실제로 받는 금액")]),
+    ("re", "양도소득세와 취득세", "부동산을 사고팔 때", [("/calculators/capital-gains/", "부동산을 팔 때 내는 세금 계산"), ("/calculators/one-house-capital-gains/", "12억원 넘는 집의 양도 연도별 세금 비교"), ("/calculators/non-business-land/", "2028년 전후 양도 시기별 세금 비교"), ("/calculators/acquisition-tax/", "집을 살 때 내는 세금 계산")]),
+    ("gift", "상속세와 증여세", "재산을 물려주고 받을 때", [("/calculators/gift-tax/", "재산을 증여받을 때 내는 세금 계산"), ("/calculators/inheritance-tax/", "재산을 상속받을 때 내는 세금 계산")]),
+    ("biz", "사업자 세금과 4대보험", "급여를 주고받을 때", [("/calculators/four-insurance/", "세금과 보험료를 뺀 월급 계산"), ("/calculators/freelancer-withholding/", "세금을 떼고 실제로 받는 금액 계산")]),
     ("etc", "세금 환급과 신고기한", "미리 확인할 때", [("/calculators/amended-return/", "더 낸 세금의 환급 가능성 확인"), ("/calculators/filing-deadline/", "세금별 신고 마감일 확인")]),
-    ("fee", "기타", "세무기장을 맡기실 때", [("/calculators/bookkeeping-fee/", "매출액에 따른 월 기장료")]),
+    ("fee", "기타", "세무기장을 맡기실 때", [("/calculators/bookkeeping-fee/", "매출액에 따른 월 기장료 확인")]),
 ]
 CALC_SHORT = {  # 첫 화면 '세금 계산기' 칸에 쓰는 짧은 이름
     "/calculators/capital-gains/": "양도소득세", "/calculators/one-house-capital-gains/": "1주택 연도별 비교", "/calculators/non-business-land/": "비사업용 토지", "/calculators/acquisition-tax/": "취득세",
@@ -1533,13 +1533,24 @@ def inh_ready():
 <details class="box fold" style="margin-top:10px"><summary class="label">증여세 신고를 진행하면 필요한 서류</summary>{tbl(GIFT_LATER)}</details>
 <p class="inh-note">해당하는 항목만 준비하시면 됩니다.</p></section>'''
 
+# 주요 서비스 목록(2026-12-29). 서류 안내는 대표님 검토 전이라 '준비 중'만 표시
+SVC_GROUPS = [  # (묶음 이름, 어떤 때, [(서비스 키, 한 줄 설명)])
+    ("사업자 세금", "사업을 하고 계실 때", [("bookkeeping", "장부 작성과 매달 세무 관리"), ("tax-filing", "부가가치세, 종합소득세, 법인세 신고")]),
+    ("양도·상속·증여세", "재산을 팔거나 물려줄 때", [("capital-gains", "팔기 전 세액 검토와 양도 후 신고"), ("inheritance-gift", "예상 세액 검토와 신고")]),
+    ("세금 환급", "더 낸 세금이 있을 때", [("refund-claim", "빠뜨린 공제·감면 확인과 환급 청구")]),
+    ("세무조사", "세무서 연락을 받았을 때", [("tax-audit", "소명 자료 준비와 조사 대응")]),
+    ("기타", "결정하기 전에", [("tax-planning", "선택지별 세금 비교")]),
+]
+
 SVC2 = True  # 서비스 페이지 정리 적용(2026-10-14) — False로 바꾸면 이전 배치로 돌아감
 def build_services(posts):
-    cards = "".join(f'<a class="card svc" href="/services/{k}/"><b>{t}</b><span>{d}</span></a>' for k, t, d in ALL_SERVICES)  # 번호 뺌(2026.10.11 D+)
-    body = f'''<div class="wrap" style="padding-top:36px">
-<h1 style="color:var(--green);margin:0 0 10px">주요 서비스</h1>
-<p class="lead">개인·법인 사업자 세무부터 부동산·가족 간 세금까지, 세무회계택이 수행하는 업무입니다.</p>
-<section class="block" style="padding-top:12px"><div class="grid svc-grid">{cards}</div></section></div>'''
+    names = {k: t for k, t, _ in ALL_SERVICES}
+    assert sorted(k for _, _, L in SVC_GROUPS for k, _ in L) == sorted(names), "SVC_GROUPS에 빠진 서비스가 있습니다"
+    sec = "".join(f'<section><h2>{g} <small>{w}</small></h2><ul>' + "".join(f'<li><a href="/services/{k}/"><b>{names[k]}</b><span>{d}</span></a></li>' for k, d in L) + "</ul></section>" for g, w, L in SVC_GROUPS)
+    body = f'''<div class="wrap calc-idx svc-idx" style="padding-top:36px">
+<h1 style="color:var(--green);margin:0 0 6px">주요 서비스</h1>
+<p class="lead" style="margin:0 0 24px">개인·법인 사업자 세무부터 부동산·가족 간 세금까지, 세무회계택이 수행하는 업무입니다.</p>
+{sec}<section id="docs"><h2>서류 안내 <small>신고를 맡기실 때</small></h2><p class="doc-soon">준비 중</p></section></div>'''
     write("services/index.html", page(f"주요 서비스 | {NAME} {PERSON}", "세무회계택 김태형 세무사의 수행 업무 — 세무기장, 세금 신고대리, 양도소득세, 상속·증여세, 경정청구, 세무조사·조세불복, 절세상담.", "/services/", body, "svc"))
     for k, t, d in ALL_SERVICES:
         x = SERVICE_DETAIL[k]
