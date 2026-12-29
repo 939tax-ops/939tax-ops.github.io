@@ -55,7 +55,18 @@
     }
     return out;
   }
-  window.__dlCalc={calc:calc,parse:parse,ymd:ymd,roll:roll,monthEndPlus:monthEndPlus,afterMonths:afterMonths,RULES:RULES};
+  // 상속 날짜표(2026-12-29): 안 날 = 돌아가신 날로 봄. 첫날 빼고 N개월(민법 제157조·제160조·제161조)
+  function monthsFrom(d,n){var y=d.getFullYear(),m=d.getMonth()+n,l=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(d.getDate(),l));}
+  function plan(ev,foreign){
+    var six=monthEndPlus(ev,6), inh=foreign?monthEndPlus(ev,9):six;
+    var L=[{n:'사망신고',w:'주민센터',due:roll(monthsFrom(ev,1)).date},
+           {n:'상속포기·한정승인',w:'가정법원, 빚이 더 많을 때',due:roll(monthsFrom(ev,3)).date}];
+    if(foreign){ L.push({n:'취득세, 고인의 종합소득세',w:'구청·세무서',due:roll(six).date,hot:1}); L.push({n:'상속세',w:'세무서',due:roll(inh).date,hot:1}); }
+    else L.push({n:'상속세, 취득세, 고인의 종합소득세',w:'세무서·구청',due:roll(six).date,hot:1});
+    L.push({n:'배우자 재산 분할과 등기',w:'배우자가 5억원 넘게 상속받을 때',due:monthEndPlus(inh,9)});
+    return L;
+  }
+  window.__dlCalc={plan:plan,calc:calc,parse:parse,ymd:ymd,roll:roll,monthEndPlus:monthEndPlus,afterMonths:afterMonths,RULES:RULES};
 
   var $=function(id){return document.getElementById(id)};
   if(!$('dl')) return;
@@ -92,6 +103,17 @@
     if(t==='acq'){var a=val('acqk'); if(a==='g')return 'acqg'; if(a==='i')return $('acqF').checked?'acqif':'acqi'; return 'acq';}
     return t;
   }
+  function drawPlan(ev,today){
+    var P=$('inhPlan'); if(!P) return;
+    var ok=val('t')==='inh'&&ev&&ev.getFullYear()>=2020&&ev.getFullYear()<=2030; P.hidden=!ok; if(!ok){P.innerHTML='';return;}
+    var F=$('inhF').checked, h='<h2>돌아가신 뒤 챙길 날짜</h2><p>'+kd(ev)+'에 돌아가셨고, 그날 바로 아신 것으로 보고 계산했습니다.</p><table><thead><tr><th scope="col">할 일</th><th scope="col">기한</th><th scope="col">남은 날</th></tr></thead><tbody>';
+    plan(ev,F).forEach(function(x){var n=diffDays(today,x.due);h+='<tr'+(x.hot?' class="hot"':'')+'><th scope="row">'+x.n.replace(', 고인의',',<br>고인의')+'<small>'+x.w+'</small></th><td>'+x.due.getFullYear()+'년<br>'+(x.due.getMonth()+1)+'월 '+x.due.getDate()+'일 ('+WD[x.due.getDay()]+')</td><td>'+(n>0?n+'일':n===0?'오늘':'<span class="past">지남</span>')+'</td></tr>';});
+    h+='</tbody></table><ul>';
+    if(ev.getMonth()<5) h+='<li>1월 1일부터 5월 31일 사이에 돌아가셨고 전년도 종합소득세를 신고하지 않으셨다면, 전년도분도 같은 기한까지 신고하셔야 합니다.</li>';
+    if(F) h+='<li>외국에 주소를 둔 분이 상속인이라면 취득세도 상속세와 같은 날까지입니다.</li>';
+    h+='<li>상속포기와 한정승인은 상속개시를 안 날부터 셉니다. 빚이 더 많다는 사실을 나중에 아셨다면 기한이 달라질 수도 있습니다.</li><li>부동산 등기를 먼저 하시려면 취득세는 등기 접수일까지 내셔야 합니다.</li></ul>';
+    P.innerHTML=h;
+  }
   function run(){
     var t=val('t');
     $('cgWrap').hidden=t!=='cg'; $('giftWrap').hidden=t!=='gift'; $('inhWrap').hidden=t!=='inh'; $('acqWrap').hidden=t!=='acq';
@@ -99,8 +121,9 @@
     var lk=t==='acq'?({s:'acq',g:'acqg',i:'acqi'})[val('acqk')]:(t==='cg'&&val('cgk')==='b')?'cgb':t;
     var lb=/^(.*?) \((.*)\)$/.exec(LBL[lk][0]); $('evLabel').innerHTML=lb?lb[1]+' <small style="font-weight:400;color:var(--sub);font-size:14px">('+lb[2]+')</small>':LBL[lk][0]; $('evHint').textContent=LBL[lk][1]; $('evHint').hidden=!LBL[lk][1];
     var ev=parse($('ev').value), now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    drawPlan(ev,today);
     var R=RULES[key()];
-    $('rLabel').textContent=R.name+' '+(R.tax?'신고기한':'신청기한');
+    $('rLabel').textContent=R.tax?R.name.replace(/신고(·납부)?(?=$| \()/,'신고기한'):R.name.replace(/신청$/,'신청기한');
     if(!ev||ev.getFullYear()<2020||ev.getFullYear()>2030){ $('docs').hidden=true; LAST=null; }
     if(!ev){ $('due').textContent='날짜를 넣어 주세요'; $('sub').textContent=LBL[lk][0].replace(/ \(.*\)$/,'')+'을 넣으면 바로 계산됩니다.'; $('alert').hidden=true; $('tbl').innerHTML=''; $('msg').innerHTML=''; $('mini').hidden=true; return; }
     if(ev.getFullYear()<2020||ev.getFullYear()>2030){ $('due').textContent='날짜를 확인해 주세요'; $('sub').textContent='2020년~2030년 사이 날짜만 계산합니다.'; $('alert').hidden=true; $('tbl').innerHTML=''; $('msg').innerHTML=''; $('mini').hidden=true; return; }

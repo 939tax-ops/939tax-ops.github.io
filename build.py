@@ -827,6 +827,9 @@ SEARCH_TOOLS = [
  ("1주택 양도세 연도별 비교 계산기", "/calculators/one-house-capital-gains/", "계산기",
   "12억원이 넘는 1세대 1주택을 2027년, 2028년, 2029년부터 팔 때의 세금을 나란히 비교합니다.",
   "1주택 양도세 양도소득세 고가주택 12억 장기보유특별공제 장기거주 소득공제 거주기간 보유기간 2028년 2029년 개편"),
+ ("상속세 간단 계산기", "/calculators/inheritance-tax/", "계산기",
+  "배우자와 자녀 수, 상속재산과 빚을 넣으면 상속세가 나올지와 예상 금액 범위를 계산합니다. 참고용입니다.",
+  "상속세 상속 계산 부모님 돌아가시면 면제한도 10억 5억 일괄공제 배우자 상속공제 자녀 재산 물려받기"),
  ("비사업용 토지 양도세 계산기", "/calculators/non-business-land/", "계산기",
   "비사업용 토지를 2027년까지 팔 때와 2028년부터 팔 때의 양도세를 나란히 비교합니다.",
   "비사업용 토지 땅 시골 땅 농지 밭 논 임야 산 나대지 양도세 양도소득세 2028년 장기보유특별공제 배제 중과 10% 20%"),
@@ -914,9 +917,10 @@ def build_home_v2(posts, out="index.html"):
     """홈 구조 개편 시안(2026-10-14): 첫 화면 → 대표 세무사 → 업무 분야 → 수수료 → 진행 → 더 알아보기 → 연락."""
     svc = "".join(f'<a class="card svc" href="/services/{k}/"><b>{t}</b><span>{d}</span></a>' for k, t, d in SERVICES)
     qa3 = "".join(f'<li><a href="/qa/{p["slug"]}/">{esc(p["title"])}</a></li>' for p in posts[:3])
-    calcs = "".join(f'<a href="{u}">{n}</a>' for u, n in [("/calculators/amended-return/","경정청구"),("/calculators/gift-tax/","증여세"),("/calculators/capital-gains/","양도소득세"),("/calculators/acquisition-tax/","취득세"),("/calculators/filing-deadline/","신고기한"),("/calculators/four-insurance/","4대보험·실수령액"),("/calculators/freelancer-withholding/","프리랜서 3.3%"),("/calculators/bookkeeping-fee/","기장료")])
+    assert all(u in CALC_SHORT for _, _, _, L in CALC_GROUPS for u, _ in L), "CALC_SHORT에 짧은 이름이 없는 계산기가 있습니다"
+    calcs = "".join(f'<a href="{u}">{CALC_SHORT[u]}</a>' for _, _, _, L in CALC_GROUPS for u, _ in L)  # 목록 묶음에서 자동으로(2026-12-29)
     kk_ic = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>'
-    hsvc = '<nav class="hf-svc sA" aria-label="업무 분야"><div class="h"><b class="t">업무 분야</b><a href="/services/tax-planning/">신고 전 절세상담도 가능합니다</a></div><div class="g">' + "".join(f'<a href="/services/{k}/"><span>{t}<small>{HOME_SVC_SUB[k]}</small></span></a>' for k, t, d in SERVICES) + '</div><a class="hf-fee" href="/fees/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8a9.2 9.2 0 1 0 0 18.4a9.2 9.2 0 1 0 0-18.4zM7 9l2.3 7L12 9.5l2.7 6.500L17 9M6.500 12.300h11"/></svg><span>업무별 수수료 보기<small>기장부터 상속·증여까지</small></span></a></nav>'
+    hsvc = '<nav class="hf-svc sA" aria-label="업무 분야"><div class="h"><b class="t">업무 분야</b><a href="/services/tax-planning/">신고 전 절세상담도 가능합니다</a></div><div class="g">' + "".join(f'<a href="/services/{k}/"><span>{t}<small>{HOME_SVC_SUB[k]}</small></span></a>' for k, t, d in SERVICES) + '</div><a class="hf-fee" href="/fees/"><span>업무별 수수료 보기<small>기장부터 상속·증여까지</small></span></a></nav>'
     n_calc = sum(1 for x in SEARCH_TOOLS if x[2] == "계산기"); n_vid = sum(1 for v in VIDEOS if v.get("slug"))
     chips = "".join(f'<button type="button" data-q="{q}"{c}>{q}</button>' for q, c in (("증여세", ""), ("양도세", ""), ("상속세", ""), ("부가세", ""), ("종합소득세", ' class="hf-pc"'), ("기장료", "")))
     body = f'''<div class="hf hb"><div class="wrap"><div class="hf-top"><div class="hf-l">
@@ -943,9 +947,9 @@ def build_home_v2(posts, out="index.html"):
 <div class="h2-rep-ph"><img src="/assets/profile-upper.webp" alt="{PERSON}" width="520" height="525" loading="lazy"></div>
 <div class="h2-rep-tx">
 <h2>김태형 <span>세무사</span></h2>
+<a class="h2-more" href="/about/">소개 자세히 보기 →</a>
 <p class="h2-rep-q">법령과 자료를 근거로 먼저 검토하고, 결과를 명확하게 설명드립니다.</p>
 <dl class="h2-cv"><dt>학력</dt><dd>고려대학교 공과대학 졸업</dd><dt>경력</dt><dd>現 서울시 마을세무사 (중랑구)<br>前 윤택스<br>前 포스코건설</dd><dt>활동</dt><dd class="h2-act"><a class="act" href="{BLOG}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path fill="#fff" d="M13.6 12.4 10.2 7.5H7.4v9h3v-4.9l3.4 4.9h2.8v-9h-3z"/></svg>네이버 블로그 <span>세금 소식·업무 사례</span></a><a class="act" href="{YOUTUBE}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path fill="#fff" d="M10 8.8v6.4l5.5-3.2z"/></svg>유튜브 세무사 세친구 <span>영상으로 보는 세금</span></a></dd></dl>
-<a class="h2-more" href="/about/">소개 자세히 보기 →</a>
 </div></div><div class="wrap hb-pts"><div class="hf-pts">
 <div><b>대표 세무사가 직접 진행합니다</b><p>상담부터 신고서 최종 검토까지 맡습니다.</p></div>
 <div><b>수수료를 미리 공개합니다</b><p>1인 사업자 기장료는 월 70,000원부터입니다.</p></div>
@@ -963,8 +967,8 @@ def build_home_v2(posts, out="index.html"):
 </div>
 <section class="block alt"><div class="wrap"><h2 class="sec">상담 전에 미리 확인해 보세요</h2>
 <div class="h2-learn">
-<div class="h2-lc"><p class="h2-k">세무 Q&amp;A</p><b>자주 묻는 세금 질문을 조문 근거와 함께 정리했습니다</b><ul>{qa3}</ul><a class="h2-more" href="/qa/">Q&amp;A 전체 보기 →</a></div>
-<div class="h2-lc"><p class="h2-k">세금 계산기</p><b>조문 기준으로 만든 간편 계산기입니다</b><div class="h2-chips">{calcs}</div><a class="h2-more" href="/calculators/">계산기 전체 보기 →</a></div>
+<div class="h2-lc"><p class="h2-k">세무 Q&amp;A<a class="h2-more" href="/qa/">Q&amp;A 전체 보기 →</a></p><b>자주 묻는 세금 질문을 조문 근거와 함께 정리했습니다</b><ul>{qa3}</ul></div>
+<div class="h2-lc"><p class="h2-k">세금 계산기<a class="h2-more" href="/calculators/">계산기 전체 보기 →</a></p><b>조문 기준으로 만든 간편 계산기입니다</b><div class="h2-chips">{calcs}</div></div>
 </div></div></section>
 <div class="wrap"><section class="block h2-cta cta-photo">
 <h2>세금 고민, 먼저 편하게 남겨 주세요</h2>
@@ -1169,6 +1173,7 @@ CALCS = [
     ("양도소득세", "양도소득세 계산기", "주택·상가·토지를 나눠 <span class=\"nw\">보유·거주 기간별로</span> 계산한 예상 양도세", "/calculators/capital-gains/"),
     ("양도소득세", "1주택 양도세 연도별 비교 계산기", "12억원 넘는 1주택, <span class=\"nw\">2027·2028·2029년에</span> 팔 때 세금 비교", "/calculators/one-house-capital-gains/"),
     ("양도소득세", "비사업용 토지 양도세 계산기", "2027년까지 팔 때와 <span class=\"nw\">2028년부터 팔 때</span> 양도세 비교", "/calculators/non-business-land/"),
+    ("상속세", "상속세 간단 계산기", "배우자·자녀 수와 재산만 넣어 보는 <span class=\"nw\">예상 상속세 범위</span>", "/calculators/inheritance-tax/"),
     ("취득세", "1주택 취득세 계산기", "1주택 취득세·지방교육세·농어촌특별세, 생애최초 감면 반영", "/calculators/acquisition-tax/"),
     ("신고기한", "신고기한 계산기", "양도·증여·상속·취득세 등 신고기한, <span class=\"nw\">주말·공휴일까지</span> 반영", "/calculators/filing-deadline/"),
     # ("가산세", "가산세 계산기", "신고·납부가 늦었을 때 붙는 가산세"),  # 2026-10-20 숨김(준비 중 카드)
@@ -1189,12 +1194,29 @@ def calc_cards(hide_soon=False):
             out.append(f'<div class="card soon"><span class="tag">{t}</span><b>{n}</b><span>{d}</span><em>준비 중</em></div>')
     return "".join(out)
 
+# 계산기 목록 묶음(2026-12-29): 상황별로 나눔. 새 계산기는 여기에도 한 줄 넣을 것(빠지면 빌드가 멈춤)
+CALC_GROUPS = [  # (id, 묶음 이름, 어떤 때, 계산기) — 세금 이름 + 상황 형식으로 통일(2026-12-29)
+    ("re", "양도소득세와 취득세", "부동산을 사고팔 때", [("/calculators/capital-gains/", "집, 상가, 토지를 팔 때 내는 세금"), ("/calculators/one-house-capital-gains/", "12억원 넘는 1주택의 연도별 양도세 비교"), ("/calculators/non-business-land/", "2028년 전후의 토지 양도세 비교"), ("/calculators/acquisition-tax/", "집을 살 때 내는 세금")]),
+    ("gift", "상속세와 증여세", "재산을 물려주고 받을 때", [("/calculators/gift-tax/", "가족에게 재산을 받을 때 내는 세금"), ("/calculators/inheritance-tax/", "가족이 돌아가셨을 때 내는 세금")]),
+    ("biz", "사업자 세금과 4대보험", "급여를 주고받을 때", [("/calculators/four-insurance/", "세금과 보험료를 뺀 월급"), ("/calculators/freelancer-withholding/", "프리랜서가 실제로 받는 금액")]),
+    ("etc", "세금 환급과 신고기한", "미리 확인할 때", [("/calculators/amended-return/", "더 낸 세금의 환급 가능성 확인"), ("/calculators/filing-deadline/", "세금별 신고 마감일 확인")]),
+    ("fee", "기타", "세무기장을 맡기실 때", [("/calculators/bookkeeping-fee/", "매출액에 따른 월 기장료")]),
+]
+CALC_SHORT = {  # 첫 화면 '세금 계산기' 칸에 쓰는 짧은 이름
+    "/calculators/capital-gains/": "양도소득세", "/calculators/one-house-capital-gains/": "1주택 연도별 비교", "/calculators/non-business-land/": "비사업용 토지", "/calculators/acquisition-tax/": "취득세",
+    "/calculators/gift-tax/": "증여세", "/calculators/inheritance-tax/": "상속세", "/calculators/four-insurance/": "4대보험·실수령액", "/calculators/freelancer-withholding/": "프리랜서 3.3%",
+    "/calculators/amended-return/": "경정청구", "/calculators/filing-deadline/": "신고기한", "/calculators/bookkeeping-fee/": "기장료",
+}
 def build_calc_index():
-    body = f'''<div class="wrap" style="padding-top:36px">
+    names = {c[3]: c[1] for c in CALCS if len(c) > 3}
+    used = [u for _, _, _, L in CALC_GROUPS for u, _ in L]
+    assert sorted(used) == sorted(names), "CALC_GROUPS에 빠진 계산기가 있습니다"
+    sec = "".join(f'<section id="{k}"><h2>{g} <small>{w}</small></h2><ul>' + "".join(f'<li><a href="{u}"><b>{names[u]}</b><span>{d}</span></a></li>' for u, d in L) + "</ul></section>" for k, g, w, L in CALC_GROUPS)
+    body = f'''<div class="wrap calc-idx" style="padding-top:36px">
 <h1 style="color:var(--green);margin:0 0 6px">세금 계산기</h1>
 <p class="lead" style="margin:0 0 24px">조문을 기준으로 만든 간편 세금 계산기 모음입니다. 결과는 참고용이며 실제 세액은 개별 사정에 따라 달라질 수 있습니다.</p>
-<div class="grid">{calc_cards()}</div></div>'''
-    write("calculators/index.html", page(f"세금 계산기 | {NAME}", "경정청구 확인, 증여세, 양도소득세, 취득세, 신고기한, 급여 실수령액, 프리랜서 3.3%, 기장료까지 8가지 세금 계산기를 모았습니다. 조문을 기준으로 만든 참고용 계산기로, 실제 세액은 개별 사정에 따라 달라질 수 있습니다.", "/calculators/", body, "calc"))
+{sec}</div>'''
+    write("calculators/index.html", page(f"세금 계산기 | {NAME}", "양도소득세, 취득세, 상속세, 증여세, 급여 실수령액, 프리랜서 3.3%, 기장료, 경정청구, 신고기한 계산기를 상황별로 모았습니다. 조문을 기준으로 만든 참고용 계산기로, 실제 세액은 개별 사정에 따라 달라질 수 있습니다.", "/calculators/", body, "calc"))
 
 def build_gift_calc():
     tpl = open(os.path.join(ROOT, "_src", "gift-tax-calc.html"), encoding="utf-8").read()
@@ -1303,6 +1325,16 @@ def build_one_calc():  # 1주택 양도세 연도별 비교 계산기(2026.12.29
           page(f"1주택 양도세 계산기 (2027·2028·2029년 비교) | {NAME}",
                "12억원이 넘는 1세대 1주택을 2027년, 2028년, 2029년 이후에 팔 때의 양도소득세를 나란히 계산합니다. 거주기간 중심으로 바뀌는 장기보유특별공제 개편을 반영한 참고용 계산기입니다.",
                "/calculators/one-house-capital-gains/", tpl, "calc", ld))
+
+def build_inh_calc():  # 상속세 간단 계산기(2026.12.29) — 화면 _src/inheritance-tax-calc.html, 계산 calc-inh.js
+    tpl = open(os.path.join(ROOT, "_src", "inheritance-tax-calc.html"), encoding="utf-8").read()
+    ld = [{"@type": "WebApplication", "name": "상속세 간단 계산기", "url": SITE + "/calculators/inheritance-tax/",
+           "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko",
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": SITE + "/#org"}}]
+    write("calculators/inheritance-tax/index.html",
+          page(f"상속세 계산기 (배우자·자녀 수로 보는 예상 상속세) | {NAME}",
+               "배우자와 자녀 수, 상속재산과 빚만 넣으면 상속세가 나올지와 예상 금액 범위를 보여 줍니다. 일괄공제와 배우자 상속공제를 반영한 참고용 계산기입니다.",
+               "/calculators/inheritance-tax/", tpl, "calc", ld))
 
 FORM_URL = ""  # 구글 폼 주소가 정해지면 넣는다
 
@@ -1472,6 +1504,35 @@ SVC_PRICE = {
     "tax-planning": '상담 30분 100,000원~ <small>(사전 서류 검토 200,000원~, 부가세 별도)</small>',
 }
 
+# 상속·증여세 페이지: 고민별 입구와 상담 전 준비물(2026-12-29). 답은 이미 올린 글과 영상 내용만 씀
+INH_ASK = [
+    ("상속세가 나올지 궁금합니다", "배우자와 자녀가 있으면 10억원, 자녀만 있으면 5억원까지는 보통 상속세가 나오지 않습니다. 미리 증여한 재산이 있으면 달라질 수도 있습니다.",
+     [("계산", "상속세 간단 계산기", "/calculators/inheritance-tax/"), ("영상", "서울 집 한 채도 상속세 대상입니다", "/video/seoul-one-house-inheritance-tax/"), ("글", "상속세 일괄공제는 얼마인가요?", "/qa/inheritance-lump-sum-deduction/")]),
+    ("상속세가 0원인데 신고해야 하나요?", "집이나 땅을 받으셨다면 신고를 검토하시는 게 좋습니다. 상속 때 평가한 가격이 나중에 팔 때 취득가액이 되기 때문입니다.",
+     [("영상", "상속세 0원이어도 신고하는 이유", "/video/inheritance-zero-tax-appraisal/"), ("글", "감정평가에 따른 양도세 차이", "/qa/inherited-property-appraisal-value/")]),
+    ("부모님 집, 증여와 상속 중에 고민입니다", "세금만이 아니라 부모님께 현금이 필요하신지부터 보셔야 합니다. 미리 증여하면 상속공제 한도가 줄어들 수도 있습니다.",
+     [("영상", "부모님 집, 증여·상속·매매 비교", "/video/parent-house-gift-inherit-sale/"), ("글", "미리 증여하면 면제한도가 줄어드는 이유", "/qa/inheritance-tax-exemption-prior-gift/")]),
+    ("자녀에게 미리 증여하고 싶습니다", "부모·조부모에게 받은 금액을 모두 합쳐 10년 동안 성인 자녀는 5천만원, 미성년 자녀는 2천만원까지 증여세가 없습니다.",
+     [("계산", "증여세 계산기", "/calculators/gift-tax/"), ("영상", "자녀 증여 방법 세 가지 비교", "/video/child-gift-methods/"), ("글", "가족별 증여세 한도", "/qa/gift-tax-limit/")]),
+    ("언제까지 신고해야 하나요?", "상속세는 돌아가신 달의 말일부터 6개월, 증여세는 받은 달의 말일부터 3개월입니다.",
+     [("계산", "상속 날짜표 보기", "/calculators/filing-deadline/#inh"), ("글", "돌아가신 뒤 세금 일정 정리", "/qa/inheritance-filing-schedule/")]),
+]
+# 서류는 대표님 '세무회계택 서류 안내' 아티팩트(상속 간단 유형 2026.10.23, 증여)와 상증법 시행령 제64조②·제65조② 기준
+INH_LATER = [("상속인 확인", "고인의 기본증명서, 고인의 말소자 초본 (주민센터 발급), 상속인 신분증"), ("부동산", "등기부등본, 임대 중이면 임대차계약서"), ("예금·주식", "돌아가신 날 기준 잔액증명서, 10년 치 거래내역 (해지한 계좌 포함)"), ("보험금·퇴직금", "받으신 지급 내역"), ("빚", "대출 잔액증명서, 전세 계약서, 차용증"), ("돌아가신 뒤 낸 돈", "병원비 영수증, 카드대금 명세서, 세금 납부 영수증"), ("장례비", "장례식장 영수증, 봉안시설 계약서"), ("미리 증여한 재산", "그때의 증여세 신고서"), ("유언·재산 분할", "유언장, 분할협의서 (상담 후 작성 가능)")]
+GIFT_LATER = [("기본", "가족관계증명서, 받는 분 신분증"), ("현금", "이체 내역, 증여계약서 (양식을 드립니다)"), ("부동산", "증여계약서, 등기부등본, 임대 중이면 임대차계약서, 감정평가서 (받으셨다면)"), ("주식", "증권사 잔고증명서, 거래내역"), ("빚도 함께 넘길 때", "대출 잔액증명서, 전세 계약서, 주시는 분의 취득 계약서"), ("10년 안에 받은 증여", "그때의 증여세 신고서 (아버지·어머니는 합산)"), ("혼인·출산 공제", "혼인관계증명서, 자녀의 기본증명서")]
+def inh_ask():
+    r = "".join(f'<details{" open" if i == 0 else ""}><summary>{esc(q)}</summary><p>{esc(a)}</p><ul>' + "".join(f'<li><a href="{u}"><span>{k}</span>{esc(t)}</a></li>' for k, t, u in L) + "</ul></details>" for i, (q, a, L) in enumerate(INH_ASK))
+    return f'<section class="inh-ask"><h2>어떤 점이 고민이신가요?</h2>{r}<p class="rel-svc"><a href="/qa/#gift">상속·증여세 Q&amp;A 더 보기 →</a></p></section>'
+def inh_ready():
+    tbl = lambda T: "<table>" + "".join(f"<tr><th scope=\"row\">{a}</th><td>" + " ".join(f"<span class=\"it\">{x}</span>" for x in b.replace(", ", ",|").replace(" (", "|(").split("|")) + "</td></tr>" for a, b in T) + "</table>"
+    return f'''<section class="inh-ready"><h2>처음 상담은 이것만 있으면 됩니다</h2>
+<div class="svc-cols"><section><h3>상속</h3><ul class="ticks"><li>안심상속 원스톱서비스 조회 결과</li><li>돌아가신 분의 가족관계증명서</li><li>재산 메모 (집 1채, 예금 얼마쯤)</li></ul></section>
+<section><h3>증여</h3><ul class="ticks"><li>누가 누구에게 주시는지</li><li>무엇을 얼마나 주시는지</li><li>10년 안에 증여한 적이 있는지</li></ul></section></div>
+<p class="inh-easy">다 준비하지 못하셨어도 먼저 연락 주세요. 나머지는 상황에 맞춰 하나씩 안내해 드립니다.</p>
+<details class="box fold"><summary class="label">상속세 신고를 진행하면 필요한 서류</summary>{tbl(INH_LATER)}</details>
+<details class="box fold" style="margin-top:10px"><summary class="label">증여세 신고를 진행하면 필요한 서류</summary>{tbl(GIFT_LATER)}</details>
+<p class="inh-note">해당하는 항목만 준비하시면 됩니다.</p></section>'''
+
 SVC2 = True  # 서비스 페이지 정리 적용(2026-10-14) — False로 바꾸면 이전 배치로 돌아감
 def build_services(posts):
     cards = "".join(f'<a class="card svc" href="/services/{k}/"><b>{t}</b><span>{d}</span></a>' for k, t, d in ALL_SERVICES)  # 번호 뺌(2026.10.11 D+)
@@ -1499,15 +1560,18 @@ def build_services(posts):
         _vk = SERVICE_VIDEO.get(k)
         vid_b = (f'<section class="svc-vid"><h2>영상으로 먼저 보기</h2>{vbox(VBY[_vk], "▶ 김태형 세무사 직접 설명")}</section>' if _vk and _vk in VBY else "")
         why_b = (f'<section class="why-svc"><h2>기장 거래처 혜택</h2><div class="grid why-grid">{why_cards(wb)}</div></section>' if k == "bookkeeping" else "")
+        ask_b = ready_b = ""
+        if k == "inheritance-gift":  # 고민별 입구가 관련 글·영상·계산기 링크를 대신함
+            ask_b, ready_b, calc, rel_q, vid_b = inh_ask(), inh_ready(), "", "", ""
         body = f'''<div class="wrap svc-page{" v2" if SVC2 else ""}" style="padding-top:28px">
 <p class="crumb"><a href="/">홈</a> › <a href="/services/">주요 서비스</a> › {t}</p>
 <h1>{t}</h1>
 <p class="lead">{esc(x["intro"])}</p>
 <div class="svc-top"><p class="svc-price"><span class="lb">수수료</span><span class="v">{SVC_PRICE.get(k, "")}</span><a href="/fees/">수수료 안내 전체 →</a></p><div class="btns"><a class="btn primary" href="/contact/" data-mlead>상담 신청</a><a class="btn kk" href="{KAKAO}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오톡 상담</a><a class="btn ghost" href="tel:{TEL}">전화 {TEL}</a></div></div>
-<div class="svc-cols">
+{ask_b}<div class="svc-cols">
 <section><h2>수행 업무</h2><ul class="ticks">{do}</ul></section>
 <section><h2>이런 분께 필요합니다</h2><ul class="ticks">{fr}</ul></section>
-</div>{note}{calc}{rel_q}{vid_b}{why_b}
+</div>{note}{calc}{rel_q}{vid_b}{why_b}{ready_b}
 {flow_html()}
 {"" if SVC2 else '<p class="rel-svc"><a href="/fees/">수수료 안내 보기 →</a></p>'}
 {lead_form(SVC_TO_LEAD.get(k), "ls")}
@@ -1642,7 +1706,7 @@ def build_fees():
 
 def build_sitemap(posts):
     today = datetime.date.today().isoformat()
-    urls = [("/", today), ("/qa/", today), ("/about/", today), ("/location/", today), ("/calculators/", today), ("/calculators/gift-tax/", today), ("/calculators/bookkeeping-fee/", today), ("/calculators/acquisition-tax/", today), ("/calculators/capital-gains/", today), ("/calculators/one-house-capital-gains/", today), ("/calculators/non-business-land/", today), ("/calculators/filing-deadline/", today), ("/calculators/four-insurance/", today), ("/calculators/freelancer-withholding/", today), ("/calculators/amended-return/", today), ("/contact/", today), ("/disclaimer/", today), ("/services/", today), ("/fees/", today)] + ([("/privacy/", today)] if LEAD_ENABLED else []) + [(f"/services/{k}/", today) for k, _, _ in ALL_SERVICES]
+    urls = [("/", today), ("/qa/", today), ("/about/", today), ("/location/", today), ("/calculators/", today), ("/calculators/gift-tax/", today), ("/calculators/inheritance-tax/", today), ("/calculators/bookkeeping-fee/", today), ("/calculators/acquisition-tax/", today), ("/calculators/capital-gains/", today), ("/calculators/one-house-capital-gains/", today), ("/calculators/non-business-land/", today), ("/calculators/filing-deadline/", today), ("/calculators/four-insurance/", today), ("/calculators/freelancer-withholding/", today), ("/calculators/amended-return/", today), ("/contact/", today), ("/disclaimer/", today), ("/services/", today), ("/fees/", today)] + ([("/privacy/", today)] if LEAD_ENABLED else []) + [(f"/services/{k}/", today) for k, _, _ in ALL_SERVICES]
     urls += [(f"/qa/{p['slug']}/", p.get("updated", p["date"])) for p in posts]
     urls += [("/area/dongdaemun/", today)]
     urls += [("/video/", today)] + [(f'/video/{v["slug"]}/', v["date"]) for v in VIDEOS if v.get("slug")]
@@ -1711,7 +1775,7 @@ if __name__ == "__main__":
     posts.sort(key=lambda p: (p["date"], p["title"]), reverse=True)
     for p in posts: build_post(p, posts)
     build_qa_index(posts); build_home_v2(posts)  # 홈 개편 적용(2026-10-14) — 이전 홈은 build_home()에 보관
-    build_about(); build_location(); build_calc_index(); build_gift_calc(); build_fee_calc(); build_acq_calc(); build_4ins_calc(); build_free_calc(); build_claim_calc(); build_one_calc(); build_cg_calc(); build_land_calc(); build_deadline_calc(); build_contact(); build_area(); build_disclaimer(); build_404(); build_videos(); build_search_index(posts); build_services(posts); build_fees(); build_privacy()
+    build_about(); build_location(); build_calc_index(); build_gift_calc(); build_fee_calc(); build_acq_calc(); build_4ins_calc(); build_free_calc(); build_claim_calc(); build_one_calc(); build_inh_calc(); build_cg_calc(); build_land_calc(); build_deadline_calc(); build_contact(); build_area(); build_disclaimer(); build_404(); build_videos(); build_search_index(posts); build_services(posts); build_fees(); build_privacy()
     build_sitemap(posts); build_feed(posts); build_llms(posts)
     print("built", len(posts), "posts")
     check_js()

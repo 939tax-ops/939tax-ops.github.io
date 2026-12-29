@@ -10,7 +10,7 @@
 .dl-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .dl-btns .btn{flex:1;text-align:center;min-width:120px}
 .dl-btns .btn.lc{background:var(--green-bg);color:#fff;border-color:var(--green-bg)}
-.dl-date{font-size:18px;padding:10px 12px;border:1px solid var(--field);border-radius:2px;background:#fff;width:100%;max-width:280px;font-family:var(--sans)}
+.dl-date{font-size:18px;padding:10px 12px;border:1px solid var(--field);border-radius:2px;background:var(--surface);color:var(--text);width:100%;max-width:280px;font-family:var(--sans)}
 .result2 .big.dl-big{font-size:30px}
 .chips.four{grid-template-columns:repeat(4,1fr)}
 @media (max-width:760px){.chips.four{grid-template-columns:repeat(2,1fr)}}
@@ -92,6 +92,7 @@
 <input type="date" id="ev" class="dl-date" min="2020-01-01" max="2030-12-31" aria-label="기준일">
 <p class="hint" id="evHint" style="margin:8px 0 0"></p>
 <p class="mini" id="mini" hidden><span id="miniLbl">신고기한</span> <b id="miniDue"></b> <a href="#out">자세히 ↓</a></p>
+<section class="inh-plan" id="inhPlan" hidden></section>
 </div>
 
 <div class="c-out">
@@ -131,11 +132,12 @@
 <li>해외주식 양도소득세: 예정신고 없이, 결제일이 속한 해의 다음 해 5월 1일~31일 확정신고</li>
 <li>양도소득세·상속세·증여세는 신고기한까지 세금도 함께 냅니다. 상속세·증여세는 낼 세금이 1천만원을 넘으면 기한 후 2개월 안에 나눠 낼 수 있고(분납), 2천만원을 넘으면 연부연납을 신청할 수 있습니다</li>
 <li>'○일부터 60일'처럼 날수로 정한 기간은 첫날을 빼고 셉니다</li>
+<li>상속 날짜표: 사망신고는 사망 사실을 안 날부터 1개월, 상속포기·한정승인은 상속개시를 안 날부터 3개월입니다. 이 계산기는 돌아가신 날 바로 아신 것으로 보고 계산합니다. 배우자 상속공제를 위한 재산 분할은 상속세 신고기한 다음 날부터 9개월이며, 신고기한이 휴일로 늘어나기 전 날짜를 기준으로 앞당겨 표시합니다</li>
 <li>기한이 토요일·일요일·공휴일·대체공휴일·노동절이면 그다음 날이 기한입니다. 다음 날도 쉬는 날이면 평일까지 넘깁니다</li>
 <li>공휴일은 2025~2028년만 반영했습니다. 정부가 임시공휴일을 새로 지정하면 반영되지 않을 수 있습니다</li>
 <li>토지거래허가구역 토지를 허가 전에 대금 청산한 경우, 국내 주식 양도(반기 기준 예정신고), 부동산 양도소득세 확정신고는 계산하지 않습니다</li>
 </ul>
-<p class="src">소득세법 제94조 제1항 제3호 다목·제98조·제105조 제1항·제106조 제1항·제110조 제1항, 같은 법 시행령 제162조 제1항 제2호, 상속세 및 증여세법 제67조 제1항·제4항·제68조 제1항·제69조·제70조·제71조 제1항, 지방세법 제20조 제1항·제4항, 부가가치세법 제8조 제1항, 국세기본법 제4조·제5조 제1항, 지방세기본법 제23조·제24조 제1항, 공휴일에 관한 법률 제2조, 관공서의 공휴일에 관한 규정 제2조·제3조</p>
+<p class="src">소득세법 제94조 제1항 제3호 다목·제98조·제105조 제1항·제106조 제1항·제110조 제1항, 같은 법 시행령 제162조 제1항 제2호, 상속세 및 증여세법 제67조 제1항·제4항·제68조 제1항·제69조·제70조·제71조 제1항, 지방세법 제20조 제1항·제4항, 부가가치세법 제8조 제1항, 국세기본법 제4조·제5조 제1항, 지방세기본법 제23조·제24조 제1항, 공휴일에 관한 법률 제2조, 관공서의 공휴일에 관한 규정 제2조·제3조, 상속세 및 증여세법 제19조 제2항, 소득세법 제74조 제1항·제2항, 민법 제161조·제1019조 제1항·제3항, 가족관계의 등록 등에 관한 법률 제84조 제1항</p>
 </details>
 
 <section class="calc-read"><h2>신고기한은 어떻게 세나요</h2>
