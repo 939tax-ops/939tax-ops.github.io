@@ -1,8 +1,9 @@
-// 4대보험 계산기 — 2026년 요율 기준
-// 국민연금법 부칙(제20903호) 제4조(2026년 1만분의 475)·시행령 제5조, 국민건강보험법 시행령 제44조①(1만분의 719)·법 제76조①,
-// 노인장기요양보험법 시행령 제4조(100만분의 9,448), 고용보험료징수법 시행령 제12조①2호(실업급여 1천분의 18)
+// 4대보험 계산기 — 2026년·2027년 요율 선택(2026-12-29)
+// 국민연금법 부칙(제20903호) 제4조(근로자 부담 2026년 1만분의 475, 2027년 1만분의 500)·시행령 제5조, 국민건강보험법 시행령 제44조①(1만분의 719)·법 제76조①,
+// 노인장기요양보험법 시행령 제4조(2026년 100만분의 9,448 / 2027.1.1부터 100만분의 9,994, 제37003호), 고용보험료징수법 시행령 제12조①2호(실업급여 1천분의 18)
 (function(){
-  var NPS_RATE=0.0475, HI_RATE=0.03595, LTC_RATE=0.1314, EI_RATE=0.009;
+  var RATE={'26':{nps:0.0475, hi:0.03595, ltc:0.1314, ei:0.009, npsT:'4.75%', ltcT:'13.14%'},
+            '27':{nps:0.05, hi:0.03595, ltc:0.1390, ei:0.009, npsT:'5.0%', ltcT:'13.90%'}};   // 장기요양 = 장기요양보험료율 ÷ 건강보험료율 7.19%
   var NPS_MIN=410000, NPS_MAX=6590000;   // 2026.7~2027.6 적용 기준소득월액 하한·상한
   var EMP_STABLE=0.0025;                 // 고용안정·직업능력개발(상시 150명 미만), 사업주만 부담
   function floor10(n){ return Math.floor(n/10+1e-9)*10; }
@@ -31,28 +32,29 @@
     return {income:income, local:local, cut:cut, kid:k};
   }
   window.__simpleTax=simpleTax;
-  function netOf(g, nt, fam, kid){ var r=calc(g,nt), t=simpleTax(r.base,fam,kid); return g-r.worker-(t?t.income+t.local:0); }
+  function netOf(g, nt, fam, kid, yr){ var r=calc(g,nt,yr), t=simpleTax(r.base,fam,kid); return g-r.worker-(t?t.income+t.local:0); }
   // 세후(실수령) 목표액에 맞는 세전 급여를 10원 단위로 역산
-  function grossFor(target, nt, fam, kid){
+  function grossFor(target, nt, fam, kid, yr){
     if(target<=0) return 0;
     var lo=0, hi=200000000;
-    if(netOf(hi,nt,fam,kid)<target) return -1;
-    while(lo<hi){ var m=Math.floor((lo+hi)/2/10)*10; if(m<lo) m=lo; if(netOf(m,nt,fam,kid)<target) lo=m+10; else hi=m; }
+    if(netOf(hi,nt,fam,kid,yr)<target) return -1;
+    while(lo<hi){ var m=Math.floor((lo+hi)/2/10)*10; if(m<lo) m=lo; if(netOf(m,nt,fam,kid,yr)<target) lo=m+10; else hi=m; }
     // 간이세액표가 구간별 계단이라 더 낮은 세전 급여로도 같은 실수령액이 되는 구간이 있어, 아래쪽을 한 번 더 훑어 가장 낮은 금액을 찾는다
     var best=lo, floorLimit=Math.max(0, lo-300000);
-    for(var x=lo-10; x>=floorLimit; x-=10){ if(netOf(x,nt,fam,kid)>=target) best=x; }
+    for(var x=lo-10; x>=floorLimit; x-=10){ if(netOf(x,nt,fam,kid,yr)>=target) best=x; }
     return best;
   }
   window.__grossFor=grossFor;
-  function calc(gross, nontax){
+  function calc(gross, nontax, yr){
+    var R=RATE[yr]||RATE['26'];
     var base=Math.max(0, gross-nontax);
     var npsBase=Math.floor(base/1000)*1000, capped='';
     if(npsBase>NPS_MAX){ npsBase=NPS_MAX; capped='max'; }
     else if(npsBase>0 && npsBase<NPS_MIN){ npsBase=NPS_MIN; capped='min'; }
-    var nps=floor10(npsBase*NPS_RATE);
-    var hi=floor10(base*HI_RATE);
-    var ltc=floor10(hi*LTC_RATE);
-    var ei=floor10(base*EI_RATE);
+    var nps=floor10(npsBase*R.nps);
+    var hi=floor10(base*R.hi);
+    var ltc=floor10(hi*R.ltc);
+    var ei=floor10(base*R.ei);
     var stable=floor10(base*EMP_STABLE);
     return {base:base,npsBase:npsBase,capped:capped,nps:nps,hi:hi,ltc:ltc,ei:ei,stable:stable,
             worker:nps+hi+ltc+ei, employer:nps+hi+ltc+ei+stable};
@@ -67,7 +69,7 @@
   function val(n){var r=document.querySelector('input[name='+n+']:checked');return r?r.value:'';}
   function row(a,b,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+a+'</td><td>'+b+'</td></tr>';}
   function run(){
-    var mode=val('mode')||'g', back=mode==='n';
+    var mode=val('mode')||'g', back=mode==='n', yr=val('yr')||'26', R=RATE[yr];
     $('q1').textContent=back?'맞추려는 실수령액':'월 급여';
     $('q1s').textContent=back?'(세후, 직원이 받는 금액)':'(세전, 비과세 포함한 총액)';
     $('rlabel').innerHTML='<span class="n">4</span>'+(back?'필요한 세전 급여 <small>(비과세 포함)</small>':'예상 실수령액 <small>(4대보험·소득세 공제 후)</small>');
@@ -78,10 +80,10 @@
     var kid=Number(kidSel.value)||0;
     if(!input){ $('sum').textContent='0원'; $('sub').textContent=(back?'맞추려는 실수령액을':'월 급여를')+' 넣으면 바로 산출됩니다.'; $('tbl').innerHTML=''; $('msg').textContent=''; $('mini').hidden=true; return; }
     if(back){
-      g=grossFor(input,nt,fam,kid);
+      g=grossFor(input,nt,fam,kid,yr);
       if(g<0){ $('sum').textContent='계산 범위 초과'; $('sub').textContent='실수령액이 너무 큽니다. 금액을 확인해 주세요.'; $('tbl').innerHTML=''; $('msg').textContent=''; $('mini').hidden=true; return; }
     }
-    var r=calc(g,nt), tax=simpleTax(r.base,fam,kid);
+    var r=calc(g,nt,yr), tax=simpleTax(r.base,fam,kid);
     var taxSum=tax?tax.income+tax.local:0, cut=r.worker+taxSum, net=g-cut;
     var head=back?g:net;
     $('mini').hidden=false; $('sum').textContent=comma(head)+'원'; $('miniPay').textContent=comma(head)+'원';
@@ -92,9 +94,9 @@
     t+=row(back?'필요한 세전 급여':'월 급여',comma(g)+'원',back?'key':'');
     if(nt) t+=row('비과세 금액','− '+comma(nt)+'원');
     t+=row('보험료 기준 금액 <small>(보수월액)</small>',comma(r.base)+'원','key');
-    t+=row('국민연금 <small>(4.75%)</small>',comma(r.nps)+'원');
+    t+=row('국민연금 <small>('+R.npsT+')</small>',comma(r.nps)+'원');
     t+=row('건강보험 <small>(3.595%)</small>',comma(r.hi)+'원');
-    t+=row('장기요양 <small>(건강보험료의 13.14%)</small>',comma(r.ltc)+'원');
+    t+=row('장기요양 <small>(건강보험료의 '+R.ltcT+')</small>',comma(r.ltc)+'원');
     t+=row('고용보험 <small>(0.9%)</small>',comma(r.ei)+'원');
     t+=row('4대보험 소계',comma(r.worker)+'원','key');
     if(tax){
@@ -105,7 +107,7 @@
     t+=row('실수령액',comma(net)+'원','total');
     if(back) t+=row('사업주 부담 <small>(산재보험 별도)</small>',comma(r.employer)+'원');
     $('tbl').innerHTML=t;
-    var m=[];
+    var m=['<b>20'+yr+'년 요율</b> 기준'];
     if(nt>g) m.push('<b>비과세 금액이 월 급여보다 큼</b> — 입력 확인 필요');
     if(r.base>=100000000) m.push('건강보험료 상한 적용으로 실제 보험료는 이보다 적을 수 있음');
     if(r.capped==='max') m.push('<b>국민연금 상한 659만원 적용</b>');
@@ -121,12 +123,14 @@
   }
   ['pay0','nontax'].forEach(function(id){ $(id).addEventListener('input',function(){fmt(this);run();}); });
   ['fam','kid'].forEach(function(id){ $(id).addEventListener('change',run); });
-  Array.prototype.forEach.call(document.querySelectorAll('#fi input[name=mode]'),function(el){el.addEventListener('change',run);});
+  Array.prototype.forEach.call(document.querySelectorAll('#fi input[type=radio]'),function(el){el.addEventListener('change',run);});
   Array.prototype.forEach.call(document.querySelectorAll('#fi .quick button'),function(b){b.addEventListener('click',function(){
     var el=b.hasAttribute('data-add2')||b.hasAttribute('data-clear2')?$('nontax'):$('pay0');
     if(b.hasAttribute('data-clear')||b.hasAttribute('data-clear2')){ el.value=''; }
     else { var add=Number(b.getAttribute('data-add')||b.getAttribute('data-add2')); el.value=String(num(el.id)+add); }
     fmt(el); run();
   });});
+  // 연도 기본값: 오늘 날짜(한국 시간) 기준 — 2027.1.1부터 자동으로 2027년
+  if(Date.now()>=Date.UTC(2026,11,31,15)){ var y27=document.querySelector('#fi input[name=yr][value="27"]'); if(y27) y27.checked=true; }
   run();
 })();

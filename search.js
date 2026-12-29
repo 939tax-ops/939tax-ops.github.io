@@ -57,6 +57,10 @@
   // 자주 찾는 단어 → 먼저 보여 줄 페이지 순서(2026-12-27). 더 긴 단어가 걸리면 짧은 단어는 무시. '='로 시작하면 그 단어만 쳤을 때
   // q=세무 Q&A, v=영상, s=업무 안내, c=계산기
   var BEST=[
+    ['상속서류,상속세서류,상속필요서류,상속세필요서류,상속세신고서류,상속세신고필요서류,상속준비서류,안심상속,원스톱','s:inheritance-tax q:inheritance-filing-schedule c:inheritance-tax'],
+    ['증여서류,증여세서류,증여필요서류,증여세필요서류,증여세신고서류,증여세신고필요서류,증여준비서류','s:gift-tax q:gift-tax-limit c:gift-tax'],
+    ['필요서류,준비서류,준비물,=서류','s:inheritance-tax s:gift-tax s:bookkeeping /contact/'],
+    ['카드소득공제,신용카드공제,신용카드소득공제,체크카드공제,연말카드,카드공제','q:credit-card-deduction-year-end-spending q:year-end-settlement-prep'],
     ['증여,증여세,면제한도,증여공제,비과세증여,가족증여,자녀증여,증여한도','c:gift-tax q:gift-tax-limit v:child-gift-methods s:gift-tax q:gift-detection-routes'],
     ['현금증여,주식증여,미성년,적금,유기정기금','v:child-gift-methods q:gift-tax-limit c:gift-tax'],
     ['배우자증여,부부증여,부부간','q:gift-tax-limit c:gift-tax'],
@@ -119,7 +123,7 @@
     ['매입세액,불공제,접대비,업무추진비,승용차,차량,자동차,법인차량,업무용승용차','q:input-vat-non-deduction q:business-credit-card-hometax v:vat-why-high'],
     ['카드매출,발행세액공제,발행공제','q:credit-card-issuance-tax-credit'],
     ['사업용카드,사업자카드,법인카드,홈택스','q:business-credit-card-hometax'],
-    ['신용카드,체크카드,카드공제,현금영수증','q:year-end-settlement-prep q:business-credit-card-hometax q:credit-card-issuance-tax-credit'],
+    ['신용카드,체크카드,현금영수증','q:credit-card-deduction-year-end-spending q:year-end-settlement-prep q:business-credit-card-hometax q:credit-card-issuance-tax-credit'],
     ['사업자등록,사업자등록증,업종코드,개업,사업시작','v:before-business-registration q:business-registration-document-exemption v:sole-proprietor-first-year-tax c:filing-deadline'],
     ['창업,스타트업','v:before-business-registration q:year-end-business-start-tax q:startup-tax-reduction-estimated-filing q:business-registration-document-exemption c:amended-return'],
     ['창업감면,창업중소기업,청년창업,창업세액감면,세액감면','q:startup-tax-reduction-estimated-filing c:amended-return q:year-end-business-start-tax q:startup-tax-reduction-estimated-filing v:young-startup-age-military q:creator-startup-tax-reduction'],

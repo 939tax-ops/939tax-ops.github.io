@@ -167,7 +167,7 @@ OG_IMAGES = {  # 2026-10-15: 지금 화면으로 다시 찍음(-3.jpg, 1200x630)
     "/calculators/gift-tax/": "/assets/og/og-calc-gift-tax-3.jpg",
     "/calculators/capital-gains/": "/assets/og/og-calc-capital-gains-3.jpg",
     "/calculators/acquisition-tax/": "/assets/og/og-calc-acquisition-tax-3.jpg",
-    "/calculators/four-insurance/": "/assets/og/og-calc-four-insurance-3.jpg",
+    "/calculators/four-insurance/": "/assets/og/og-calc-four-insurance-4.jpg",
     "/calculators/freelancer-withholding/": "/assets/og/og-calc-freelancer-withholding-3.jpg",
     "/contact/": "/assets/og/og-contact-3.jpg",
     "/location/": "/assets/og/og-location.png",
@@ -509,7 +509,7 @@ def build_post(p, posts=()):
 {faq_html}
 {calc}
 <details class="box fold laws"><summary class="label">근거 법령</summary><ul>{laws}</ul></details>
-<div class="box author"><img src="/assets/profile.jpg" alt="김태형 세무사" width="84" height="84"><div><p><b>{PERSON}</b> ({NAME} 대표)</p><p style="color:var(--sub);font-size:15px">서울시 마을세무사(중랑구). 개인·법인사업자 기장, 종합소득세, 양도소득세, <span style="white-space:nowrap">상속·증여세</span>, 경정청구 등의 세무업무를 수행합니다.</p></div></div>
+<div class="box author"><img src="/assets/profile.jpg" alt="김태형 세무사" width="84" height="84"><div><p><b>{PERSON}</b> ({NAME} 대표)</p><p style="color:var(--sub);font-size:15px">서울시 마을세무사(중랑구). 개인사업자·법인사업자 기장, 종합소득세, 양도소득세, <span style="white-space:nowrap">상속·증여세</span>, 경정청구 등의 세무업무를 수행합니다.</p></div></div>
 {cta_box(p)}
 {more_html}
 <p class="fine">{p.get("updated", p["date"])} 기준 법령으로 작성한 일반적인 세법 정보이며, 개별 사안에 따라 결론이 달라질 수 있습니다. {esc(assume_txt(p["assume"])) if p.get("assume") else ""}<a href="/disclaimer/">이용 안내 및 면책</a></p>
@@ -892,7 +892,7 @@ def build_home(posts):
 <div class="copy">
 <p class="eyebrow"><span class="rule"></span>서울 동대문구 청량리, {NAME} {PERSON}</p>
 <h1>근거는 정확하게,<br>마음은 편안하게</h1>
-<p>개인·법인사업자 기장, 종합소득세, 양도소득세, <span style="white-space:nowrap">상속·증여세</span>, 경정청구 등의 세무업무를 수행합니다.</p>
+<p>개인사업자·법인사업자 기장, 종합소득세, 양도소득세, <span style="white-space:nowrap">상속·증여세</span>, 경정청구 등의 세무업무를 수행합니다.</p>
 <div class="btns"><a class="btn kakao" href="/contact/">상담 신청</a><a class="btn kk" href="{KAKAO}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오톡 상담</a><a class="btn ghost" href="/location/">오시는 길</a></div>
 </div>
 <div class="hero-img m" aria-hidden="true"></div>
@@ -1120,7 +1120,7 @@ def build_about():
 </div><div class="ab-btns"><a class="btn lc sm" href="/contact/#f-lc">상담 신청</a><a class="btn kk sm" href="{KAKAO}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오톡 상담</a></div></div>
 <p class="ab-motto">근거는 정확하게, 마음은 편안하게</p>
 <div class="ab-greet">
-<p>세무회계택은 동대문구 청량리에서 개인·법인사업자 기장, 종합소득세, 양도소득세, <span style="white-space:nowrap">상속·증여세</span>, 경정청구 등의 세무업무를 수행합니다.</p>
+<p>세무회계택은 동대문구 청량리에서 개인사업자·법인사업자 기장, 종합소득세, 양도소득세, <span style="white-space:nowrap">상속·증여세</span>, 경정청구 등의 세무업무를 수행합니다.</p>
 <p>세금은 같은 사안이라도 사실관계에 따라 결론이 달라집니다. 관련 법령과 자료를 근거로 먼저 검토하고, 그 결과를 명확하게 설명드리겠습니다.</p>
 </div>
 <dl class="ab-cv">
@@ -1243,7 +1243,7 @@ def build_fee_calc():
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": SITE + "/#org"}}]
     write("calculators/bookkeeping-fee/index.html",
           page(f"기장료 계산기 | {NAME}",
-               "개인·법인 사업자의 1년 매출액을 넣으면 세무회계택 수수료 기준표에 따른 월 기장료가 산출됩니다. 1인 사업자 기준 금액 반영.",
+               "개인사업자·법인사업자의 1년 매출액을 넣으면 세무회계택 수수료 기준표에 따른 월 기장료가 산출됩니다. 1인 사업자 기준 금액 반영.",
                "/calculators/bookkeeping-fee/", tpl, "calc", ld))
 
 def build_acq_calc():
@@ -1296,7 +1296,7 @@ def build_4ins_calc():
            "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": SITE + "/#org"}}]
     write("calculators/four-insurance/index.html",
-          page(f"급여 실수령액·4대보험 계산기 2026 | {NAME}",
+          page(f"급여 실수령액·4대보험 계산기 2026·2027 | {NAME}",
                "월 급여와 부양가족 수를 넣으면 4대보험과 근로소득 간이세액표에 따른 소득세를 빼고 월 실수령액을 계산합니다. 세후 금액을 넣으면 필요한 세전 급여도 계산합니다.",
                "/calculators/four-insurance/", tpl, "calc", ld))
 
@@ -1562,7 +1562,7 @@ def build_services(posts):
     sec = "".join(f'<section><h2>{g} <small>{w}</small></h2><ul>' + "".join(f'<li><a href="/services/{k}/"><b>{names[k]}</b><span>{d}</span></a></li>' for k, d in L) + "</ul></section>" for g, w, L in SVC_GROUPS)
     body = f'''<div class="wrap calc-idx svc-idx" style="padding-top:36px">
 <h1 style="color:var(--green);margin:0 0 6px">주요 서비스</h1>
-<p class="lead" style="margin:0 0 24px">개인·법인 사업자 세무부터 부동산·가족 간 세금까지, 세무회계택이 수행하는 업무입니다.</p>
+<p class="lead" style="margin:0 0 24px">개인사업자·법인사업자 세무부터 부동산·가족 간 세금까지, 세무회계택이 수행하는 업무입니다.</p>
 {sec}<section id="docs"><h2>서류 안내 <small>신고를 맡기실 때</small></h2><p class="doc-soon">준비 중</p></section></div>'''
     write("services/index.html", page(f"주요 서비스 | {NAME} {PERSON}", "세무회계택 김태형 세무사의 수행 업무 — 세무기장, 세금 신고대리, 양도소득세, 상속·증여세, 경정청구, 세무조사·조세불복, 절세상담.", "/services/", body, "svc"))
     # 예전 주소(상속·증여세 한 페이지): 검색과 지난 글에서 들어오는 분을 두 페이지로 안내(2026-12-29)
@@ -1706,7 +1706,7 @@ def build_area():
               {"@type": "ListItem", "position": 2, "name": "동대문구 세무사", "item": SITE + "/area/dongdaemun/"}]}]
     write("area/dongdaemun/index.html",
           page(f"동대문구 세무사 | 청량리·회기동 세무기장 — {NAME}",
-               "서울 동대문구 왕산로 200, 청량리 세무회계택 김태형 세무사. 청량리동·전농동·회기동·제기동 등 동대문구 개인·법인사업자의 세무기장과 세금 신고를 수행합니다. 기장료 공개.",
+               "서울 동대문구 왕산로 200, 청량리 세무회계택 김태형 세무사. 청량리동·전농동·회기동·제기동 등 동대문구 개인사업자·법인사업자의 세무기장과 세금 신고를 수행합니다. 기장료 공개.",
                "/area/dongdaemun/", body, "", ld, extra_head='<meta name="robots" content="max-image-preview:none">'))
 
 def build_fees():
@@ -1724,7 +1724,7 @@ def build_fees():
 <section class="fee-disc"><h2 class="fh"><b>특별 할인 안내</b></h2>
 <div class="pair"><div class="it"><p>1인 사업자 <small>(4대보험 가입 직원 없음)</small></p><b>기장료 20% 할인</b></div>
 <div class="it"><p>기장 거래처</p><b>양도·상속·증여 등 20% 할인</b></div></div>
-<p class="note c">수수료표는 4대보험 가입 직원이 있는 사업자를 기준으로 작성했습니다. <span class="kp">기장료 기준 금액은</span> <span class="kp">개인사업자(간이과세) 월 87,500원</span>, <span class="kp">개인사업자(일반과세) 월 100,000원</span>, <span class="kp">법인 월 150,000원</span>입니다.</p></section>
+<p class="note c">수수료표는 4대보험 가입 직원이 있는 사업자를 기준으로 작성했습니다. <span class="kp">기장료 기준 금액은</span> <span class="kp">개인사업자(간이과세) 월 87,500원</span>, <span class="kp">개인사업자(일반과세) 월 100,000원</span>, <span class="kp">법인사업자 월 150,000원</span>입니다.</p></section>
 <p class="fee-foot">위 금액은 기본 수수료이며, 신고 난이도와 상황에 따라 달라질 수 있습니다.<br>업무에 따라 착수 전 착수금이 발생할 수 있습니다.</p>
 {lead_form(None, "lfe")}
 <p class="rel-svc" style="margin:18px 0 48px"><a href="/assets/fee-guide-a4.pdf" target="_blank" rel="noopener">인쇄용 PDF(A4) 내려받기</a><span class="lk-sep"> </span><a href="/calculators/bookkeeping-fee/">기장료 계산기 →</a><span class="lk-sep"> </span><a href="/services/bookkeeping/">기장 서비스 안내 →</a></p>
@@ -1747,7 +1747,7 @@ def build_sitemap(posts):
 def build_llms(posts):  # AI 수집기용 사이트 안내 (2026-11-28). 정식 표준은 아님 — 사이트 소개·주요 페이지·Q&A 목록만 담는다
     strip = lambda t: re.sub(r"<[^>]+>", "", t)
     L = [f"# {NAME} ({PERSON})", "",
-         f"> 서울 동대문구 청량리에 있는 세무사 사무소입니다. 개인·법인사업자 기장, 종합소득세, 양도소득세, 상속·증여세, 경정청구 등의 세무업무를 수행합니다.", "",
+         f"> 서울 동대문구 청량리에 있는 세무사 사무소입니다. 개인사업자·법인사업자 기장, 종합소득세, 양도소득세, 상속·증여세, 경정청구 등의 세무업무를 수행합니다.", "",
          f"- 주소: {ADDR1} {ADDR2}", f"- 전화: {TEL}", f"- 이메일: {EMAIL}", f"- 상담 신청: {SITE}/contact/", "",
          "## 사무소 안내", f"- [사무소 소개]({SITE}/about/)", f"- [세무 수수료 안내]({SITE}/fees/)", f"- [찾아오는 길]({SITE}/location/)", f"- [주요 서비스]({SITE}/services/)"]
     L += [f"- [{t}]({SITE}/services/{k}/): {d}" for k, t, d in ALL_SERVICES]

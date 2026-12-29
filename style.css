@@ -541,7 +541,7 @@ form.lead{max-width:560px;margin:36px auto;background:var(--soft-bg);border-radi
 .lf-fields label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--ink-3)}
 .lf-fields label.wide{grid-column:1/-1}
 .lf-fields .opt{font-weight:400;color:var(--ink-6)}
-.lf-fields input,.lf-fields select,.lf-fields textarea{font:inherit;font-weight:400;font-size:15.5px;border:1px solid var(--soft);border-radius:8px;padding:9px 11px;background:var(--surface);color:var(--ink-1)}
+.lf-fields input,.lf-fields select,.lf-fields textarea{font:inherit;font-weight:400;font-size:16px;border:1px solid var(--soft);border-radius:8px;padding:9px 11px;background:var(--surface);color:var(--ink-1)}
 .lf-fields input:focus,.lf-fields select:focus,.lf-fields textarea:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
 .lf-agree{margin-top:16px;font-size:14.5px}
 .lf-agree>label{display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--ink-2)}
@@ -878,7 +878,7 @@ table.info td a:hover{text-decoration:underline}
 .fb-top summary:hover{border-color:var(--green)}
 .fb-top[open] summary{background:var(--tint);border-color:var(--green)}
 .fb-top form{width:360px;margin-top:8px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:0 10px 24px rgba(19,57,30,.12);text-align:left}
-.fb-top textarea{width:100%;min-height:96px;padding:10px 12px;border:1px solid var(--field);border-radius:8px;font:inherit;font-size:15px;resize:vertical;box-sizing:border-box}
+.fb-top textarea{width:100%;min-height:96px;padding:10px 12px;border:1px solid var(--field);border-radius:8px;font:inherit;font-size:16px;resize:vertical;box-sizing:border-box}
 .fb-row{display:flex;align-items:center;gap:12px;margin-top:8px}
 .fb-top .btn{padding:8px 18px;font-size:14.5px;background:var(--green-bg);color:#fff;border:0;cursor:pointer}
 .fb-top .btn:disabled{opacity:.6}
