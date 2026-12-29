@@ -28,7 +28,7 @@
   function kor(n){ if(!n) return '0원'; var e=Math.floor(n/1e8),m=Math.floor((n%1e8)/1e4),w=Math.round(n%1e4),s=[]; if(e)s.push(comma(e)+'억'); if(m)s.push(comma(m)+'만'); if(w&&!e&&!m)s.push(comma(w)); return s.join(' ')+'원'; }
   function km(n){ return kor(Math.round(n/1e4)*1e4); }
   function full(n){ var w=n%1e4; return (n>=1e4?kor(n).replace(/원$/,''):'')+(w?(n>=1e4?' ':'')+comma(w):'')+'원'; }
-  function man(n,minus){ var v=n/1e4, s=(v&&v<10)?(Math.round(v*10)/10).toLocaleString('ko-KR'):comma(v); return n?(minus?'(-) ':'')+s:'-'; }
+  function amt(n,minus){ return n?(minus?'(-) ':'')+comma(n):'-'; }  // 계산 과정 표: 원 단위
   function fmt(el){ var v=el.value.replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'').slice(0,12); el.value=v?Number(v).toLocaleString('ko-KR'):''; var w=document.querySelector('.won[data-for="'+el.id+'"]'); if(w) w.textContent=v&&Number(v)?full(Number(v)):''; }
   function rate(r){ return r.rateNote.replace(' (더 큰 쪽)','').replace('기본세율 6~45%','6~45%').replace('기본세율 + 10%','16~55%').replace('기본세율 + 20%','26~65%'); }
   function lt(r){ return r.ltRate?Math.round(r.ltRate*100)+'%':'없음'; }
@@ -64,14 +64,14 @@
     var r=T.calc(o), A=T.amt, d=r[T.to][A]-r[T.from][A], cap=K.some(function(k){return r[k].capped});
     K.forEach(function(k){ $('p-'+k).textContent=won(r[k][A])+(r[k].capped?' 이상':''); $('s-'+k).textContent=(ONE?'공제율 '+(r[k].ltRate?lt(r[k]):'0%'):'세율 '+rate(r[k]).replace('단기 세율 ','')+', 공제 '+lt(r[k])); });
     show(cap&&!d?'확인 필요':cap?kor(Math.floor(d/1e4)*1e4)+' 이상':won(d),cap?'공제 한도에 걸려 세금이 더 많을 수도 있습니다. 상담으로 확인하세요.':(d?T.diff:T.same)+low(o),true);
-    $('tb').innerHTML=row('양도차익',function(k){return man(r[k].gain)})+
-      (ONE?row('12억 초과분',function(k){return man(r[k].taxGain)}):'')+
+    $('tb').innerHTML=row('양도차익',function(k){return amt(r[k].gain)})+
+      (ONE?row('12억 초과분',function(k){return amt(r[k].taxGain)}):'')+
       row(ONE?'공제율':'세율',function(k){return ONE?(r[k].ltRate?lt(r[k]):'-'):rate(r[k])})+
-      row(ONE?'공제 금액':'장기보유 공제',function(k){return man(r[k].lt,1)})+
-      row('기본공제',function(k){return man(Math.min(r[k].ded,r[k].income),1)})+
-      row('과세표준',function(k){return man(r[k].base)})+
-      (ONE?row('양도소득세',function(k){return man(r[k].tax)})+row('지방소득세',function(k){return man(r[k].local)}):'')+
-      row(ONE?'합계':'양도소득세',function(k){return man(r[k][A])},'total');
+      row(ONE?'공제 금액':'장기보유 공제',function(k){return amt(r[k].lt,1)})+
+      row('기본공제',function(k){return amt(Math.min(r[k].ded,r[k].income),1)})+
+      row('과세표준',function(k){return amt(r[k].base)})+
+      (ONE?row('양도소득세',function(k){return amt(r[k].tax)})+row('지방소득세',function(k){return amt(r[k].local)}):'')+
+      row(ONE?'합계':'양도소득세',function(k){return amt(r[k][A])},'total');
     $('ldHow').hidden=false; LAST={o:o,r:r};
   }
   function memo(){
