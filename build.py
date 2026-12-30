@@ -105,9 +105,6 @@ def cta_box(p):
              '5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오톡 상담</a>')
     return f'<div class="cta-box"><p>{text}</p><div class="btns">{btns}</div></div>'
 
-# 상담 가능 지역(2026.10.11 확정 문구)
-AREA_TEXT = "서울 및 경기도\u00a0일부"
-
 # 상담 진행 절차(문의 페이지·업무 페이지 공통)
 FLOW = [("상담 신청", "전화, 카카오톡, 이메일 또는 상담 신청 양식으로 남겨\u00a0주세요."),
         ("접수 확인", "영업일 기준 1~2일 안에 대표 세무사가 직접\u00a0연락드립니다."),
@@ -1467,10 +1464,10 @@ def build_contact():
 <tr><th>전화</th><td><a href="tel:{TEL}">{TEL}</a></td></tr>
 <tr><th>주소</th><td>{ADDR1} {ADDR2}<br><a class="more" href="/location/">오시는 길 보기 →</a> <span class="lk-sep">·</span> <a class="more" href="{NPLACE}" target="_blank" rel="noopener">네이버 지도에서 보기 →</a></td></tr>
 </table>
-<h2 class="sec" style="margin-top:40px">상담 가능 지역</h2>
+<h2 class="sec" style="margin-top:40px">상담 방법</h2>
 <table class="info area">
-<tr><th>상담 지역</th><td>{AREA_TEXT} <a class="more" href="/area/dongdaemun/">동대문구 안내 보기 →</a></td></tr>
-<tr><th>방문 상담</th><td>서울 동대문구 청량리 사무소<br>방문 전 미리 연락 부탁드립니다</td></tr>
+<tr><th>비대면</th><td>모든 업무는 지역에 상관없이 비대면으로 진행\u00a0가능합니다.<br>전화, 카카오톡, 이메일로 편하게 연락\u00a0주세요.</td></tr>
+<tr><th>대면</th><td>필요에 따라 사무실에서 직접 만나 상담하실 수\u00a0있습니다.<br>외부 미팅은 일정과 장소를 협의해 진행\u00a0가능합니다.</td></tr>
 </table>
 <div style="margin-top:44px">{flow_html()}</div>
 <section class="block search-block" style="padding-top:0">{SEARCH_BOX}</section>
