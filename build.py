@@ -957,7 +957,7 @@ def build_home_v2(posts, out="index.html"):
 <h2>김태형 <span>세무사</span></h2>
 <a class="h2-more" href="/about/">소개 자세히 보기 →</a>
 <p class="h2-rep-q">법령과 자료를 근거로 먼저 검토하고, 결과를 명확하게 설명드립니다.</p>
-<dl class="h2-cv"><dt>학력</dt><dd>고려대학교 공과대학 졸업</dd><dt>경력</dt><dd>現 서울시 마을세무사 (중랑구)<br>前 윤택스<br>前 포스코건설</dd><dt>활동</dt><dd class="h2-act"><a class="act" href="{BLOG}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path fill="#fff" d="M13.6 12.4 10.2 7.5H7.4v9h3v-4.9l3.4 4.9h2.8v-9h-3z"/></svg>네이버 블로그 <span>세금 소식·업무 사례</span></a><a class="act" href="{YOUTUBE}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path fill="#fff" d="M10 8.8v6.4l5.5-3.2z"/></svg>유튜브 <span>영상으로 보는 세금</span></a></dd></dl>
+<dl class="h2-cv"><dt>학력</dt><dd>고려대학교 공과대학 졸업</dd><dt>경력</dt><dd>現 서울시 마을세무사 (중랑구)<br>前 윤택스<br>前 포스코건설</dd><dt>활동</dt><dd class="h2-act"><a class="act" href="{BLOG}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path fill="#fff" d="M13.6 12.4 10.2 7.5H7.4v9h3v-4.9l3.4 4.9h2.8v-9h-3z"/></svg>네이버 블로그 <span>세금 소식·업무 사례</span></a><a class="act" href="{YOUTUBE}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path fill="#fff" d="M10 8.8v6.4l5.5-3.2z"/></svg>유튜브 채널 <span>영상으로 보는 세금</span></a></dd></dl>
 </div></div><div class="wrap hb-pts"><div class="hf-pts">
 <div><b>대표 세무사가 직접 진행합니다</b><p>상담부터 신고서 최종 검토까지 맡습니다.</p></div>
 <div><b>수수료를 미리 공개합니다</b><p>1인 사업자 기장료는 월 70,000원부터입니다.</p></div>
@@ -1106,7 +1106,7 @@ def build_about():
     CH_HTML = f'''<section class="block ch-sec"><div class="wrap"><h2 class="sec">블로그와 유튜브</h2>
 <div class="ch-grid">
 <a class="ch lite" href="{BLOG}" target="_blank" rel="noopener"><span class="k nb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#03C75A"/><path fill="#fff" d="M13.6 12.4 10.2 7.5H7.4v9h3v-4.9l3.4 4.9h2.8v-9h-3z"/></svg>네이버 블로그</span><span class="d">세금 소식과 업무 사례</span><span class="ar" aria-hidden="true">→</span></a>
-<a class="ch lite" href="{YOUTUBE}" target="_blank" rel="noopener"><span class="k yt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path fill="#fff" d="M10 8.8v6.4l5.5-3.2z"/></svg>유튜브</span><span class="d">영상으로 보는 세금 이야기</span><span class="ar" aria-hidden="true">→</span></a>
+<a class="ch lite" href="{YOUTUBE}" target="_blank" rel="noopener"><span class="k yt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path fill="#fff" d="M10 8.8v6.4l5.5-3.2z"/></svg>유튜브 채널</span><span class="d">영상으로 보는 세금 이야기</span><span class="ar" aria-hidden="true">→</span></a>
 </div></div></section>'''
     svc = "".join(f'<a class="card svc" href="/services/{k}/"><i>{i:02d}</i><b>{t}</b><span>{d}</span></a>' for i, (k, t, d) in enumerate(SERVICES, 1))
     body = f'''<div class="wrap about-page{" v2" if AB2 else ""}" style="padding-top:36px">
@@ -1126,7 +1126,7 @@ def build_about():
 <dl class="ab-cv">
 <dt>학력</dt><dd>고려대학교 공과대학 졸업</dd>
 <dt>경력</dt><dd>現 서울시 마을세무사 (중랑구)<br>前 윤택스<br>前 포스코건설</dd>
-{(f'<dt>활동</dt><dd><a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그</a><span class="sp"> </span><a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브</a></dd>') if AB2 else ""}
+{(f'<dt>활동</dt><dd><a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그</a><span class="sp"> </span><a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 채널</a></dd>') if AB2 else ""}
 </dl>
 </div>
 </section>
