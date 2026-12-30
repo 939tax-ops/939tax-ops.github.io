@@ -16,13 +16,13 @@
   var SMB={2021:4800,2022:8000,2023:8000,2024:8000,2025:8000};
   var RENT={2021:{cap:750,lim:'b',r:[12,10]},2022:{cap:750,lim:'b',r:[17,15]},2023:{cap:750,lim:'b',r:[17,15]},2024:{cap:1000,lim:'c',r:[17,15]},2025:{cap:1000,lim:'c',r:[17,15]}};
   // 총급여 구간별 '결정세액이 줄어드는 비율'(%) 대략 범위. 2026.10.23 독립검토: 산출세액이 작으면 근로소득세액공제(55%)도 같이 줄어 실제 효과는 45% 정도(a 하한 3%),
-  // 2021~2022년은 과세표준 4,600만 원 초과 24% 구간이라 b·c 상한 24%
+  // 2021~2022년은 과세표준 4,600만원 초과 24% 구간이라 b·c 상한 24%
   function GRt(g,t){ return {a:[3,15], b: t<=2022?[15,24]:[15,15], c:[15,24], d:[24,35]}[g] || [15,15]; }
   var STARTUP_IND={online:1,food:1,beauty:1,mfg:1,build:1,it:1,retail:0,etc:-1};   // 6조③ 업종(1 해당, 0 아님, -1 확인 필요)
   var SPECIAL_IND={online:'w',retail:'w',mfg:'o',build:'o',it:'o',food:0,beauty:0,etc:-1}; // 7조: w 도소매 10%, o 그 외 감면업종
 
   function r0(n){return Math.round(n);}
-  // 최저한세(조특법 제132조) 대략: 개인 = 사업소득 산출세액의 35%(3천만 원 초과분 45%), 법인(중소) = 과세표준의 7%.
+  // 최저한세(조특법 제132조) 대략: 개인 = 사업소득 산출세액의 35%(3천만원 초과분 45%), 법인(중소) = 과세표준의 7%.
   // 법인 과세표준은 납부세액에서 거꾸로 추정(2022년까지 10%·20%, 2023년부터 9%·19%). 납부세액을 산출세액으로 봄
   function minTax(kind,t,T){ if(T<=0) return 0;
     if(kind==='c'){ var r1=t<=2022?0.10:0.09, r2=t<=2022?0.20:0.19, X = T<=20000*r1 ? T/r1 : 20000+(T-20000*r1)/r2; return 0.07*X; }
@@ -102,16 +102,16 @@
         if(rv<=SMB[t]) return rg==='over'?50:100; }   // 생계형
       return rg==='over'?0:50;
     }
-    function spRate(rg,rev){ if((rev||0)>1200000) return rg==='local' ? (spInd==='w'?5:(spInd==='o'?15:0)) : 0;   /* 2026.10.27 재검토(2차): 매출 120억 원 초과는 소기업이 아닐 가능성이 커 최대도 중기업 감면율(보수) */ if(spInd==='w') return 10; if(spInd==='o') return (rg==='local')?30:20; return 0; }
+    function spRate(rg,rev){ if((rev||0)>1200000) return rg==='local' ? (spInd==='w'?5:(spInd==='o'?15:0)) : 0;   /* 2026.10.27 재검토(2차): 매출 120억원 초과는 소기업이 아닐 가능성이 커 최대도 중기업 감면율(보수) */ if(spInd==='w') return 10; if(spInd==='o') return (rg==='local')?30:20; return 0; }
     // 경우를 나눠 계산: 지역(모르면 과밀억제권역·지방 둘 다) × 직원을 뽑은 달(1월·12월). 결과는 그중 가장 작은 경우 ~ 가장 큰 경우
     // 6조와 7조는 같은 해 큰 쪽 하나만(127조⑤), 추계 신고면 고용공제 배제(128조①), 2025년 이후 창업은 창업감면과 고용공제 중 하나(127조④ 단서)
     var combos=[];
     // 2026.10.27 재검토(보수): 모름·일부로 고른 입력은 '나쁜 쪽'도 함께 계산해 범위 최소에 반영
     //  최초 창업 '모름'(고용) → 승계로 보고 개업 연도 증가분 제외 / 신고 방식 '모름' → 고용 0 / 기한 후 '일부·모름' → 6·7조 0 / 매출 10억 초과 → 소기업 아닐 수 있어 7조 0
     var anyBig = Object.keys(o.rows).some(function(k){return (o.rows[k].rev||0)>100000});
-    var anyHuge = Object.keys(o.rows).some(function(k){return (o.rows[k].rev||0)>4000000});   /* 2026.10.27 재검토(2차): 매출 400억 원 초과는 중소기업이 아닐 수도 있어 창업감면 최소 0 */
+    var anyHuge = Object.keys(o.rows).some(function(k){return (o.rows[k].rev||0)>4000000});   /* 2026.10.27 재검토(2차): 매출 400억원 초과는 중소기업이 아닐 수도 있어 창업감면 최소 0 */
     var PESS = ((SEL.jb && (o.first==='u' || o.book==='u')) || ((SEL.st||SEL.sp) && (o.late==='part'||o.late==='u')) || (SEL.sp && anyBig) || (SEL.st && anyHuge)) ? [false,true] : [false];
-    // 7조 한도: 직원 수가 직전 해보다 줄면 1억 원에서 1명당 500만 원씩 줄어듦(제7조제1항제3호) — 직원 수를 받은 경우에만
+    // 7조 한도: 직원 수가 직전 해보다 줄면 1억원에서 1명당 500만원씩 줄어듦(제7조제1항제3호) — 직원 수를 받은 경우에만
     var spCap={}; (function(){ var p=o.base?o.base.y+o.base.o:null; YEARS.forEach(function(t){ var r=o.rows[t]; if(!r) return; var v=(r.y||0)+(r.o||0); spCap[t]=(SEL.jb && p!=null && v<p)? Math.max(0,10000-500*(p-v)) : 10000; p=v; }); })();
     var anns = (o.kind==='p' && o.open.m>1 && Y0>=2021) ? [true,false] : [true], stByAnn={};
     anns.forEach(function(am){ annMode=am;
@@ -165,7 +165,7 @@
     var lateNo={lv:'no', why:'기한 후 신고한 해는 창업감면·중소기업 특별세액감면을 받을 수 없습니다(조세특례제한법 제128조제2항).'};
     out.items.st = o.late==='late' ? lateNo : stInd===0||o.first==='n' ? {lv:'no', why: stInd===0?((oldReg&&(o.ind==='online'||o.ind==='beauty'))?'2018년 5월 29일 전 창업 당시 법에는 통신판매업·미용업이 창업감면 대상 업종에 없었습니다':'일반 소매업 등은 창업감면 대상 업종이 아닙니다'):'같은 업종을 전에 했거나 이어받은 경우(폐업 후 같은 업종 재개, 개인사업자의 법인 전환 등)는 창업으로 보지 않아 창업감면 대상이 아닙니다'}
                  : stInd===-1 ? {lv:'chk', why:'업종에 따라 창업감면 대상일 수도 있어 금액은 상담에서 확인합니다', min:0, max:0}
-                 : (!st.any && Y0>=2025 && stRawMax>0.5) ? {lv:'chk', why:'2025년 이후 창업은 창업감면과 고용 공제 중 하나만 받을 수 있습니다. 해마다 유리한 쪽으로 계산했더니 고용 공제(중소기업 특별세액감면 포함) 쪽이 더 커서 창업감면은 0원으로 잡았습니다(창업감면만 받으면 최대 약 '+Math.round(stRawMax).toLocaleString('ko-KR')+'만 원). 어느 쪽이 나은지는 세무사 검토가 필요합니다.', min:0, max:0}
+                 : (!st.any && Y0>=2025 && stRawMax>0.5) ? {lv:'chk', why:'2025년 이후 창업은 창업감면과 고용 공제 중 하나만 받을 수 있습니다. 해마다 유리한 쪽으로 계산했더니 고용 공제(중소기업 특별세액감면 포함) 쪽이 더 커서 창업감면은 0원으로 잡았습니다(창업감면만 받으면 최대 약 '+Math.round(stRawMax).toLocaleString('ko-KR')+'만원). 어느 쪽이 나은지는 세무사 검토가 필요합니다.', min:0, max:0}
                  : !st.any ? {lv:(FI+4<2021&&!o.firstInc)?'chk':'no', why:(FI+4<2021?(o.firstInc?'처음 소득이 난 해부터 5년(감면 기간)이 2021년 전에 끝나 이번 확인 기간(2021~2025년)에 들지 않습니다':'개업한 해부터 5년이 2021년 전에 끝납니다. 다만 감면 기간은 처음 이익(소득)이 난 해부터 세므로, 초기에 적자였다면 상담에서 확인합니다'):
                      Object.keys(o.rows).every(function(k){return !(o.rows[k].tax>0)})?'입력하신 연도에 납부세액이 없어 돌려받을 세금이 없습니다':
                      oldReg?'2018년 5월 29일 전 창업은 당시 법이 적용돼 과밀억제권역에서 창업한 경우 감면 대상이 아닙니다':
@@ -177,7 +177,7 @@
     out.items.jb = jbSkipAll ? {lv:'chk', why:'직원이 줄어 다시 내야 할 공제(추징)가 공제액보다 커서, 고용 공제는 신청하지 않는 쪽으로 계산했습니다(0원). 세무사 검토가 필요합니다.', min:0, max:0}
                  : (jb.max<=0 && jbRaw>0 && o.book==='est') ? {lv:'chk', why:'장부 없이(추계) 신고한 해는 고용 공제를 받을 수 없어 0원으로 계산했습니다. 첫해를 추계로 신고했다면 그 뒤 2·3년 차 공제도 받을 수 없습니다. 장부로 신고했는지는 상담에서 확인합니다.', min:0, max:0}
                  : (jb.max<=0 && jbRaw>0 && Y0>=2025 && o.gotI && o.gotI.st) ? {lv:'chk', why:'2025년 이후 창업으로 창업감면을 받으셨다면 고용 공제는 같은 해에 함께 받을 수 없어 0원으로 계산했습니다(조세특례제한법 제127조제4항 단서).', min:0, max:0}
-                 : (jb.max<=0 && jbRaw>0) ? {lv:'chk', why:'2025년 이후 창업은 창업감면과 통합고용세액공제 중 하나만 받을 수 있어, 해마다 더 유리한 쪽으로 계산했더니 창업감면이 더 컸습니다(통합고용만 받으면 최대 '+Math.round(jbRaw).toLocaleString('ko-KR')+'만 원).', min:0, max:0}
+                 : (jb.max<=0 && jbRaw>0) ? {lv:'chk', why:'2025년 이후 창업은 창업감면과 통합고용세액공제 중 하나만 받을 수 있어, 해마다 더 유리한 쪽으로 계산했더니 창업감면이 더 컸습니다(통합고용만 받으면 최대 '+Math.round(jbRaw).toLocaleString('ko-KR')+'만원).', min:0, max:0}
                  : jb.max<=0 ? {lv:'no', why:'2021~2025년에 공제받을 수 있는 상시근로자 증가분이 없습니다.'+(out.noBase0?' 2019년 말 직원 수를 비워 두셔서 2020년에 늘어난 직원 몫은 계산하지 않았습니다.':'')+(out.noBase?' 2020년 말 직원 수를 비워 두셔서 2021년에 늘어난 직원 몫은 계산하지 않았습니다.':'')}
                  : {lv:(o.book==='est'||o.book==='u')?'chk':'hi', min:jb.min, max:jb.max, est:o.book==='est'};
     // 2026.10.23 재검토: 판단이 갈리는 경우는 계산을 더 하지 않고 '확인 필요'로 넘김
@@ -199,7 +199,7 @@
       var R=RENT[t], okRent = WS.rent && r.rent>0 && (r.g==='a'||r.g==='b'||(R.lim==='c'&&r.g==='c'));
       var rr = okRent ? Math.min(r.rent*12,R.cap)*(r.g==='a'?R.r[0]:R.r[1])/100 : 0;
       if(r.paid>=0){ d0=Math.min(d0,r.paid); d1=Math.min(d1,r.paid); } else d0=0;   /* 2026.10.27 재검토(2차): 결정세액을 모르면 0원일 수도 있어 최소 0 */   /* 2026.10.27 재검토: 0원도 한도(빈칸=-1=모름) */   // 납부세액(결정세액)을 넣었으면 그 한도 안에서
-      // 2026.10.23 독립검토: 월세 공제를 받으면 표준세액공제 13만 원을 못 받음(소득세법 제59조의4제9항제1호) → 다른 특별공제가 없던 분은 13만 원 덜 돌려받음
+      // 2026.10.23 독립검토: 월세 공제를 받으면 표준세액공제 13만원을 못 받음(소득세법 제59조의4제9항제1호) → 다른 특별공제가 없던 분은 13만원 덜 돌려받음
       var rl=Math.max(0,rr-13), rh=rr;
       var lo=d0+rl, hi=d1+rh; if(r.paid>=0){ lo=Math.min(lo,r.paid); hi=Math.min(hi,r.paid); } else lo=0;
       var rentLo = r.paid>=0 ? Math.max(0,Math.min(rl, r.paid-d1)) : 0, rentHi = r.paid>=0 ? Math.max(0,Math.min(rh, r.paid-d0)) : rh;   /* 2026.10.27 재검토(2차): 결정세액 한도가 걸리면 최소는 부양가족 공제가 크게 잡힌 경우 기준 — 범위가 뒤집히지 않게 */
@@ -213,7 +213,7 @@
     return out;
   }
   // s={kind:'y'|'o'|'u', ind:'ok'|'no'|'u', y,m:취업 연월, req:'never'|'mid'|'unk', ry:감면 신청 시작 연도, quit} → {v:[최소,최대](만원), sh:부양가족 공제를 줄일 비율}
-  // 2026.11.02 보수 수정(태형 '부풀리면 안 된다'): ① 한도에 걸리는 해는 근로소득세액공제가 같이 줄어드는 몫(시행령 27⑨)을 빼고 — 근로소득세액공제를 최대 74만 원으로 보고 낮게
+  // 2026.11.02 보수 수정(태형 '부풀리면 안 된다'): ① 한도에 걸리는 해는 근로소득세액공제가 같이 줄어드는 몫(시행령 27⑨)을 빼고 — 근로소득세액공제를 최대 74만원으로 보고 낮게
   //   ② 대상·업종을 모르면 최소 0 ③ 회사에 신청한 해는 그해 연말정산 때 1년 전체에 반영됐을 수 있어 그해부터 이미 받은 것으로 ④ 대상 업종이 아니면 0
   function smeYear(s,t,paid){ var Z={v:[0,0],sh:0}; if(!s||!s.y||s.ind==='no') return Z;
     var st=s.y*12+(s.m-1), ys=t*12, ye=t*12+11, cap=t<=2022?150:200;
@@ -233,18 +233,18 @@
   var C=window.__claim, YEARS=C.YEARS, LEAD={}; try{ LEAD=JSON.parse($('cr').getAttribute('data-lead'))||{}; }catch(e){}
   var sentKey='', sending='', lastMemo='';
   function n(v){ v=String(v==null?'':v).replace(/[^0-9.]/g,''); return v===''?null:Number(v); }
-  function man(x){ x=Math.round(x); if(x>=10000){ var e=Math.floor(x/10000), m=x%10000; return e+'억'+(m?' '+m.toLocaleString('ko-KR')+'만':'')+' 원'; } return x.toLocaleString('ko-KR')+'만 원'; }
+  function man(x){ x=Math.round(x); if(x>=10000){ var e=Math.floor(x/10000), m=x%10000; return e+'억'+(m?' '+m.toLocaleString('ko-KR')+'만':'')+'원'; } return x.toLocaleString('ko-KR')+'만원'; }
   function rng(a,b){ a=Math.round(a); b=Math.round(b); if(b<=0) return '-'; return a===b? '약 '+man(b) : '약 '+(a>0?man(a):'0원')+' ~ '+man(b); }
   function rngN(a,b){ a=Math.round(a); b=Math.round(b); return a===b? '(-)'+man(b) : (a>0?'(-)'+man(a)+' ~ (-)'+man(b):'최대 (-)'+man(b)); }   // 2026.10.26 추징액 표시
 function rngS(a,b){ a=Math.round(a); b=Math.round(b); if(a>=0) return rng(a,b); var f=function(x){ return x<0?'(-)'+man(-x):(x>0?man(x):'0원'); }; return a===b? '약 '+f(a) : '약 '+f(a)+' ~ '+f(b); }   // 음수(추징이 더 큰 해)는 (-)로
 function won(m){ return Math.round((m||0)*10000).toLocaleString('ko-KR')+'원'; }
-  // 원 단위 입력 칸: 쉼표 넣고, 옆에 '7,000만 원'처럼 읽기 쉬운 표시
+  // 원 단위 입력 칸: 쉼표 넣고, 옆에 '7,000만원'처럼 읽기 쉬운 표시
   function comma(e){ var t=e.target; if(!t.matches||!t.matches('input[data-k="rev"],input[data-k="tax"],input[data-k="paid"],input[data-k="rent"]')) return;
     var v=t.value.replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'').slice(0,13); t.value=v?Number(v).toLocaleString('ko-KR'):''; t.title=v?korW(Number(v)):'';
     var hint=t.closest('table') && t.closest('table').id==='crWorkTbl' ? $('crAmtHint2') : $('crAmtHint');
-    if(hint){ var x=Number(v||0); hint.textContent = !v ? '' : (x>0 && x<10000 ? '⚠ 원 단위로 입력해 주세요(예: 7천만 원 → 70,000,000). 입력한 값: '+korW(x) : '입력한 금액: '+korW(x)); hint.style.color = x>0&&x<10000 ? '#c62828' : ''; } }
+    if(hint){ var x=Number(v||0); hint.textContent = !v ? '' : (x>0 && x<10000 ? '⚠ 원 단위로 입력해 주세요(예: 7천만원 → 70,000,000). 입력한 값: '+korW(x) : '입력한 금액: '+korW(x)); hint.style.color = x>0&&x<10000 ? '#c62828' : ''; } }
   document.addEventListener('input',function(e){ var t=e.target; if(t.matches&&t.matches('#crBizTbl input[data-k="y"],#crBizTbl input[data-k="o"],#crAge,#crMil')){ var v=t.value.replace(/[^0-9.]/g,''); if(v!==t.value) t.value=v; } },true);
-  function korW(x){ var e=Math.floor(x/1e8), m=Math.floor((x%1e8)/1e4), r=x%1e4, o=[]; if(e) o.push(e.toLocaleString('ko-KR')+'억'); if(m) o.push(m.toLocaleString('ko-KR')+'만'); if(r&&!e) o.push(r.toLocaleString('ko-KR')); return (o.join(' ')||'0')+' 원'; }
+  function korW(x){ var e=Math.floor(x/1e8), m=Math.floor((x%1e8)/1e4), r=x%1e4, o=[]; if(e) o.push(e.toLocaleString('ko-KR')+'억'); if(m) o.push(m.toLocaleString('ko-KR')+'만'); if(r&&!e) o.push(r.toLocaleString('ko-KR')); return (o.join(' ')||'0')+'원'; }
   document.addEventListener('input',comma,true);
   function checked(name){ return [].map.call(document.querySelectorAll('input[name='+name+']:checked'),function(i){return i.value}); }
   function txt(id){ var s=$(id); return s.selectedOptions&&s.selectedOptions[0]?s.selectedOptions[0].text:s.value; }
@@ -340,7 +340,7 @@ function won(m){ return Math.round((m||0)*10000).toLocaleString('ko-KR')+'원'; 
   // 근로자 표
   (function(){ var h='<tr><th>연도</th><th>총급여(연봉)</th><th>납부세액<br><small>결정세액 (원)</small></th><th>누락한<br>부모님 수</th><th>그중<br>70세 이상</th><th>월세<br><small>월 (원)</small></th></tr>';
     var cnt='<option value="0">0명</option><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option>';
-    YEARS.forEach(function(t){ h+='<tr><td>'+t+'</td><td><select data-k="g" data-t="'+t+'"><option value="">연말정산 안 함</option><option value="a">5,500만 원 이하</option><option value="b">5,500만 원 초과~7천만 원 이하</option><option value="c">7천만 원 초과~8천만 원 이하</option><option value="d">8천만 원 초과</option></select></td><td><input data-k="paid" data-t="'+t+'" inputmode="numeric" placeholder="모름"></td><td><select data-k="par" data-t="'+t+'">'+cnt+'</select></td><td><select data-k="old" data-t="'+t+'">'+cnt+'</select></td><td><input data-k="rent" data-t="'+t+'" inputmode="numeric" placeholder="0"></td></tr>'; });
+    YEARS.forEach(function(t){ h+='<tr><td>'+t+'</td><td><select data-k="g" data-t="'+t+'"><option value="">연말정산 안 함</option><option value="a">5,500만원 이하</option><option value="b">5,500만원 초과~7천만원 이하</option><option value="c">7천만원 초과~8천만원 이하</option><option value="d">8천만원 초과</option></select></td><td><input data-k="paid" data-t="'+t+'" inputmode="numeric" placeholder="모름"></td><td><select data-k="par" data-t="'+t+'">'+cnt+'</select></td><td><select data-k="old" data-t="'+t+'">'+cnt+'</select></td><td><input data-k="rent" data-t="'+t+'" inputmode="numeric" placeholder="0"></td></tr>'; });
     $('crWorkTbl').innerHTML=h; $('crWorkTbl').querySelectorAll('input,select').forEach(function(i){ i.addEventListener(i.tagName==='SELECT'?'change':'input',check); });
   })();
   // 2026.11.02 중소기업 취업자 감면 입력(근로자 표 아래)
@@ -416,9 +416,9 @@ function won(m){ return Math.round((m||0)*10000).toLocaleString('ko-KR')+'원'; 
   var GOT={st:['청년 나이를 병역 이행 기간(최대 6년)을 빼고 계산했는지 확인합니다. 빼면 청년이 되어 감면율이 올라갈 수도 있습니다.','매출이 기준 이하인 해에 생계형(수도권 밖 100%)으로 받았는지 확인합니다.','감면 기간 5년(최초 소득 발생 연도부터)을 다 받았는지 확인합니다.','같은 해 고용증대·통합고용세액공제도 함께 받을 수 있었는지 확인합니다(2024년까지 창업한 경우).'],
     sp:['업종과 지역에 맞는 감면율(예: 수도권 밖 제조업 30%)로 받았는지 확인합니다.','창업감면 기간과 겹치는 해에 더 큰 쪽을 골랐는지 확인합니다.','고용증대·통합고용세액공제를 함께 받았는지 확인합니다(함께 받을 수 있습니다).'],
     jb:['한 달 60시간 이상 일하는 단시간 근로자를 0.5명(요건을 갖추면 0.75명)으로 반영했는지 확인합니다.','60세 이상·장애인·경력단절 여성을 청년 등(높은 단가)으로 반영했는지 확인합니다.','청년 나이를 병역 이행 기간(최대 6년)을 빼고 계산했는지 확인합니다.','늘어난 해 다음 2년(2·3년 차) 공제를 누락하지 않았는지 확인합니다.','기간제의 정규직 전환·육아휴직 복귀자 공제를 따로 받을 수 있었는지 확인합니다.','납부세액이 적어 받지 못한 공제가 다음 해로 이월되어 공제됐는지 확인합니다.'],
-    dep:['70세 이상 부모님의 경로우대 추가공제(1명당 100만 원)가 누락됐는지 확인합니다.','장애인 추가공제(1명당 200만 원)가 누락됐는지 확인합니다.','형제와 중복되지 않았는지 확인합니다(중복이면 한 사람만 받을 수 있습니다).'],
-    sme:['감면 기간(청년 5년, 그 외 3년)을 끝까지 받았는지 확인합니다.','다니던 중간에 신청해 그 앞 기간이 빠지지 않았는지 확인합니다.','연 한도(2022년분까지 150만 원, 2023년분부터 200만 원)까지 반영됐는지 확인합니다.','퇴사하셨어도 회사 협조 없이 직접 신청할 수 있습니다.'],
-    rent:['그 해 총급여에 맞는 공제율로 받았는지 확인합니다(5,500만 원 이하 17%, 2021년분은 12%).','공제 한도까지 반영했는지 확인합니다(2024년분부터 연 1,000만 원).','월세 세액공제를 받으면 표준세액공제 13만 원은 적용되지 않아 비교가 필요합니다.']};
+    dep:['70세 이상 부모님의 경로우대 추가공제(1명당 100만원)가 누락됐는지 확인합니다.','장애인 추가공제(1명당 200만원)가 누락됐는지 확인합니다.','형제와 중복되지 않았는지 확인합니다(중복이면 한 사람만 받을 수 있습니다).'],
+    sme:['감면 기간(청년 5년, 그 외 3년)을 끝까지 받았는지 확인합니다.','다니던 중간에 신청해 그 앞 기간이 빠지지 않았는지 확인합니다.','연 한도(2022년분까지 150만원, 2023년분부터 200만원)까지 반영됐는지 확인합니다.','퇴사하셨어도 회사 협조 없이 직접 신청할 수 있습니다.'],
+    rent:['그 해 총급여에 맞는 공제율로 받았는지 확인합니다(5,500만원 이하 17%, 2021년분은 12%).','공제 한도까지 반영했는지 확인합니다(2024년분부터 연 1,000만원).','월세 세액공제를 받으면 표준세액공제 13만원은 적용되지 않아 비교가 필요합니다.']};
   var GOTNM={st:'창업중소기업 세액감면',sp:'중소기업 특별세액감면',jb:'고용증대·통합고용세액공제',dep:'부양가족 공제',rent:'월세 세액공제',sme:'중소기업 취업자 소득세 감면'};
   function gotCard(k){ return '<div class="cr-card cr-got chk"><p class="cr-h"><b>'+GOTNM[k]+'</b><em>이미 받음 · 검토</em></p><p class="cr-why">이미 받으셨어도 아래가 빠졌다면 더 돌려받을 수도 있습니다. 세무사 검토가 필요한 부분이라 금액은 계산하지 않았습니다.</p><ul>'+GOT[k].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'; }
   function card(title,it,extra,pre){ if(!it||it.lv==='off') return ''; var lv=LV[it.lv]; return '<div class="cr-card '+lv[1]+'"><p class="cr-h"><b>'+title+'</b><em>'+lv[0]+'</em></p>'+
@@ -449,11 +449,11 @@ function won(m){ return Math.round((m||0)*10000).toLocaleString('ko-KR')+'원'; 
         else if(b.reg==='unk') K.push('사업장 위치를 모름으로 고르셔서 수도권·지방 공제 단가 차이를 범위로 보여 드립니다.');
         if(r.firstU) K.push('최초 창업 여부를 모르셔서, 사업을 인수한 경우를 생각해 개업한 해에 늘어난 직원 몫을 뺀 금액을 최소로 잡았습니다.'); if(r.bookU) K.push('신고 방식을 모르셔서 최소 금액은 0원으로 잡았습니다. 장부 없이(추계) 신고한 해는 고용 공제를 받을 수 없습니다.'); if(r.etc) K.push('유흥주점 등 소비성서비스업은 고용 공제 대상이 아니어서, 업종은 상담에서 확인합니다.');   /* 2026.10.27 재검토 */ if(r.firstN) K.push('사업을 인수했거나 법인으로 전환한 경우에는 전 사업자의 직원 수와 비교해야 해서, 개업한 해에 늘어난 직원 몫은 계산하지 않았습니다. 1차 검토 때 서류로 확인합니다.'); else if(r.firstQ) K.push('개인사업자를 법인으로 전환했거나 사업을 인수한 경우에는 개업한 해에 늘어난 직원 몫이 달라질 수 있어, 1차 검토 때 서류로 확인합니다.');   /* 2026.10.27 */ if(r.pre19) K.push('2019년 이전에 늘어난 직원이 있으면 2021년에도 공제(3년 차)가 남아 있을 수 있습니다. 이 부분은 계산하지 않고, 1차 검토 때 신고서 등 서류를 받아 직접 확인합니다.');   /* 2026.10.27 태형: 꼬이는 건 서류로 */ if(r.noBase0) K.push('2019년 말 직원 수를 비워 두셔서 2020년에 늘어난 직원의 2021~2022년 공제는 계산하지 않았습니다.'); if(r.socIns) K.push('2020~2022년에 늘어난 직원은 사회보험료 세액공제도 함께 받을 수 있는지 상담에서 확인합니다.'); if(r.noBase) K.push('2020년 말 직원 수를 비워 두셔서 2021년에 늘어난 직원 몫은 계산하지 않았습니다.');   /* 2026.10.26 */ if(J.why3) K.push(J.why3.trim()); if(r.jbSkip) K.push('직원이 줄어 다시 내야 할 공제(추징)가 공제액보다 큰 경우에는 고용 공제를 신청하지 않는 쪽이 유리해, 그 경우는 고용 공제 없이 계산했습니다(최소 금액).'); if(!r.jbDrop) K.push('공제받은 뒤 2년 안에 직원 수가 줄면 공제받은 세금을 다시 낼 수도 있습니다.');
         J.why=''; J.why2=''; J.why3='';
-        J.extra='<ul class="cr-key">'+K.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><details class="cr-more"><summary>계산 기준 자세히 보기</summary><p>2021~2022년에 늘어난 직원은 고용증대세액공제(중소기업 청년 등 수도권 1,100만 원·지방 1,200만~1,300만 원, 그 외 700만 원·770만 원), 2023~2025년에 늘어난 직원은 통합고용세액공제 기준으로 계산했습니다. 2023~2024년에 늘어난 직원은 두 제도 중 하나를 고를 수 있는데, 중소기업은 통합고용세액공제가 더 커서 통합고용세액공제로 계산했습니다.</p><p>고용증대세액공제의 청년은 29세 이하, 통합고용세액공제의 청년은 34세 이하라 기준이 다릅니다. 2023년부터는 29세 기준 청년 수를 알 수 없어, 2021~2022년에 늘어난 청년의 추가 공제와 2023년 청년 증가 인원은 범위로 보여 드립니다. 2019년 이전에 늘어난 직원 몫과 사회보험료 세액공제는 계산하지 않았습니다.</p><p>공제 단가는 중소기업 기준입니다(중견기업은 단가가 더 낮습니다). 2021년에 수도권 밖에서 늘어난 청년은 1,300만 원이 적용될 수도 있지만, 보수적으로 1,200만 원으로 계산했습니다.</p><p>창업감면·중소기업 특별세액감면에는 농어촌특별세가 붙지 않습니다.</p></details>'; }
+        J.extra='<ul class="cr-key">'+K.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><details class="cr-more"><summary>계산 기준 자세히 보기</summary><p>2021~2022년에 늘어난 직원은 고용증대세액공제(중소기업 청년 등 수도권 1,100만원·지방 1,200만~1,300만원, 그 외 700만원·770만원), 2023~2025년에 늘어난 직원은 통합고용세액공제 기준으로 계산했습니다. 2023~2024년에 늘어난 직원은 두 제도 중 하나를 고를 수 있는데, 중소기업은 통합고용세액공제가 더 커서 통합고용세액공제로 계산했습니다.</p><p>고용증대세액공제의 청년은 29세 이하, 통합고용세액공제의 청년은 34세 이하라 기준이 다릅니다. 2023년부터는 29세 기준 청년 수를 알 수 없어, 2021~2022년에 늘어난 청년의 추가 공제와 2023년 청년 증가 인원은 범위로 보여 드립니다. 2019년 이전에 늘어난 직원 몫과 사회보험료 세액공제는 계산하지 않았습니다.</p><p>공제 단가는 중소기업 기준입니다(중견기업은 단가가 더 낮습니다). 2021년에 수도권 밖에서 늘어난 청년은 1,300만원이 적용될 수도 있지만, 보수적으로 1,200만원으로 계산했습니다.</p><p>창업감면·중소기업 특별세액감면에는 농어촌특별세가 붙지 않습니다.</p></details>'; }
       if(b.late==='part'||b.late==='u'){ ['st','sp'].forEach(function(k){ var it=r.items[k]; if(it.lv==='hi'){ it.lv='chk'; } if(it.lv!=='no') it.why2='기한 후에 신고한 해는 창업감면·중소기업 특별세액감면을 받을 수 없어, 늦게 신고한 해가 있으면 그해는 빠집니다(조세특례제한법 제128조제2항). 어느 해인지 몰라 최소 금액은 0원으로 잡았습니다.'; }); }
       var rule='<p class="cr-why">사업용계좌를 신고해야 하는데 안 했거나, 현금영수증 가맹 의무를 지키지 않은 해는 감면을 받을 수 없을 수도 있습니다(조세특례제한법 제128조제4항).</p>';
       if(r.items.st.lv!=='no') r.items.st.why=(r.items.st.why||'');
-      html+='<h3>'+kindNm+'</h3><p class="cr-why">아래 항목별 금액은 한도를 적용하기 전 금액입니다. 실제로 돌려받으실 수도 있는 금액은 맨 위 합계와 \'연도별로 보기\'를 보세요.</p>'+card('창업중소기업 세액감면',r.items.st,r.items.st.lv!=='no'?rule:'',1)+card('중소기업 특별세액감면',r.items.sp,((r.items.st.lv!=='off'&&r.items.st.lv!=='no')?'<p class="cr-why">창업감면과 같은 해에는 큰 쪽 하나만 받을 수 있어, 합계에는 큰 쪽만 더했습니다.</p>':'')+'<p class="cr-why">작은 사업장(소기업) 기준입니다.</p>'+(Object.keys(b.rows).some(function(k){return (b.rows[k].rev||0)>100000})?'<p class="cr-why">매출이 큰 사업장은 업종별 소기업 기준을 넘으면 감면율이 더 낮거나(지방 5~15%) 수도권에서는 받지 못할 수도 있어, 매출이 10억 원을 넘는 해는 최소 금액을 0원으로, 120억 원을 넘는 해는 최대 금액도 낮은 감면율(중기업 기준)로 잡았습니다.</p>':''),1)+card('고용증대·통합고용세액공제',r.items.jb, (r.items.jb.extra||'')+(r.items.jb.lv!=='no'? '<div class="cr-warn"><b>직원 수에서 제외되는 사람(반드시 확인해 주세요)</b><ul><li>대표자 본인·배우자와 그 친족, 임원</li><li>근로계약기간 1년 미만인 근로자(계약 갱신으로 1년 이상이면 포함합니다)</li><li>월 소정근로시간 60시간 미만인 단시간근로자(60시간 이상은 0.5명, 요건 충족 시 0.75명으로 계산합니다)</li><li>근로소득 원천징수·국민연금·건강보험 납부 내역이 확인되지 않는 사람</li><li>청년 중 기간제·단시간·파견 근로자(청년 등 인원에서 제외합니다)</li></ul><p>사업을 넘겨받으면서 같이 넘어온 직원은 늘어난 것으로 보지 않습니다. 장부 없이(추계) 신고해 첫해에 공제받을 수 없었다면 2·3년 차에도 받을 수 없습니다(국세청 서면-2025-소득-4384). 근로계약서·4대보험·급여대장으로 상담에서 다시 셉니다.</p></div>':''),1);
+      html+='<h3>'+kindNm+'</h3><p class="cr-why">아래 항목별 금액은 한도를 적용하기 전 금액입니다. 실제로 돌려받으실 수도 있는 금액은 맨 위 합계와 \'연도별로 보기\'를 보세요.</p>'+card('창업중소기업 세액감면',r.items.st,r.items.st.lv!=='no'?rule:'',1)+card('중소기업 특별세액감면',r.items.sp,((r.items.st.lv!=='off'&&r.items.st.lv!=='no')?'<p class="cr-why">창업감면과 같은 해에는 큰 쪽 하나만 받을 수 있어, 합계에는 큰 쪽만 더했습니다.</p>':'')+'<p class="cr-why">작은 사업장(소기업) 기준입니다.</p>'+(Object.keys(b.rows).some(function(k){return (b.rows[k].rev||0)>100000})?'<p class="cr-why">매출이 큰 사업장은 업종별 소기업 기준을 넘으면 감면율이 더 낮거나(지방 5~15%) 수도권에서는 받지 못할 수도 있어, 매출이 10억원을 넘는 해는 최소 금액을 0원으로, 120억원을 넘는 해는 최대 금액도 낮은 감면율(중기업 기준)로 잡았습니다.</p>':''),1)+card('고용증대·통합고용세액공제',r.items.jb, (r.items.jb.extra||'')+(r.items.jb.lv!=='no'? '<div class="cr-warn"><b>직원 수에서 제외되는 사람(반드시 확인해 주세요)</b><ul><li>대표자 본인·배우자와 그 친족, 임원</li><li>근로계약기간 1년 미만인 근로자(계약 갱신으로 1년 이상이면 포함합니다)</li><li>월 소정근로시간 60시간 미만인 단시간근로자(60시간 이상은 0.5명, 요건 충족 시 0.75명으로 계산합니다)</li><li>근로소득 원천징수·국민연금·건강보험 납부 내역이 확인되지 않는 사람</li><li>청년 중 기간제·단시간·파견 근로자(청년 등 인원에서 제외합니다)</li></ul><p>사업을 넘겨받으면서 같이 넘어온 직원은 늘어난 것으로 보지 않습니다. 장부 없이(추계) 신고해 첫해에 공제받을 수 없었다면 2·3년 차에도 받을 수 없습니다(국세청 서면-2025-소득-4384). 근로계약서·4대보험·급여대장으로 상담에서 다시 셉니다.</p></div>':''),1);
       ['st','sp','jb'].forEach(function(k){ if(b.gotI&&b.gotI[k]) html+=gotCard(k); }); if(b.gotI&&b.gotI.st&&b.gotI.sp) html+=BOTH;
       var yt='<table class="cr-yt"><tr><th>연도</th><th>납부세액</th><th>감면액</th><th>고용 공제액</th><th>환급 예상액</th><th>청구 가능기한</th></tr>';
       Object.keys(r.years).forEach(function(t){ var y=r.years[t]; yt+='<tr><td>'+t+'</td><td>'+man(y.tax)+'</td><td>'+rng(y.red[0],y.red[1])+'</td><td>'+rng(y.job[0],y.job[1])+(y.claw[1]>0.5?'<br><small>추징 '+rngN(y.claw[0],y.claw[1])+'</small>':'')+(y.nt[1]>0.5?'<br><small>농어촌특별세 '+rngN(y.nt[0],y.nt[1])+'</small>':'')+'</td><td><b>'+rngS(y.sum[0],y.sum[1])+'</b>'+(y.over?'<br><small>'+'납부세액·최저한세 한도까지만 반영'+'</small>':'')+'</td><td>'+dl(b.kind,+t)+'</td></tr>'; });
@@ -473,20 +473,20 @@ function won(m){ return Math.round((m||0)*10000).toLocaleString('ko-KR')+'원'; 
     if(o.workGot){ html+='<h3>근로자</h3>'; ['dep','rent','sme'].forEach(function(k){ if(o.workGot[k]) html+=gotCard(k); }); memo.push('[근로자] 이미 받음: '+['dep','rent','sme'].filter(function(k){return o.workGot[k]}).map(function(k){return GOTNM[k]}).join('·')+' → 추가 검토 요청'); }
     if(o.work){ var w=C.worker(o.work); tot[0]+=w.total[0]; tot[1]+=w.total[1];
       var capd=Object.keys(w.years).some(function(t){return w.years[t].capped});
-      var dep={lv:w.dep[1]>0?'hi':'no', min:w.dep[0], max:w.dep[1], why: w.dep[1]>0?(capd?'넣으신 납부세액(결정세액)까지만 돌려받을 수 있어 그 한도로 맞췄습니다. ':'')+'세율은 총급여 구간으로 대략 잡았습니다. '+(Object.keys(w.years).some(function(t){return w.years[t].smeSh})?'중소기업 취업자 감면을 받는 해는 세금 대부분이 감면돼 부양가족 공제 효과가 줄어, 그만큼 낮게 잡았습니다. ':'')+'부모님 소득·나이 요건과 형제 중복 여부는 상담에서 확인합니다.':(Object.keys(o.work.rows).some(function(k){var x=o.work.rows[k];return x.par>0&&x.paid===0})?'결정세액이 0원인 해는 이미 낼 세금이 없어 돌려받을 금액이 없습니다':'빠뜨린 부모님을 넣지 않으셨습니다')};   /* 2026.10.27 재검토 */
+      var dep={lv:w.dep[1]>0?'hi':'no', min:w.dep[0], max:w.dep[1], why: w.dep[1]>0?(capd?'넣으신 납부세액(결정세액)까지만 돌려받을 수 있어 그 한도로 맞췄습니다. ':'')+'세율은 총급여 구간으로 대략 잡았습니다. '+(Object.keys(w.years).some(function(t){return w.years[t].smeSh})?'중소기업 취업자 감면을 받는 해는 세금 대부분이 감면돼 부양가족 공제 효과가 줄어, 그만큼 낮게 잡았습니다. ':'')+'부모님 소득·나이 요건과 형제 중복 여부는 상담에서 확인합니다.':(Object.keys(o.work.rows).some(function(k){var x=o.work.rows[k];return x.par>0&&x.paid===0})?'결정세액이 0원인 해는 이미 낼 세금이 없어 돌려받을 금액이 없습니다':'누락한 부모님을 넣지 않으셨습니다')};   /* 2026.10.27 재검토 */
       var anyNo=Object.keys(w.years).some(function(t){return w.years[t].rentNo});
-      var rent={lv:w.rent[1]>0?'hi':'no', min:w.rent[0], max:w.rent[1], why: w.rent[1]>0?'월세 공제를 받으면 표준세액공제 13만 원은 받지 못해, 보험료·의료비 등 다른 공제가 없던 분은 13만 원 적게 잡았습니다(범위의 아래쪽). 무주택 세대주, 주택 규모·기준시가, 전입 요건은 상담에서 확인합니다.':(anyNo?'총급여 기준을 넘는 해는 월세 공제를 받을 수 없습니다':(Object.keys(o.work.rows).some(function(k){return o.work.rows[k].rent>0})?(Object.keys(o.work.rows).some(function(k){var x=o.work.rows[k];return x.rent>0&&x.paid===0})?'결정세액이 0원인 해는 이미 낼 세금이 없어 돌려받을 금액이 없습니다':'넣으신 납부세액(결정세액)이 부양가족 공제로 이미 다 차서 월세 몫은 0원으로 잡았습니다'):'월세를 넣지 않으셨습니다'))};
+      var rent={lv:w.rent[1]>0?'hi':'no', min:w.rent[0], max:w.rent[1], why: w.rent[1]>0?'월세 공제를 받으면 표준세액공제 13만원은 받지 못해, 보험료·의료비 등 다른 공제가 없던 분은 13만원 적게 잡았습니다(범위의 아래쪽). 무주택 세대주, 주택 규모·기준시가, 전입 요건은 상담에서 확인합니다.':(anyNo?'총급여 기준을 넘는 해는 월세 공제를 받을 수 없습니다':(Object.keys(o.work.rows).some(function(k){return o.work.rows[k].rent>0})?(Object.keys(o.work.rows).some(function(k){var x=o.work.rows[k];return x.rent>0&&x.paid===0})?'결정세액이 0원인 해는 이미 낼 세금이 없어 돌려받을 금액이 없습니다':'넣으신 납부세액(결정세액)이 부양가족 공제로 이미 다 차서 월세 몫은 0원으로 잡았습니다'):'월세를 넣지 않으셨습니다'))};
       if(!o.work.sel.dep) dep={lv:'off'}; if(!o.work.sel.rent) rent={lv:'off'};
       var S=o.work.sme, sme={lv:'off'};   /* 2026.11.02 중소기업 취업자 감면 */
       if(o.work.sel.sme&&S){ var sEnd=S.y*12+(S.m-1)+(S.kind==='o'?36:60), sOld=sEnd<2021*12;
         sme={lv:w.sme[1]>0?((S.kind==='u'||S.ind==='u'||S.req!=='never')?'chk':'hi'):'no', min:w.sme[0], max:w.sme[1],
-          why: w.sme[1]>0? '결정세액에 감면율(청년 90%, 그 외 70%)을 곱하고 연 한도(2022년분까지 150만 원, 2023년분부터 200만 원) 안에서 대략 계산했습니다. 한도에 걸리는 해는 근로소득세액공제가 같이 줄어드는 몫을 빼고 낮게 잡았습니다.'+(S.kind==='u'?' 대상을 모르셔서 70%·3년인 경우와 90%·5년인 경우를 범위로 보여 드립니다.':'')+(S.req==='mid'?' 회사에 신청한 해는 그해 연말정산 때 1년 전체에 반영됐을 수 있어, 그 전 해만 계산했습니다.':S.req==='unk'?' 회사가 신청했는지 모르셔서 최소 금액은 0원으로 잡았습니다.':'')+(S.ind==='u'?' 회사 업종을 모르셔서 최소 금액은 0원으로 잡았습니다.':'') : (S.ind==='no'?'병원·의원, 법무·회계·세무, 금융·보험, 일반 학원, 공공기관 등은 대상 업종이 아닙니다.':sOld?'감면 기간(취업일부터 5년, 청년이 아니면 3년)이 2021년 전에 끝났습니다.':'넣으신 해 중 감면 기간 안에서 아직 받지 않은 해가 없거나, 결정세액이 0원입니다.'),
+          why: w.sme[1]>0? '결정세액에 감면율(청년 90%, 그 외 70%)을 곱하고 연 한도(2022년분까지 150만원, 2023년분부터 200만원) 안에서 대략 계산했습니다. 한도에 걸리는 해는 근로소득세액공제가 같이 줄어드는 몫을 빼고 낮게 잡았습니다.'+(S.kind==='u'?' 대상을 모르셔서 70%·3년인 경우와 90%·5년인 경우를 범위로 보여 드립니다.':'')+(S.req==='mid'?' 회사에 신청한 해는 그해 연말정산 때 1년 전체에 반영됐을 수 있어, 그 전 해만 계산했습니다.':S.req==='unk'?' 회사가 신청했는지 모르셔서 최소 금액은 0원으로 잡았습니다.':'')+(S.ind==='u'?' 회사 업종을 모르셔서 최소 금액은 0원으로 잡았습니다.':'') : (S.ind==='no'?'병원·의원, 법무·회계·세무, 금융·보험, 일반 학원, 공공기관 등은 대상 업종이 아닙니다.':sOld?'감면 기간(취업일부터 5년, 청년이 아니면 3년)이 2021년 전에 끝났습니다.':'넣으신 해 중 감면 기간 안에서 아직 받지 않은 해가 없거나, 결정세액이 0원입니다.'),
           why2: w.sme[1]>0? (S.quit?'퇴사하셨어도 회사 협조 없이 주소지 세무서에 직접 신청(경정청구)할 수 있습니다.':'다니는 중이면 회사(원천징수의무자)를 통해 다시 정산하는 방식으로 진행합니다.')+' 회사 업종(대상 업종이 정해져 있음), 대표의 가족·임원 여부, 청년 나이(군 복무 기간 차감)는 상담에서 확인합니다.' : ''}; }
       html+='<h3>근로자</h3>'+card('부양가족 공제',dep)+card('월세 세액공제',rent)+card('중소기업 취업자 소득세 감면',sme)+(Object.keys(w.years).some(function(t){return w.years[t].unk})?'<p class="cr-note">납부세액(결정세액)을 비워 두신 해는 최소 금액을 0원으로 잡았습니다. 결정세액이 0원이면 돌려받을 세금이 없습니다.</p>':''); ['dep','rent','sme'].forEach(function(k){ if(o.work.gotI[k]) html+=gotCard(k); });
       var wsS=o.work.sel.sme, yt2='<table class="cr-yt"><tr><th>연도</th><th>부양가족 공제액</th><th>월세 공제액</th>'+(wsS?'<th>중소기업 취업자 감면액</th>':'')+'<th>환급 예상액</th><th>청구 가능기한</th></tr>';
       Object.keys(w.years).forEach(function(t){ var y=w.years[t]; yt2+='<tr><td>'+t+'</td><td>'+rng(y.dep[0],y.dep[1])+'</td><td>'+(y.rentNo?'총급여 기준 초과':rng(y.rent[0],y.rent[1]))+'</td>'+(wsS?'<td>'+rng(y.sme[0],y.sme[1])+'</td>':'')+'<td><b>'+rng(y.sum[0],y.sum[1])+'</b></td><td>'+dl('w',+t)+'</td></tr>'; });
       html+='<details class="how cr-det"><summary>연도별로 보기</summary>'+yt2+'</table></details>';
-      Object.keys(o.work.rows).forEach(function(t){ var x=o.work.rows[t]; memo.push('[근로자] '+t+': 총급여 '+({a:'5,500 이하',b:'5,500 초과~7천 이하',c:'7천 초과~8천 이하',d:'8천 초과'})[x.g]+' · 결정세액 '+(x.paid>=0?won(x.paid):'모름')+' · 빠뜨린 부모 '+x.par+'(70세 이상 '+Math.min(x.old,x.par)+') · 월세 월 '+won(x.rent)); });
+      Object.keys(o.work.rows).forEach(function(t){ var x=o.work.rows[t]; memo.push('[근로자] '+t+': 총급여 '+({a:'5,500 이하',b:'5,500 초과~7천 이하',c:'7천 초과~8천 이하',d:'8천 초과'})[x.g]+' · 결정세액 '+(x.paid>=0?won(x.paid):'모름')+' · 누락한 부모님 '+x.par+'(70세 이상 '+Math.min(x.old,x.par)+') · 월세 월 '+won(x.rent)); });
       if(o.work.sel.sme&&S) memo.push('[근로자] 중소기업 취업자: '+({y:'청년',o:'60세 이상·장애인·경력단절',u:'대상 모름'})[S.kind]+' · 취업 '+(S.y<=2015?'2015년 이전':S.y+'.'+S.m)+' · 업종 '+({ok:'대상 업종',no:'대상 아님',u:'모름'})[S.ind]+' · 감면 신청 '+({never:'안 함',mid:S.ry+'년부터',unk:'모름'})[S.req]+' · '+(S.quit?'퇴사':'재직 중'));
       memo.push('결과: '+[o.work.sel.dep?'부양가족 '+rng(w.dep[0],w.dep[1]):'', o.work.sel.rent?'월세 '+rng(w.rent[0],w.rent[1]):'', o.work.sel.sme?'중소기업 취업자 감면 '+rng(w.sme[0],w.sme[1]):''].filter(Boolean).join(' · '));
     }
@@ -495,7 +495,7 @@ function won(m){ return Math.round((m||0)*10000).toLocaleString('ko-KR')+'원'; 
     var SPAN=y1===y2? y1+'년분' : y1+'~'+y2+'년분', LAWT=y1===y2? y1+'년에 시행되던 법 기준으로 계산했습니다.' : y1+'~'+y2+'년 각 해에 시행되던 법 기준으로 계산했습니다.';
     var head='<div class="cr-top"><p class="r-label">'+SPAN+' 돌려받으실 수도 있는 세금 (예상 범위·참고용)</p><p class="big">'+(tot[1]>0?rng(tot[0],tot[1]):((o.biz||o.work)?'이 입력으로는 확인된 금액이 없습니다':'세무사 검토로 확인합니다'))+'</p>'+
       '<p class="r-sub">'+(tot[1]>0?((o.biz&&o.biz.kind==='c'&&!o.work)?'법인지방소득세는 따로 확인합니다. ':'개인지방소득세(소득세의 10%)도 별도로 함께 돌려받으실 수도 있습니다'+((o.biz&&o.biz.kind==='c')?'(법인지방소득세는 따로 확인). ':'. '))+LAWT:((o.biz||o.work)?'이 입력으로는 해당 항목이 보이지 않습니다. 그래도 접수된 내용으로 한 번 더 확인해 드립니다.':'이미 받으신 항목은 금액을 계산하지 않고, 더 받을 수 있는지 세무사가 검토해 연락드립니다.'))+'</p></div>';
-    var foot='<div class="cr-foot"><p>1차 검토는 무료입니다. 계산기로 나온 예상 금액을 재검토하며, 경정청구 가능성을 검토해드립니다. 정확한 세액 계산은 경정청구 진행 시 산정이 가능합니다.</p><div class="cr-submit"><button type="button" class="btn primary" id="crSend">1차 무료 검토 접수하기</button><p class="cr-ok" id="crSent" role="status" hidden></p></div><p class="hint">검토에 필요하면 지난 신고서(최소 5년~최대 7년 치)를 요청드릴 수 있습니다.</p><p class="hint">해당하지 않으면 그대로 말씀드립니다. 청구 기한이 가장 먼저 끝나는 것은 '+y1+'년분입니다(근로자·법인사업자는 개인사업자보다 빠를 수 있음).</p></div>';
+    var foot='<div class="cr-foot"><p>1차 검토는 무료입니다. 계산기로 나온 예상 금액을 재검토하며, 경정청구 가능성을 검토해 드립니다. 정확한 세액 계산은 경정청구 진행 시 산정이 가능합니다.</p><div class="cr-submit"><button type="button" class="btn primary" id="crSend">1차 무료 검토 접수하기</button><p class="cr-ok" id="crSent" role="status" hidden></p></div><p class="hint">검토에 필요하면 지난 신고서(최소 5년~최대 7년 치)를 요청드릴 수 있습니다.</p><p class="hint">해당하지 않으면 그대로 말씀드립니다. 청구 기한이 가장 먼저 끝나는 것은 '+y1+'년분입니다(근로자·법인사업자는 개인사업자보다 빠를 수 있음).</p></div>';
     $('crOut').innerHTML=head+html+foot; $('crOut').hidden=false; if($('crOut').scrollIntoView) $('crOut').scrollIntoView({behavior:'smooth',block:'start'});
     memo.unshift('확인 항목: '+['st','sp','jb','dep','rent','sme'].filter(function(k){return mode(k)}).map(function(k){return GOTNM[k]+'('+({none:'안 받음',got:'받음',unk:'모름'})[mode(k)]+')'}).join(', '));
     memo.unshift('예상 범위 합계: '+rng(tot[0],tot[1]));

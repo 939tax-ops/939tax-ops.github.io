@@ -55,17 +55,17 @@
     $('marryWrap').style.display=direct?'':'none'; $('minorWrap').style.display=direct?'':'none'; $('genWrap').style.display=giver==='grand'?'':'none';
     var ph=$('prevHint'); if(ph) ph.textContent=giver==='grand'?'같은 쪽 할아버지·할머니는 합쳐서':(giver==='parent'?'부모님은 두 분 합쳐서':'');
     var prev=num('prev')||0, other=direct?(num('other')||0):0;
-    var oh=$('otherWrap'); if(oh){ oh.style.display=direct?'':'none'; var ol=$('otherLbl'); if(ol) ol.textContent=giver==='grand'?'최근 10년 안에 부모님이나 다른 쪽 조부모님께 받은 금액':'최근 10년 안에 조부모님께 받은 금액(친가·외가 모두)'; } $('prevTaxWrap').style.display=prev>0?'':'none';
+    var oh=$('otherWrap'); if(oh){ oh.style.display=direct?'':'none'; var ol=$('otherLbl'); if(ol) ol.textContent=giver==='grand'?'최근 10년 이내에 부모님이나 다른 쪽 조부모님께 받은 금액':'최근 10년 이내에 조부모님께 받은 금액(친가·외가 모두)'; } $('prevTaxWrap').style.display=prev>0?'':'none';
     var aw=$('assetWarn'); if(aw) aw.hidden=true;
     var a0=assetv(), an=$('assetNote'); if(an){ if(ASSET_WARN[a0]){ an.innerHTML='<b style="color:var(--green)">개별 상담을 권장드립니다.</b> '+ASSET_WARN[a0]; an.hidden=false; } else an.hidden=true; }
     var nn=$('nonresNote'); if(nn) nn.hidden=!$('nonres').checked;
     var cur=num('cur'); $('mini').hidden=!cur; if(!cur){ $('pay').textContent='0원'; $('sub').textContent='금액을 넣으면 바로 계산됩니다.'; $('tbl').innerHTML=''; $('msg').textContent=''; return; }
     var r=calc({rel:rel,cur:cur,prev:prev,prevTax:prev>0?num('prevTax'):null,other:other,marry:$('marry').checked,gen:giver==='grand'&&$('gen').checked,ontime:$('ontime').checked});
     var how=document.querySelector('#gc .how'); if(how) how.hidden=false;
-    if($('nonres')&&$('nonres').checked){ if(how) how.hidden=true; $('miniPay').textContent='개별 상담 필요'; $('pay').textContent='개별 상담 필요'; $('sub').textContent='받는 사람이 해외에 사는 경우'; $('tbl').innerHTML=''; $('msg').innerHTML='해외 거주자는 증여재산공제를 받을 수 없고 과세 범위도 달라져 개별 확인이 필요합니다. 본인의 상황에 맞추어 확인이 필요하시면 편하게 문의해 주세요.'; return; }
-    if(r.blocked){ if(how) how.hidden=true; $('miniPay').textContent='개별 상담 필요'; $('pay').textContent='개별 상담 필요'; $('sub').textContent=''; $('tbl').innerHTML=''; $('msg').textContent='조부모 증여(세대생략 할증)와 10년 안의 이전 증여가 함께 있으면, 조부모에게 받은 비율과 이전에 낸 할증액을 따로 따져야 해서 이 계산기로는 정확히 계산할 수 없습니다. 본인의 상황에 맞추어 확인이 필요하시면 편하게 문의해 주세요.'; return; }
+    if($('nonres')&&$('nonres').checked){ if(how) how.hidden=true; $('miniPay').textContent='개별 상담 필요'; $('pay').textContent='개별 상담 필요'; $('sub').textContent='받는 분이 해외에 거주하는 경우'; $('tbl').innerHTML=''; $('msg').innerHTML='해외 거주자는 증여재산공제를 받을 수 없고 과세 범위도 달라져 개별 확인이 필요합니다. 본인의 상황에 맞추어 확인이 필요하시면 편하게 문의해 주세요.'; return; }
+    if(r.blocked){ if(how) how.hidden=true; $('miniPay').textContent='개별 상담 필요'; $('pay').textContent='개별 상담 필요'; $('sub').textContent=''; $('tbl').innerHTML=''; $('msg').textContent='조부모 증여(세대생략 할증)와 10년 이내 이전 증여가 함께 있으면, 조부모에게 받은 비율과 이전에 납부한 할증세액을 따로 따져야 해서 이 계산기로는 정확히 계산할 수 없습니다. 본인의 상황에 맞추어 확인이 필요하시면 편하게 문의해 주세요.'; return; }
     $('pay').textContent=comma(r.pay)+'원'; $('miniPay').textContent=comma(r.pay)+'원';
-    $('sub').textContent=r.pay===0?'낼 세금이 없습니다':(kor(r.pay)+(r.filing?' · 3개월 안에 신고할 때':' · 신고세액공제 없이'));
+    $('sub').textContent=r.pay===0?'납부할 세금이 없습니다':(kor(r.pay)+(r.filing?' · 3개월 이내에 신고할 때':' · 신고세액공제 미적용'));
     var t='';
     t+=row('증여받은 금액'+(prev>0?' (10년 합산)':''),comma(r.V)+'원');
     t+=row('증여재산공제 (한도 '+comma(r.lim)+'원'+(r.used?', 다른 직계존속 증여로 '+comma(r.used)+'원 사용':'')+')','− '+comma(r.ded)+'원');
@@ -78,11 +78,11 @@
     t+=row('예상 납부세액',comma(r.pay)+'원','total');
     $('tbl').innerHTML=t;
     var m=[];
-    if(r.pay===0&&r.base===0&&!r.small) m.push('공제 한도 안이라 낼 세금이 없습니다.');
+    if(r.pay===0&&r.base===0&&!r.small) m.push('공제 한도 이내여서 납부할 세금이 없습니다.');
     if(r.small) m.push('과세표준이 50만원 미만이라 증여세를 부과하지 않습니다.');
     if(r.prevTaxAuto&&prev>0) m.push('이전 증여 세액은 입력하지 않아 같은 조건으로 추정했습니다. 실제 신고서의 산출세액을 넣으면 더 정확합니다.');
-    if(r.used) m.push('부모님과 조부모님께 받은 증여는 세금을 합쳐 계산하지는 않지만, 공제 한도는 10년 동안 함께 씁니다.');
-    if(rel==='none') m.push('친족이 아닌 사람에게 받은 재산은 증여재산공제가 없습니다.');
+    if(r.used) m.push('부모님과 조부모님께 받은 증여는 세금을 합쳐 계산하지는 않지만, 공제 한도는 10년 동안 함께 적용합니다.');
+    if(rel==='none') m.push('친족이 아닌 분께 받은 재산은 증여재산공제가 없습니다.');
     $('msg').textContent=m.join(' ');
     var a=assetv(); if(aw&&ASSET_WARN[a]){ aw.textContent='입력한 금액 기준의 참고 결과입니다. 재산 평가에 따라 세금이 달라질 수 있으니, 본인의 상황에 맞추어 확인이 필요하시면 편하게 문의해 주세요.'; aw.hidden=false; }
   }

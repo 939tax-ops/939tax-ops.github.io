@@ -702,7 +702,7 @@ def build_qa_index(posts):
     cards = "".join(qa_card(p) for p in posts[1:])
     body = f'''<div class="wrap qa-page" style="padding-top:36px">
 <h1 style="color:var(--green);margin:0 0 6px">세무 Q&amp;A</h1>
-<p class="lead" style="margin:0 0 20px">블로그에 쓴 글을 질문과 답으로 다시 정리하고, 근거 조문을 함께 적었습니다.<br>궁금하신 점은 아래 검색창에 평소 말투 그대로 적어 편하게 찾아보세요.</p>
+<p class="lead" style="margin:0 0 20px">자주 묻는 세금 질문을 근거 조문과 함께 정리했습니다.<br>궁금하신 내용을 편하게 검색해 보세요.</p>
 {SEARCH_BOX}
 <div class="qchips" role="group" aria-label="종류별 보기">{chips}</div>
 {vstrip()}
@@ -718,7 +718,7 @@ def build_qa_index(posts):
 # 홈·기장 서비스 페이지 공통 — 세무회계택의 기준(특장점)
 WHY = [
     ("세무사 직접 응대",
-     "상담부터 신고서 최종 검토까지 대표 세무사가 직접 진행합니다.\n어떤 경로로 연락하셔도 같은 사람이 확인합니다."),
+     "상담부터 신고서 최종 검토까지 대표 세무사가 직접 진행합니다.\n어떤 방법으로 연락하셔도 대표 세무사가 직접 확인합니다."),
     ("수수료 공개",
      "기장료와 신고 수수료를 미리 공개해 두었습니다.\n직원 없는 1인 사업자의 월 기장료는 70,000원부터입니다(간이과세 기준, 부가세 별도)."),
     ("기장 거래처 수수료 할인",
@@ -752,13 +752,13 @@ ALL_SERVICES = SERVICES + [PLANNING, AUDIT]
 # 서비스별 상세 — 사실 확인이 필요한 수치·기한·조문은 넣지 않음(개별 Q&A 글에서 조문과 함께 다룸)
 SERVICE_DETAIL = {
     "bookkeeping": {
-        "intro": "개인사업자·법인사업자의 장부를 대신 작성하고, 매달 들어오는 매출·매입 자료를 정리해 신고까지 이어지도록 관리합니다.",
+        "intro": "개인사업자·법인사업자의 매출·매입 자료를 매달 정리해 장부를 작성하고, 세금 신고까지 진행합니다.",
         "do": ["매출·매입 증빙 정리와 장부 작성", "부가가치세, 종합소득세 또는 법인세 신고", "직원·프리랜서 인건비에 대한 원천세 신고", "신고 전 예상 세액 안내"],
         "for": ["사업을 시작해 장부를 처음 맡기시는 분", "매출이 늘어 장부 작성이 부담되시는 분", "직접 신고하다가 누락이 걱정되시는 분"],
         "calc": ("/calculators/bookkeeping-fee/", "기장료 계산기로 월 기장료 확인해 보기"),
     },
     "tax-filing": {
-        "intro": "기장은 직접 하시거나 따로 맡기지 않고, 신고 시기에만 도움이 필요한 사업자의 세금 신고를 대리합니다.",
+        "intro": "기장은 맡기지 않고 세금 신고만 필요하신 사업자의 신고를 대리합니다.",
         "do": ["부가가치세 신고", "종합소득세 신고", "법인세 신고", "원천세 신고"],
         "for": ["신고 시기에만 도움이 필요하신 분", "지난 신고 내용을 한 번 점검받고 싶으신 분"],
     },
@@ -779,9 +779,9 @@ SERVICE_DETAIL = {
         "for": ["자녀에게 자금·부동산 증여를 계획하시는 분", "가족에게 이미 재산을 받아 신고를 앞두신 분"],
     },
     "refund-claim": {
-        "intro": "이미 신고·납부한 세금 가운데 받지 못한 공제·감면이 있는지 찾아보고, 있으면 돌려받는 절차(경정청구)를 진행합니다.",
+        "intro": "이미 신고한 세금에서 누락된 공제·감면을 확인하고, 경정청구로 환급을 청구합니다.",
         "do": ["지난 신고서 검토", "누락된 세액공제·감면 확인", "경정청구서 작성과 제출", "환급 진행 상황 확인"],
-        "for": ["직원을 새로 뽑았거나 창업 관련 공제를 받은 적이 없으신 분", "지난 신고가 정확한지 점검이 필요하신 분"],
+        "for": ["직원을 채용했거나 창업한 뒤 공제·감면을 받지 않으신 분", "지난 신고가 정확한지 점검이 필요하신 분"],
         "note": "경정청구는 청구할 수 있는 기간이 정해져 있어, 해당 연도가 기간 안에 있는지부터 확인합니다.",
     },
     "tax-audit": {
@@ -977,7 +977,7 @@ def build_home_v2(posts, out="index.html"):
 </div></div></section>
 <div class="wrap"><section class="block h2-cta cta-photo">
 <h2>세금 고민, 먼저 편하게 남겨 주세요</h2>
-<p>신청 확인과 첫 연락은 무료입니다.<br>사안에 따라 비용이 발생할 수도 있는 경우에는 미리 안내해 드립니다.</p>
+<p>신청 확인과 첫 연락은 무료입니다.<br>비용이 발생하는 업무는 먼저 안내해 드립니다.</p>
 <div class="hf-act act4"><a class="p" href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 15h6"/></svg><b>상담 신청</b></a><a class="k" href="{KAKAO}" target="_blank" rel="noopener">{kk_ic}<b>카카오톡<i class="pc-only"> 상담</i></b></a><a class="l" href="/location/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600z"/></svg><b>오시는 길</b></a><a class="t" href="tel:{TEL}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.800c1.400 2.800 3.700 5 6.500 6.500l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.4 0 .7-.2 1z"/></svg><b>{TEL}</b></a></div>
 <p class="h2-sub">이메일 <a href="mailto:{EMAIL}">{EMAIL}</a><br>청량리역 4번 출구 도보 1~2분</p>
 <p class="note">외근·상담 중에는 통화 연결이 어려울 수 있습니다. 카카오톡 채널이나 이메일로 남겨 주시면 확인 후 연락드리겠습니다.</p>
@@ -1006,11 +1006,11 @@ ROUTE_NMAP = NPLACE
 ROUTE_NOTE = ('<div class="rt-note"><b class="rt-note-h">차로 오시는 분 안내</b>'
               '<p><span>1</span><em>내비에 <b>‘동대문구 왕산로 200’</b> 검색 후</em></p>'
               '<p><span>2</span><em>주차는 <b class="red">꼭 지하 4층</b>에 해 주세요</em></p>'
-              '<p><span>3</span><em>최대 <b>2시간 무료</b> 주차 가능하며, <b>차량번호</b> 꼭 말씀해 주세요</em></p></div>')
+              '<p><span>3</span><em>최대 <b>2시간 무료</b> 주차 가능하며, <b>차량번호</b>를 꼭 말씀해 주세요</em></p></div>')
 ROUTE_JOIN = {"c-05b"}  # 앞 장(입구 두 개)과 한 화면에 나란히
 ROUTE_SIDE = set()  # 이쪽 아님 사진: 연속이면 한 장(슬라이드)에 나란히
 ROUTE_INTRO = {
-    "car": "내비에 <b>‘동대문구 왕산로 200’</b> 검색 후 → <b>지하 4층</b> 주차 (2시간 무료, 차량번호 알려주세요)<br><b style=\"color:#C00000\">꼭 지하 4층에 주차해 주세요.</b>",
+    "car": "내비에 <b>‘동대문구 왕산로 200’</b> 검색 후 → <b>지하 4층</b> 주차 (2시간 무료, 차량번호를 알려 주세요)<br><b style=\"color:#C00000\">꼭 지하 4층에 주차해 주세요.</b>",
     "gyeongui": "1번 출구 → 청량리역 4번 출구 앞 → 이후 1호선과 같은 길",
     "line1": "1호선 4번 출구, 또는 버스환승센터 하차 → 4번 출구 앞에서 도보 1~2분",
 }
@@ -1024,7 +1024,7 @@ ROUTE_CAP = {
     "c-04": "두 번째 입구(섹션오피스)로",
     "c-05b": "오피스텔 입구는 지나쳐 주세요",
     "c-06": "섹션오피스로 들어가기",
-    "c-07": "게이트 그냥 통과 → 엘리베이터",
+    "c-07": "게이트를 지나 엘리베이터로 이동",
     "c-08": "13층, 유리벽 지나 왼쪽",
     "c-09": "1313호 도착",
     "car-01": "지하 4층 주차 후 ‘업무시설’ 표지 따라가기",
@@ -1115,7 +1115,7 @@ def build_about():
 <p class="ab-eyebrow">{NAME}</p>
 <h1>김태형 <span>세무사</span></h1>
 </div><div class="ab-btns"><a class="btn lc sm" href="/contact/#f-lc">상담 신청</a><a class="btn kk sm" href="{KAKAO}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오톡 상담</a></div></div>
-<p class="ab-motto">근거는 정확하게, 마음은 편안하게</p>
+<p class="ab-motto">법령과 자료를 근거로 정확하게 검토합니다</p>
 <div class="ab-greet">
 <p>세무회계택은 동대문구 청량리에서 개인사업자·법인사업자 기장, 종합소득세, 양도소득세, <span style="white-space:nowrap">상속·증여세</span>, 경정청구 등의 세무업무를 수행합니다.</p>
 <p>세금은 같은 사안이라도 사실관계에 따라 결론이 달라집니다. 관련 법령과 자료를 근거로 먼저 검토하고, 그 결과를 명확하게 설명드리겠습니다.</p>
@@ -1372,14 +1372,14 @@ def lead_form(pre=None, uid="lf", kind="consult", sub=None, foot=None, head=True
     sub_, foot_ = sub, foot
     chk = kind == "check"
     lst = CHECK_SERVICES if chk else LEAD_SERVICES
-    opts = "".join(f'<label class="lf-opt"><input type="radio" name="{uid}-svc" value="{t}"{" checked" if k == pre else ""}><span>{t}</span><i></i></label>' for k, t in lst)
+    opts = "".join(f'<label class="lf-opt"><input type="radio" name="{uid}-svc" value="{t}"{" checked" if k == pre else ""}><span>{t.replace("낸 세금", "납부한 세금")}</span><i></i></label>' for k, t in lst)  # 보이는 글자만 바꿈: value는 구글 설문 선택지와 같아야 함
     cfg = dict(LEAD, tag="[무료 확인] " if chk else "[상담 신청] ")
     data = esc(json.dumps(cfg, ensure_ascii=False))
     title = "환급·절세 가능 여부 무료 확인" if chk else "1:1 상담 신청"
-    sub = "돌려받을 세금이나 줄일 수 있는 세금이 있는지<br>먼저 확인해 연락드립니다." if chk else "본인의 상황에 맞추어 확인해 보고 싶으시면<br>분야를 고르고 연락처를 남겨 주세요."
+    sub = "돌려받을 세금이나 줄일 수 있는 세금이 있는지<br>먼저 확인해 연락드립니다." if chk else "상담 분야를 고르고 연락처를 남겨 주세요."
     ph = "예: 2023년에 직원을 새로 뽑았습니다" if chk else "예: 작년 종합소득세 공제를 빠뜨린 것 같습니다"
     btn = "무료 확인 신청하기 →" if chk else "상담 신청 →"
-    foot = "가능 여부 확인은 최대한 무료로 진행합니다.<br>복잡한 사안은 비용이 발생할 수도 있으며, 미리 안내해 드립니다." if chk else "신청 확인과 첫 연락은 무료입니다.<br>사안에 따라 비용이 발생할 수도 있는 경우에는 미리 안내해 드립니다."
+    foot = "가능 여부 확인은 최대한 무료로 진행합니다.<br>복잡한 사안은 비용이 발생할 수도 있으며, 미리 안내해 드립니다." if chk else "신청 확인과 첫 연락은 무료입니다.<br>비용이 발생하는 업무는 먼저 안내해 드립니다."
     sub, foot = sub_ or sub, foot_ or foot
     return f'''<form id="f-{uid}" class="lead{" check" if chk else ""}" data-cfg="{data}" novalidate>
 {f"<h2>{title}</h2>" if head else ""}
@@ -1427,7 +1427,7 @@ def build_privacy():
 <h1 style="color:var(--green);margin:0 0 6px">개인정보 처리방침</h1>
 <p class="lead">{NAME}(이하 "사무소")⁠은 상담 신청 과정에서 받는 개인정보를 아래와 같이 처리합니다.</p>
 <h2>1. 처리 목적</h2><p>상담 신청 확인 및 연락, 경정청구 확인 계산기를 통한 경정청구 1차 무료 검토 및 연락. 이 목적 외의 용도로 쓰지 않습니다.</p>
-<h2>2. 처리 항목</h2><p>상담 신청: 성함, 연락처(전화번호 또는 이메일), 상담 분야, 연락 가능한 시간, 문의 내용(선택).</p><p>경정청구 확인 계산기: 성함, 연락처(전화번호 또는 이메일), 계산기에 입력한 내용(개업 연월, 업종, 사업장 위치, 창업 당시 나이, 군 복무 기간, 신고 방식·기한, 연도별 매출·낸 세금·직원 수, 근로자의 총급여 구간·결정세액·빠뜨린 부모님 수·월세)과 계산 결과.</p><p>주민등록번호 등 고유식별정보는 받지 않습니다.</p>
+<h2>2. 처리 항목</h2><p>상담 신청: 성함, 연락처(전화번호 또는 이메일), 상담 분야, 연락 가능한 시간, 문의 내용(선택).</p><p>경정청구 확인 계산기: 성함, 연락처, 계산기에 입력한 내용(나이·병역 기간, 사업장 정보, 신고·납부 내역, 직원 수, 연말정산·취업 정보)과 계산 결과. 자세한 항목은 동의 화면에서 확인하실 수 있습니다.</p><p>주민등록번호 등 고유식별정보는 받지 않습니다.</p>
 <h2>3. 보유 기간과 파기</h2><p>{PRIVACY_KEEP} 보관한 뒤 파기합니다. 상담으로 이어지지 않은 신청은 신청일부터 1년이 지나면 파기합니다. 세무대리 계약을 맺은 경우 그 계약에 따른 자료는 계약과 관련 법령에서 정한 기간 동안 따로 보관합니다. 전자 파일은 복구할 수 없는 방법으로 삭제합니다.</p>
 <h2>4. 제3자 제공</h2><p>정보주체의 동의나 법령에 따른 경우가 아니면 제3자에게 제공하지 않습니다.</p>
 <h2>5. 국외 이전(보관)</h2>
@@ -1436,7 +1436,7 @@ def build_privacy():
 <h2>6. 정보주체의 권리</h2><p>언제든지 본인 정보의 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다. 아래 연락처로 요청하시면 지체 없이 처리합니다.</p>
 <h2>7. 안전성 확보 조치</h2><p>신청 내용은 접근 권한을 대표 세무사로 한정한 계정에 보관하고, 2단계 인증을 사용합니다.</p>
 <h2>8. 개인정보 보호책임자</h2><table class="info"><tr><th>책임자</th><td>{PERSON} (대표 세무사)</td></tr><tr><th>연락처</th><td><a href="tel:{TEL}">{TEL}</a><span class="sp"> </span><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr></table>
-<p class="note" style="margin-top:24px">시행일: 2026년 9월 20일, 개정: 2026년 10월 23일(경정청구 확인 계산기 항목 추가)</p>
+<p class="note" style="margin-top:24px">시행일: 2026년 9월 20일, 개정: 2026년 10월 23일(경정청구 확인 계산기 항목 추가), 2026년 12월 30일(중소기업 취업자 소득세 감면 항목 추가)</p>
 </div>'''
     write("privacy/index.html", page(f"개인정보 처리방침 | {NAME}", "세무회계택 상담 신청 개인정보 처리방침입니다.", "/privacy/", body, "privacy"))
 
@@ -1483,14 +1483,14 @@ def build_disclaimer():
 <h2>2. 정보의 기준 시점</h2>
 <p>각 글과 계산기에는 작성·수정 기준일이 적혀 있습니다. 세법은 자주 개정되므로 기준일 이후 바뀐 내용이 반영되지 않았을 수 있습니다.</p>
 <h2>3. 계산기</h2>
-<p>계산기는 이용자가 입력한 값과 기준일 현재 법령을 바탕으로 한 참고용 산출 결과를 보여 줍니다. 재산 평가, 거래 시기, 이전 거래 이력, 가족 관계 등 개별 사정이나 입력 오류, 계산기 자체의 오류로 실제 세액과 다를 수 있으며, 산출 결과가 신고 세액이나 과세관청의 결정을 보장하지 않습니다. 계산기에 입력한 금액은 이용자의 브라우저 안에서만 계산되고 서버로 전송되거나 저장되지 않습니다.</p>
+<p>계산기는 이용자가 입력한 값과 기준일 현재 법령을 바탕으로 한 참고용 산출 결과를 보여 줍니다. 재산 평가, 거래 시기, 이전 거래 이력, 가족 관계 등 개별 사정이나 입력 오류, 계산기 자체의 오류로 실제 세액과 다를 수 있으며, 산출 결과가 신고 세액이나 과세관청의 결정을 보장하지 않습니다. 계산기에 입력한 내용은 상담이나 무료 검토를 신청하실 때만 함께 전송됩니다.</p>
 <h2>4. 검색 답변</h2>
 <p>검색 답변은 {PERSON}가 작성·검수한 Q&amp;A 글 가운데 입력한 질문과 맞는 글의 요약을 보여 주는 것이며, 질문 내용에 맞춘 새로운 답변을 만들어 내는 기능이 아닙니다.</p>
 <h2>5. 책임의 한계</h2>
 <p>이 사이트의 정보만을 근거로 한 판단이나 신고로 생긴 손해에 대하여 {NAME}은 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. 실제 신고·거래 전에는 반드시 세무 전문가와 상담하시기 바랍니다.</p>
 <h2>6. 문의 접수</h2>
 <p>문의를 남기실 때 주민등록번호, 계좌번호, 홈택스 비밀번호 같은 정보는 적지 마세요. 접수된 문의는 확인한 뒤 순서대로 연락드리며, 접수만으로 상담이나 세무대리 계약이 성립하지 않습니다.</p>
-<p class="disclaimer">시행일: 2026년 9월 20일</p>
+<p class="disclaimer">시행일: 2026년 9월 20일, 개정: 2026년 12월 30일(계산기 입력 내용의 전송 안내)</p>
 </article></div>'''
     write("disclaimer/index.html", page(f"이용 안내 및 면책 | {NAME}", "세무회계택 홈페이지의 글·검색·계산기 이용 안내와 면책 사항입니다.", "/disclaimer/", body))
 
@@ -1505,7 +1505,7 @@ SVC_PRICE = {
     "capital-gains": '500,000원~ <small>(양도가액 5억원 초과분 0.1% 추가, 부가세 별도)</small>',
     "inheritance-tax": '2,000,000원~ <small>(간단 신고 기준, 부가세 별도)</small>',
     "gift-tax": '300,000원~ <small>(증여가액 3억원 초과분 0.1% 추가, 부가세 별도)</small>',
-    "refund-claim": '환급 가능 여부 확인은 최대한 무료로 진행합니다',
+    "refund-claim": '환급세액의 20% <small>(최소 500,000원, 부가세 별도)</small><br><small>가능 여부 확인은 최대한 무료로 진행합니다</small>',
     "tax-audit": '<span class="kp">세무조사 대응 1,500,000원~</span>, <span class="kp">불복 감액세액의 20%~</span> <small>(부가세 별도)</small>',
     "tax-planning": '상담 30분 100,000원~ <small>(사전 서류 검토 200,000원~, 부가세 별도)</small>',
 }
@@ -1576,7 +1576,7 @@ def build_services(posts):
         note = f'<p class="note">{esc(x["note"])}</p>' if x.get("note") else ""
         calc = f'<p style="font-family:var(--sans);margin-top:14px"><a class="more" href="{x["calc"][0]}">{x["calc"][1]} →</a></p>' if x.get("calc") else ""
         others = "".join(f'<a href="/services/{k2}/">{t2}</a>' for k2, t2, _ in ALL_SERVICES if k2 != k)
-        wb = [("수수료 할인", "기장 거래처는 양도소득세·상속세·증여세 등 기장 외 업무 수수료에 20% 할인이 적용됩니다."), ("보조금 정보 제공", "해당 가능성이 있는 지원사업·보조금 정보를 정리해 전달드립니다. 요건 해당 여부는 확인해 드리지 않으며, 공고 기관에서 개별 확인이 필요합니다.", WHY[3][2])]  # 기장 서비스 페이지 문구는 그대로(소개 페이지 문구만 2026-11-24 수정)
+        wb = [("수수료 할인", "기장 거래처는 양도소득세·상속세·증여세 등 기장 외 업무 수수료에 20% 할인이 적용됩니다."), ("보조금 정보 제공", "해당 가능성이 있는 지원사업·보조금 정보를 정리해 전달드립니다. 신청 요건은 공고 기관에서 직접 확인하셔야 합니다.", WHY[3][2])]  # 기장 서비스 페이지 문구는 그대로(소개 페이지 문구만 2026-11-24 수정)
         tps = SERVICE_TOPICS.get(k, [])
         biz = k in ("bookkeeping", "tax-filing")  # 사업자 업무는 사업자 세금(category: business) 글만
         rq = [p for p in posts if topic_of(p) in tps and (not biz or p.get("category") == "business")][:(3 if SVC2 else 5)]
@@ -1641,7 +1641,7 @@ def build_area():
 <p class="lead">세무회계택은 서울 동대문구 왕산로 200(전농동) 롯데캐슬SKY-L65에 있는 세무사 사무소입니다.<br>
 청량리역 바로 인근이라 지하철·버스 어느 쪽으로도 찾아오시기 편합니다.</p>
 <p class="ln">{PERSON}가 상담부터 신고서 최종 검토까지 직접 진행합니다.<br>
-전화·카카오톡·이메일 어느 쪽으로 남기셔도 같은 사람이 확인합니다.</p>
+전화, 카카오톡, 이메일 모두 대표 세무사가 직접 확인합니다.</p>
 <p class="area-cred">현재 서울시 마을세무사(중랑구)로도 활동하고 있습니다.</p>
 <div class="btns" style="margin:18px 0 6px"><a class="btn primary" href="/contact/#f-lc">상담 신청</a><a class="btn kk" href="{KAKAO}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오톡 상담</a></div>
 </div>
@@ -1676,7 +1676,7 @@ def build_area():
 <h2 class="sec">가까운 동네</h2>
 <div class="area-chips">{chips}</div>
 <p class="note ln" style="margin-top:14px">청량리역 일대는 전통시장과 상가가 모여 있고, 고려대학교·경희대학교·서울시립대학교·한국외국어대학교가 가까운 지역입니다.<br>
-동대문구 외에 성북구·중랑구·성동구에서 찾아주시는 분들도 있습니다.</p>
+다른 지역에 계셔도 모든 업무는 비대면으로 진행 가능합니다.</p>
 </section></div>
 
 <section class="block alt"><div class="wrap">

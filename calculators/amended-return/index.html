@@ -114,7 +114,7 @@ details.box.fold table{table-layout:fixed;width:100%}details.box.fold td{word-br
 <form id="f-lq" class="lead check" data-cfg="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLSc_2XhlImW6OV6sCAvE4LV3rXaB6eaTJceSpR2-JH-PTYe1VA/formResponse&quot;, &quot;service&quot;: &quot;entry.1235054183&quot;, &quot;name&quot;: &quot;entry.1767689992&quot;, &quot;phone&quot;: &quot;entry.1909499942&quot;, &quot;time&quot;: &quot;entry.404254547&quot;, &quot;memo&quot;: &quot;entry.21609242&quot;, &quot;agree&quot;: &quot;entry.31240237&quot;, &quot;tag&quot;: &quot;[경정청구 계산기 · 바로 신청] &quot;}" novalidate>
 <h2><span class="kp">환급·절세</span> 가능 여부 무료 확인</h2>
 <p class="lf-sub">돌려받을 세금이나 줄일 수 있는 세금이 있는지<br>먼저 확인해 연락드립니다.</p>
-<div class="lf-opts"><label class="lf-opt"><input type="radio" name="lq-svc" value="경정청구 (낸 세금 환급 가능 여부)" checked><span>경정청구 <span class="nw">(⁠낸 세금 환급 가능 여부)</span></span><i></i></label><label class="lf-opt"><input type="radio" name="lq-svc" value="양도·상속·증여세 절세 가능 여부"><span><span class="kp">양도·상속·증여세</span> 절세 가능 여부</span><i></i></label><label class="lf-opt"><input type="radio" name="lq-svc" value="사업자 세금 (기장·신고) 절세 점검"><span>사업자 세금 <span class="nw">(⁠<span class="kp">기장·신고</span>)</span> 절세 점검</span><i></i></label><label class="lf-opt"><input type="radio" name="lq-svc" value="기타 세금"><span>기타 세금</span><i></i></label></div>
+<div class="lf-opts"><label class="lf-opt"><input type="radio" name="lq-svc" value="경정청구 (낸 세금 환급 가능 여부)" checked><span>경정청구 (⁠납부한 세금 환급 가능 여부)</span><i></i></label><label class="lf-opt"><input type="radio" name="lq-svc" value="양도·상속·증여세 절세 가능 여부"><span><span class="kp">양도·상속·증여세</span> 절세 가능 여부</span><i></i></label><label class="lf-opt"><input type="radio" name="lq-svc" value="사업자 세금 (기장·신고) 절세 점검"><span>사업자 세금 <span class="nw">(⁠<span class="kp">기장·신고</span>)</span> 절세 점검</span><i></i></label><label class="lf-opt"><input type="radio" name="lq-svc" value="기타 세금"><span>기타 세금</span><i></i></label></div>
 <div class="lf-fields">
 <label>성함 <input name="name" autocomplete="name" maxlength="20" placeholder="예: 홍길동 (호칭도 가능)"></label>
 <label><span>연락처 <span class="opt"><span class="nw">(⁠전화 또는 이메일)</span></span></span><input name="phone" autocomplete="tel" maxlength="60" placeholder="전화번호 또는 이메일"></label>
@@ -155,7 +155,7 @@ details.box.fold table{table-layout:fixed;width:100%}details.box.fold td{word-br
 <p style="margin:0 0 8px;font-weight:600;font-size:15px;color:var(--ink-2)">결과를 확인하신 뒤 원하시면 1차 무료 검토를 접수하실 수 있습니다.</p>
 <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.75;color:var(--ink-2)">
 <li>각 연도는 <b>2021~2025년 각 해에 시행되던 법</b> 기준으로 계산합니다. 2026년부터 바뀐 제도는 반영하지 않습니다.</li>
-<li>1차 검토는 무료입니다. 계산기로 나온 예상 금액을 재검토하며, 경정청구 가능성을 검토해드립니다.</li>
+<li>1차 검토는 무료입니다. 계산기로 나온 예상 금액을 재검토하며, 경정청구 가능성을 검토해 드립니다.</li>
 <li>정확한 세액 계산은 경정청구를 접수하신 뒤 진행합니다. 이 결과만으로 신고하지 마세요.</li>
 <li>검토에 필요하면 지난 신고서<span class="nw">(⁠최소 5년~최대 7년 치)⁠를</span> 요청드릴 수 있습니다.</li>
 </ul>
@@ -234,7 +234,7 @@ details.box.fold table{table-layout:fixed;width:100%}details.box.fold td{word-br
 
 <fieldset id="crBiz" class="cr-step" hidden>
 <p class="c-q"><span>5</span>계산에 필요한 정보 <small class="hint">선택한 항목에 필요한 칸만 표시됩니다</small></p>
-<p class="hint" id="crBizNone" hidden>모두 '받음'이라 더 넣으실 건 없습니다. 아래 결과 보기를 누르시면 확인할 점을 보여 드립니다.</p>
+<p class="hint" id="crBizNone" hidden>모두 '받음'이라 추가로 입력하실 항목은 없습니다. 아래 결과 보기를 누르시면 확인할 점을 보여 드립니다.</p>
 <div class="cr-grid2">
 <label data-need="st jb">최초 창업 여부<select id="crFirst"><option value="">눌러서 선택</option><option value="y">처음 창업함</option><option value="n">처음이 아님(같은 업종 경영·사업 승계·법인 전환)</option><option value="u">잘 모르겠음</option></select></label>
 <label data-need="st">창업 당시 만 나이 <small class="hint">(⁠법인은 최대주주인 대표자 기준)</small><input id="crAge" inputmode="numeric" maxlength="2" placeholder="예: 36"></label>
@@ -243,7 +243,7 @@ details.box.fold table{table-layout:fixed;width:100%}details.box.fold td{word-br
 <label data-need="st sp">신고기한 준수 여부<select id="crLate"><option value="">눌러서 선택</option><option value="ok">모두 기한 안에 신고함</option><option value="part">기한 후 신고한 해가 있음</option><option value="late">모두 기한 후 신고함</option><option value="u">잘 모르겠음</option></select></label>
 <label hidden><span class="kp">감면·공제</span> 적용 여부<select id="crGot"><option value="">눌러서 선택</option><option value="n">안 받음</option><option value="y">일부 받음</option><option value="u">잘 모르겠음</option></select></label>
 </div>
-<p class="c-q" style="margin-top:22px" data-need="any">사업연도별 필요한 정보를 대략적으로 입력해 주세요 <small class="hint">금액은 원 단위(⁠7천만 원 → 70,000,000), 직원 수는 12월 말 기준입니다</small></p>
+<p class="c-q" style="margin-top:22px" data-need="any">사업연도별 필요한 정보를 대략적으로 입력해 주세요 <small class="hint">금액은 원 단위(⁠7천만원 → 70,000,000), 직원 수는 12월 말 기준입니다</small></p>
 <div class="cr-tblwrap" data-need="any"><table class="cr-tbl" id="crBizTbl"></table></div>
 <p class="hint" id="crAmtHint" aria-live="polite" style="font-weight:600"></p>
 <p class="hint" id="crBizHint"></p>
@@ -252,7 +252,7 @@ details.box.fold table{table-layout:fixed;width:100%}details.box.fold td{word-br
 
 <fieldset id="crWork" class="cr-step" hidden>
 <p class="c-q"><span>4</span>근로자 연말정산 정보 <small class="hint">연말정산한 연도만 입력하시면 됩니다</small></p>
-<p class="hint" id="crWorkNone" hidden>모두 '받음'이라 더 넣으실 건 없습니다. 아래 결과 보기를 누르시면 확인할 점을 보여 드립니다.</p>
+<p class="hint" id="crWorkNone" hidden>모두 '받음'이라 추가로 입력하실 항목은 없습니다. 아래 결과 보기를 누르시면 확인할 점을 보여 드립니다.</p>
 <div class="cr-tblwrap"><table class="cr-tbl" id="crWorkTbl"></table></div>
 <p class="hint" id="crAmtHint2" aria-live="polite" style="font-weight:600"></p>
 <p class="hint">금액은 원 단위로 입력합니다. 납부세액 = 원천징수영수증의 '결정세액'<span class="nw">(⁠모르시면 비워 두세요).</span> 누락한 부모님 수 = 연말정산 때 부양가족으로 공제받지 않은 부모님 수(⁠형제가 이미 공제받았으면 제외합니다).</p>
@@ -268,10 +268,10 @@ details.box.fold table{table-layout:fixed;width:100%}details.box.fold td{word-br
 
 <details class="box fold" style="margin-top:28px"><summary class="label">어떤 기준으로 계산하나요?</summary>
 <table>
-<tr><td>창업감면</td><td>최초 소득 발생 연도부터 5년간 적용합니다. 청년(⁠병역 이행 기간 최대 6년을 빼고 만 34세 이하)⁠과 생계형(⁠매출 2021년분 4,800만 원, 2022~2025년분 8천만 원 이하)⁠은 과밀억제권역 50%, 그 밖의 지역 100%⁠이고, 그 외 창업은 과밀억제권역 밖에서만 50%⁠입니다. 생계형 매출은 개업 첫해를 1년으로 환산한 경우와 환산하지 않은 경우를 함께 계산해 범위로 보여 드립니다. 2018년 5월 29일 전 창업은 당시 법에 따라 과밀억제권역 밖에서만 50%⁠이며, <span class="kp">통신판매업·미용업은</span> 대상 업종이 아닙니다.</td></tr>
+<tr><td>창업감면</td><td>최초 소득 발생 연도부터 5년간 적용합니다. 청년(⁠병역 이행 기간 최대 6년을 빼고 만 34세 이하)⁠과 생계형(⁠매출 2021년분 4,800만원, 2022~2025년분 8천만원 이하)⁠은 과밀억제권역 50%, 그 밖의 지역 100%⁠이고, 그 외 창업은 과밀억제권역 밖에서만 50%⁠입니다. 생계형 매출은 개업 첫해를 1년으로 환산한 경우와 환산하지 않은 경우를 함께 계산해 범위로 보여 드립니다. 2018년 5월 29일 전 창업은 당시 법에 따라 과밀억제권역 밖에서만 50%⁠이며, <span class="kp">통신판매업·미용업은</span> 대상 업종이 아닙니다.</td></tr>
 <tr><td>중소기업 특별세액감면</td><td>소기업 기준으로 도소매업 10%, <span class="kp">제조·건설업</span> 등은 수도권 <span class="kp">20%·지방</span> 30%⁠입니다. 창업감면과 같은 해에는 둘 중 큰 쪽 하나만 적용합니다.</td></tr>
-<tr><td><span class="kp">고용증대·통합고용세액공제</span></td><td>2021~2022년에 늘어난 직원은 고용증대세액공제(⁠중소기업 청년 등 수도권 1,100만 <span class="kp">원·지방</span> 1,200만 원(⁠2022년 증가분은 1,300만 원), 그 외 700만 <span class="kp">원·770만</span> 원), 2023~2025년에 늘어난 직원은 통합고용세액공제(⁠청년 등 수도권 1,450만 <span class="kp">원·지방</span> 1,550만 원, 그 외 850만 <span class="kp">원·950만</span> 원) 기준으로 계산합니다. 늘어난 해와 그 뒤 2년간 공제하며, 그 사이 전체 인원이 줄면 그 해부터 공제를 빼고 이미 받은 공제 중 다시 내야 하는 <span class="nw">금액(⁠추징)⁠도</span> 뺍니다. 청년 등만 줄면 그 해부터 그 외 단가를 적용하고 차액을 추징합니다. 2023~2024년에 늘어난 직원은 두 제도 중 하나를 고를 수 있어, 공제액이 큰 통합고용세액공제로 계산합니다. 고용증대세액공제의 청년은 29세 이하, 통합고용세액공제의 청년은 34세 이하로 기준이 달라, 나눌 수 없는 부분은 범위로 보여 드립니다. 2021년 전에 개업한 경우 <span class="kp">2019·2020년</span> 말 직원 수를 넣으면 2020년에 늘어난 직원의 2021~2022년 <span class="nw">공제(⁠<span class="kp">2·3년</span> 차)⁠도</span> 계산합니다. 2020년 공제를 경정청구 기간이 지나 받지 못했어도 <span class="kp">2·3년</span> 차 공제는 받을 수 있습니다. 2019년 이전에 늘어난 직원 몫과 사회보험료 세액공제는 계산하지 않습니다.</td></tr>
-<tr><td>근로자</td><td>부모님 1명당 기본공제 150만 원(⁠70세 이상은 경로우대 100만 원 추가)⁠에 총급여 구간별 세율을 곱해 대략 계산합니다. 월세는 그 해 법에 따른 <span class="kp">공제율·한도·총급여</span> 기준을 적용합니다(⁠월세 세액공제를 받으면 표준세액공제 13만 원은 적용되지 않습니다). 중소기업 취업자 소득세 감면은 결정세액에 감면율(⁠청년 5년간 90%, 60세 <span class="kp">이상·장애인·경력단절</span> 여성 3년간 70%)⁠을 곱하고, 연 한도(⁠2022년분까지 150만 원, 2023년분부터 200만 원) 안에서 아직 받지 않은 기간만 <span class="nw">낮게(⁠보수적으로)</span> 계산합니다. 한도에 걸리는 해는 근로소득세액공제가 같이 줄어드는 몫을 빼고, 감면을 받는 해의 부양가족 공제 효과도 그만큼 줄여 계산합니다.</td></tr>
+<tr><td><span class="kp">고용증대·통합고용세액공제</span></td><td>2021~2022년에 늘어난 직원은 고용증대세액공제(⁠중소기업 청년 등 수도권 <span class="kp">1,100만원·지방</span> 1,200만원(⁠2022년 증가분은 1,300만원), 그 외 <span class="kp">700만원·770만원</span>), 2023~2025년에 늘어난 직원은 통합고용세액공제(⁠청년 등 수도권 <span class="kp">1,450만원·지방</span> 1,550만원, 그 외 <span class="kp">850만원·950만원</span>) 기준으로 계산합니다. 늘어난 해와 그 뒤 2년간 공제하며, 그 사이 전체 인원이 줄면 그 해부터 공제를 빼고 이미 받은 공제 중 다시 내야 하는 <span class="nw">금액(⁠추징)⁠도</span> 뺍니다. 청년 등만 줄면 그 해부터 그 외 단가를 적용하고 차액을 추징합니다. 2023~2024년에 늘어난 직원은 두 제도 중 하나를 고를 수 있어, 공제액이 큰 통합고용세액공제로 계산합니다. 고용증대세액공제의 청년은 29세 이하, 통합고용세액공제의 청년은 34세 이하로 기준이 달라, 나눌 수 없는 부분은 범위로 보여 드립니다. 2021년 전에 개업한 경우 <span class="kp">2019·2020년</span> 말 직원 수를 넣으면 2020년에 늘어난 직원의 2021~2022년 <span class="nw">공제(⁠<span class="kp">2·3년</span> 차)⁠도</span> 계산합니다. 2020년 공제를 경정청구 기간이 지나 받지 못했어도 <span class="kp">2·3년</span> 차 공제는 받을 수 있습니다. 2019년 이전에 늘어난 직원 몫과 사회보험료 세액공제는 계산하지 않습니다.</td></tr>
+<tr><td>근로자</td><td>부모님 1명당 기본공제 150만원(⁠70세 이상은 경로우대 100만원 추가)⁠에 총급여 구간별 세율을 곱해 대략 계산합니다. 월세는 그 해 법에 따른 <span class="kp">공제율·한도·총급여</span> 기준을 적용합니다(⁠월세 세액공제를 받으면 표준세액공제 13만원은 적용되지 않습니다). 중소기업 취업자 소득세 감면은 결정세액에 감면율(⁠청년 5년간 90%, 60세 <span class="kp">이상·장애인·경력단절</span> 여성 3년간 70%)⁠을 곱하고, 연 한도(⁠2022년분까지 150만원, 2023년분부터 200만원) 안에서 아직 받지 않은 기간만 <span class="nw">낮게(⁠보수적으로)</span> 계산합니다. 한도에 걸리는 해는 근로소득세액공제가 같이 줄어드는 몫을 빼고, 감면을 받는 해의 부양가족 공제 효과도 그만큼 줄여 계산합니다.</td></tr>
 <tr><td>적용 제외</td><td>기한 후 신고한 해는 <span class="kp">창업감면·중소기업</span> 특별세액감면이 적용되지 <span class="nw">않습니다(⁠제128조②).</span> 장부 <span class="nw">없이(⁠추계)</span> 신고한 해는 고용 공제가 적용되지 <span class="nw">않습니다(⁠제128조①).</span> 사업용계좌 <span class="kp">미신고·현금영수증</span> 가맹 의무 위반이 있으면 감면이 적용되지 않을 수도 <span class="nw">있습니다(⁠제128조④).</span></td></tr>
 <tr><td>농어촌특별세</td><td><span class="kp">고용증대·통합고용세액공제로</span> <span class="kp">감면·공제받은</span> 세액의 20%⁠는 농어촌특별세로 내야 해서, 맨 위 합계와 연도별 환급 예상액에서는 뺐습니다. <span class="kp">창업감면·중소기업</span> <span class="kp">특별세액감면·월세</span> <span class="kp">세액공제·중소기업</span> 취업자 소득세 감면은 농어촌특별세가 없고, 부양가족 공제는 대상이 아닙니다.</td></tr>
 <tr><td>한도</td><td>그 해 납부세액보다 많이 돌려받을 수는 없습니다. 최저한세(⁠개인 사업소득 산출세액의 35~45%, 법인 과세표준의 7%, 창업감면 100%⁠인 해는 제외)⁠도 대략 반영해 계산했습니다.</td></tr>
@@ -281,7 +281,7 @@ details.box.fold table{table-layout:fixed;width:100%}details.box.fold td{word-br
 </div>
 
 <script>(function(){var b=document.getElementById('crQuickBtn'),q=document.getElementById('crQuick');if(!b||!q)return;var ar=b.querySelector('.qa-ar');b.addEventListener('click',function(){if(!q.hidden){q.hidden=true;b.setAttribute('aria-expanded','false');if(ar)ar.textContent='▼';return;}q.hidden=false;b.setAttribute('aria-expanded','true');if(ar)ar.textContent='▲';q.scrollIntoView({behavior:'smooth',block:'start'});var n=q.querySelector('input[name="name"]');if(n)setTimeout(function(){n.focus({preventScroll:true});},400);});})();</script>
-<script src="/calc-claim.js?v=16f56b93" defer></script>
+<script src="/calc-claim.js?v=786398c1" defer></script>
 <script src="/feedback.js?v=a0e0944e" defer></script>
 </main>
 <footer><div class="wrap f-grid">
