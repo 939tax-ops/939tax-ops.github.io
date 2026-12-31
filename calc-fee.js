@@ -47,7 +47,7 @@
     $('pay').textContent='월 '+comma(r.mPay)+'원'; $('miniPay').textContent='월 '+comma(r.mPay)+'원';
     $('sub').textContent='부가가치세 포함 월 '+comma(r.mVat)+'원'+(r.disc?', 1인 사업자 기준':', 4대보험 직원 반영');
     var t='';
-    t+=row('기준금액 <small>(매출액+보조금과 자산총액 중 큰 금액)</small>',comma(r.base)+'원');
+    t+=row('기준금액 <small><span class="nw">(매출액+보조금과</span> 자산총액 중 큰 금액)</small>',comma(r.base)+'원');
     var soloFee=r.monthly-Math.round(r.monthly*0.2);
     if(r.disc){ t+=row('월 기장료 (1인 사업자)',comma(r.mPay)+'원','sub'); }
     else { t+=row('월 기장료 (1인 사업자 기준)',comma(soloFee)+'원'); t+=row('4대보험 가입 직원 있음','+ '+comma(r.monthly-soloFee)+'원'); t+=row('월 기장료',comma(r.mPay)+'원','sub'); }

@@ -1645,7 +1645,7 @@ def build_area():
     body = f'''<div class="wrap" style="padding-top:28px">
 <p class="crumb"><a href="/">홈</a> › 동대문구 세무사</p>
 <h1 class="area-h1">동대문구·청량리 세무사 — 세무회계택 김태형 세무사</h1>
-<p class="lead">세무회계택은 서울 동대문구 왕산로 200(전농동) 롯데캐슬SKY-L65에 있는 세무사 사무소입니다.<br>
+<p class="lead">세무회계택은 서울 동대문구 <span class="nw">왕산로 200(전농동)</span> 롯데캐슬SKY-L65에 있는 세무사 사무소입니다.<br>
 청량리역 바로 인근이라 지하철·버스 어느 쪽으로도 찾아오시기 편합니다.</p>
 <p class="ln">{PERSON}가 상담부터 신고서 최종 검토까지 직접 진행합니다.<br>
 전화, 카카오톡, 이메일 모두 대표 세무사가 직접 확인합니다.</p>

@@ -43,14 +43,14 @@
     t+=row('취득세 <small>(세율 '+pct(r.rate)+')</small>',comma(r.acq)+'원');
     if(r.red){ t+=row('생애최초 감면','− '+comma(r.red)+'원'); t+=row('납부할 취득세',comma(r.acqPay)+'원','sub'); }
     t+=row('지방교육세',comma(r.edu)+'원');
-    t+=row('농어촌특별세'+(small?' <small>(85㎡ 이하 비과세)</small>':''),comma(r.agri)+'원');
+    t+=row('농어촌특별세'+(small?' <small><span class="nw">(85㎡ 이하</span> 비과세)</small>':''),comma(r.agri)+'원');
     if(r.agriRed) t+=row('농어촌특별세 <small>(감면세액의 20%)</small>',comma(r.agriRed)+'원');
     t+=row('합계',comma(r.total)+'원','total');
     $('tbl').innerHTML=t;
     var m=[];
     if(r.over12) m.push('<b style="color:#c62828">12억원 초과는 생애최초 감면 제외</b>');
     m.push('원 단위 끝전 처리에 따라 실제 고지세액과 소액 차이 가능');
-    m.push('등기 비용(국민주택채권 매입, 법무사 보수 등)은 제외');
+    m.push('등기 비용(국민주택채권 매입, 법무사 보수 등)\u2060은 제외');
     $('msg').innerHTML='<span class="mi">'+m.join('</span><span class="mi">')+'</span>';
   }
   $('price').addEventListener('input',function(){fmt(this);run();});
