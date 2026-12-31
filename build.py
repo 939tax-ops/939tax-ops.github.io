@@ -1161,10 +1161,9 @@ def build_location():
     import urllib.parse as up
     nmap = NPLACE
     kmap = "https://map.kakao.com/?q=" + up.quote(q)
-    body = f'''<div class="wrap" style="padding-top:36px">
+    body = f'''<div class="wrap loc-page" style="padding-top:36px">
 <p class="crumb"><a href="/">홈</a> › <a href="/about/">사무소 소개</a> › 오시는 길</p>
 <h1 style="color:var(--green)">오시는 길</h1>
-<p class="lead">청량리역 4번 출구에서 도보 약 1~2분, 롯데캐슬SKY-L65 섹션오피스 13층 1313호입니다.</p>
 <section class="block" id="location">
 <div class="addr-card"><span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></span><div class="ac-t"><b>{NAME} {PERSON}</b><div class="ac-line"><button type="button" class="ac-copy" data-copy="{ADDR1} {ADDR2}">주소 복사</button><span>{ADDR1H} {ADDR2}</span></div></div></div>
 <script>document.querySelectorAll('.ac-copy').forEach(function(b){{b.addEventListener('click',function(){{var t=b.getAttribute('data-copy');function ok(){{b.textContent='복사됨';setTimeout(function(){{b.textContent='주소 복사';}},1500);}}if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(t).then(ok,function(){{fb();}});}}else{{fb();}}function fb(){{var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{{document.execCommand('copy');ok();}}catch(e){{}}document.body.removeChild(x);}}}});}});</script>
