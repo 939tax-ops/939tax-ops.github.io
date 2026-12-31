@@ -1848,3 +1848,7 @@ h1 .h1-sub,h1 .h1-sub .kp{font-weight:500}
 .hf.hb{--hero:#F3F8F5}
 @media (prefers-color-scheme: dark) and (max-width:760px){.hf.hb{--hero:var(--bg)}}
 .hb .hf-top{background:var(--hero);box-shadow:0 0 0 100vmax var(--hero);clip-path:inset(-100vmax -100vmax 0 -100vmax)}
+/* 2026-12-31: 선택 칸 한 곳만 두 줄이 되어도 같은 줄의 칸 높이를 맞춤 */
+.chips label,.tabs label{display:flex}
+.chips label>span,.tabs label>span{flex:1;min-width:0;box-sizing:border-box}
+.tabs label>span{display:flex;flex-direction:column;justify-content:center}
