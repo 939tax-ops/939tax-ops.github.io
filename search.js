@@ -2,6 +2,7 @@
 (function(){
   var box=document.querySelector('[data-search]'); if(!box) return;
   var input=box.querySelector('input'), btn=box.querySelector('button'), out=box.querySelector('.search-out'), data=null;
+  if(window.matchMedia&&matchMedia('(max-width:760px)').matches&&input.placeholder.length>18) input.placeholder='예: 부모님께 1억';   // 휴대폰에서 예시 문구가 잘리지 않게
   // 일상 표현 → 검색에 쓸 세법 용어 (왼쪽 말이 들어 있으면 오른쪽 말도 함께 찾음)
   var SYN=[
     [['증여','물려','받았','받은','받으','줬','주려','주고','주면','주시','주신','준다','줄건','드렸','넣어','입금','드렸','드리','넘겨','넘기','이체','송금','보내','용돈','생활비','결혼자금','전세자금','집값','보태','지원'],['증여']],

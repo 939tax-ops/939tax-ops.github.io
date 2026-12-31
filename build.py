@@ -16,6 +16,7 @@ EMAIL = "tax939@naver.com"
 KAKAO = "https://pf.kakao.com/_TVxdkn/chat"
 ADDR1 = "서울특별시 동대문구 왕산로 200"
 ADDR2 = "롯데캐슬SKY-L65 섹션오피스 1313호"
+ADDR1H = f'<span class="nw">{ADDR1}</span>'  # 화면용: "왕산로 200"이 줄 끝에서 끊기지 않게
 BLOG = "https://blog.naver.com/tax939"
 YOUTUBE = "https://www.youtube.com/@taxfriends3"
 CATS = {"business": "사업자 세금", "life": "생활 세금"}
@@ -314,6 +315,13 @@ def _segs(t):
         return f'<span class="seg">{m.group(1)}</span> <span class="seg">{m.group(2)}</span>'
     return t
 
+def _vsegs(t):
+    # 영상 카드 제목: "제목 | 부제목"은 | 없이 두 줄로
+    p = [x.strip() for x in re.split(r" \| |｜", t.strip())]
+    if len(p) == 2 and "<" not in t:
+        return f'<span class="seg">{p[0].replace("사업자등록 전", "사업자등록&nbsp;전")}</span> <span class="vsub">{p[1]}</span>'
+    return _segs(t)
+
 def line_rules(html):
     i = html.find("<body")
     if i < 0:
@@ -323,7 +331,7 @@ def line_rules(html):
     body = re.sub(r'(<h[123](?: [^>]*)?>)([^<]+)(</h[123]>)', lambda m: m.group(1) + _segs(m.group(2)) + m.group(3), body)
     body = re.sub(r'(<a class="qcard[^"]*"[^>]*>.*?<b>)([^<]+)(</b>)', lambda m: m.group(1) + _segs(m.group(2)) + m.group(3), body, flags=re.S)
     body = re.sub(r'(<li><a href="/(?:qa|video)/[^"]+/">)([^<]+)(</a></li>)', lambda m: m.group(1) + _segs(m.group(2)) + m.group(3), body)
-    body = re.sub(r'(<a class="vbox"[^>]*>.*?<b>)([^<]+)(</b>)', lambda m: m.group(1) + _segs(m.group(2)) + m.group(3), body, flags=re.S)
+    body = re.sub(r'(<a class="vbox"[^>]*>.*?<b>)([^<]+)(</b>)', lambda m: m.group(1) + _vsegs(m.group(2)) + m.group(3), body, flags=re.S)
     # R1: 텍스트 노드에만 적용
     out, pos, skip = [], 0, None
     for m in re.finditer(r'<(/?)([a-zA-Z0-9]+)([^>]*)>', body):
@@ -1133,7 +1141,7 @@ def build_about():
 <div class="wrap"><section class="block"><h2 class="sec">이렇게 일합니다</h2><div class="grid why-grid">{why_cards()}</div></section></div>
 <div class="wrap">
 <section class="block" id="location"><h2 class="sec">오시는 길</h2>
-<div class="addr-card"><span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></span><div class="ac-t"><b>{NAME} {PERSON}</b><div class="ac-line"><button type="button" class="ac-copy" data-copy="{ADDR1} {ADDR2}">주소 복사</button><span>{ADDR1} {ADDR2}</span></div></div></div>
+<div class="addr-card"><span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></span><div class="ac-t"><b>{NAME} {PERSON}</b><div class="ac-line"><button type="button" class="ac-copy" data-copy="{ADDR1} {ADDR2}">주소 복사</button><span>{ADDR1H} {ADDR2}</span></div></div></div>
 <script>document.querySelectorAll('.ac-copy').forEach(function(b){{b.addEventListener('click',function(){{var t=b.getAttribute('data-copy');function ok(){{b.textContent='복사됨';setTimeout(function(){{b.textContent='주소 복사';}},1500);}}if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(t).then(ok,function(){{fb();}});}}else{{fb();}}function fb(){{var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{{document.execCommand('copy');ok();}}catch(e){{}}document.body.removeChild(x);}}}});}});</script>
 {route_html()}
 <img class="loc-map" style="margin:18px 0 14px" src="/assets/map-location.svg" width="1600" height="905" alt="세무회계택 약도 — 청량리역 1호선과 청량리역·롯데백화점 사이, 청량리롯데캐슬 L65" loading="lazy">
@@ -1158,7 +1166,7 @@ def build_location():
 <h1 style="color:var(--green)">오시는 길</h1>
 <p class="lead">청량리역 4번 출구에서 도보 약 1~2분, 롯데캐슬SKY-L65 섹션오피스 13층 1313호입니다.</p>
 <section class="block" id="location">
-<div class="addr-card"><span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></span><div class="ac-t"><b>{NAME} {PERSON}</b><div class="ac-line"><button type="button" class="ac-copy" data-copy="{ADDR1} {ADDR2}">주소 복사</button><span>{ADDR1} {ADDR2}</span></div></div></div>
+<div class="addr-card"><span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></span><div class="ac-t"><b>{NAME} {PERSON}</b><div class="ac-line"><button type="button" class="ac-copy" data-copy="{ADDR1} {ADDR2}">주소 복사</button><span>{ADDR1H} {ADDR2}</span></div></div></div>
 <script>document.querySelectorAll('.ac-copy').forEach(function(b){{b.addEventListener('click',function(){{var t=b.getAttribute('data-copy');function ok(){{b.textContent='복사됨';setTimeout(function(){{b.textContent='주소 복사';}},1500);}}if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(t).then(ok,function(){{fb();}});}}else{{fb();}}function fb(){{var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{{document.execCommand('copy');ok();}}catch(e){{}}document.body.removeChild(x);}}}});}});</script>
 {route_html()}
 <img class="loc-map" style="margin:18px 0 14px" src="/assets/map-location.svg" width="1600" height="905" alt="세무회계택 약도 — 청량리역 1호선과 청량리역·롯데백화점 사이, 청량리롯데캐슬 L65" loading="lazy">
@@ -1462,7 +1470,7 @@ def build_contact():
 <tr><th>카카오톡</th><td><a href="{KAKAO}" target="_blank" rel="noopener">카카오톡채널 - 세무회계 택</a></td></tr>
 <tr><th>이메일</th><td><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr>
 <tr><th>전화</th><td><a href="tel:{TEL}">{TEL}</a></td></tr>
-<tr><th>주소</th><td>{ADDR1} {ADDR2}<br><a class="more" href="/location/">오시는 길 보기 →</a> <span class="lk-sep">·</span> <a class="more" href="{NPLACE}" target="_blank" rel="noopener">네이버 지도에서 보기 →</a></td></tr>
+<tr><th>주소</th><td>{ADDR1H} {ADDR2}<br><a class="more" href="/location/">오시는 길 보기 →</a> <span class="lk-sep">·</span> <a class="more" href="{NPLACE}" target="_blank" rel="noopener">네이버 지도에서 보기 →</a></td></tr>
 </table>
 <h2 class="sec" style="margin-top:40px">상담 방법</h2>
 <table class="info area">
@@ -1685,7 +1693,7 @@ def build_area():
 지방에서 KTX로 올라오시거나 경기 동북부에서 오시는 경우에도 역에서 걸어오실 수 있습니다.<br>
 앞으로 GTX-B·C 노선도 청량리역에서 교차할 예정입니다.</p>
 <table class="info">
-<tr><th>주소</th><td>{ADDR1} {ADDR2}</td></tr>
+<tr><th>주소</th><td>{ADDR1H} {ADDR2}</td></tr>
 <tr><th>지도</th><td><span style="white-space:nowrap"><a href="{nmap}" target="_blank" rel="noopener">네이버 지도</a>, <a href="{kmap}" target="_blank" rel="noopener">카카오맵</a>에서 보기</span></td></tr>
 <tr><th>전화</th><td><span class="nw"><a href="tel:{TEL}">{TEL}</a></span> <span class="nw">(팩스 {FAX})</span></td></tr>
 <tr><th>이메일</th><td><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr>

@@ -313,7 +313,7 @@ body.p-home .top{background:var(--ivory);border-bottom-color:var(--ivory-line)}
 /* v6: 아이보리를 페이지 전체 리듬으로, 반원 제거 */
 .hero .photo::before{display:none}
 .hero::after{display:none}
-section.block.alt{background:var(--ivory);box-shadow:0 0 0 100vmax var(--ivory);clip-path:inset(0 -100vmax);border-top:0}
+section.block.alt{border-top:0}
 section.block.alt + section.block{border-top:0}
 section.block.alt .card{background:var(--surface)}
 section.block.alt .card.soon{background:var(--tint-2)}
@@ -1639,7 +1639,7 @@ h1+.lead+section.block,.p-about .wrap+.wrap>section.block:not(.ab-svc){padding-t
 .hb .hf-s button{padding:0 40px;font-size:19px}
 @media (max-width:760px){.hb .hf-s input{padding:16px 8px 16px 42px;font-size:16px;background-position:12px 50%;background-size:21px}.hb .hf-s button{padding:0 19px;font-size:16.5px}}
 @media (prefers-color-scheme: dark) and (max-width:760px){.hb .hf-s input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238FD3A6' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6.500'/%3E%3Cpath d='M15.500 15.500 21 21'/%3E%3C/svg%3E")}}
-.hb .hf-arc{margin-top:16px;border:0;background:#1C361F;box-shadow:0 0 0 100vmax #1C361F;clip-path:inset(0 -100vmax)}
+.hb .hf-arc{margin-top:16px;border:0;background:none}
 .hb .hf-arc a{color:#fff;border-color:rgba(255,255,255,.22);margin:16px 0;padding:4px 8px}.hb .hf-arc b,.hb .hf-arc em{color:#fff}
 .hb .hf-act{margin-top:24px}
 @media (max-width:760px){.hb .wrap{padding-top:28px;padding-bottom:20px}.hb .hf-arc{margin-top:4px}.hb .hf-arc a{margin:10px 0;padding:2px}.hb .hf-act{margin-top:16px}}
@@ -1847,8 +1847,24 @@ h1 .h1-sub,h1 .h1-sub .kp{font-weight:500}
 /* 첫 화면 검색 부분에만 옅은 색 (2026-12-30). 휴대폰 어두운 화면은 그대로 */
 .hf.hb{--hero:#F3F8F5}
 @media (prefers-color-scheme: dark) and (max-width:760px){.hf.hb{--hero:var(--bg)}}
-.hb .hf-top{background:var(--hero);box-shadow:0 0 0 100vmax var(--hero);clip-path:inset(-100vmax -100vmax 0 -100vmax)}
 /* 2026-12-31: 선택 칸 한 곳만 두 줄이 되어도 같은 줄의 칸 높이를 맞춤 */
 .chips label,.tabs label{display:flex}
 .chips label>span,.tabs label>span{flex:1;min-width:0;box-sizing:border-box}
 .tabs label>span{display:flex;flex-direction:column;justify-content:center}
+/* 2026-12-31: 화면 양옆까지 채우는 배경을 한 장으로 칠함(삼성 인터넷 어두운 화면에서 가운데와 양옆 색이 달라지던 문제). 그림자(100vmax)로 칠하지 말 것 */
+main{overflow-x:clip}
+section.block.alt,.hb .hf-top,.hb .hf-arc{position:relative;isolation:isolate}
+section.block.alt::before,.hb .hf-top::before,.hb .hf-arc::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:var(--ivory);pointer-events:none}
+.hb .hf-top::before{top:-80px;background:var(--hero)}
+.hb .hf-arc::before{background:#1C361F}
+/* 2026-12-31: 글자가 어색하게 끊기던 곳 */
+.result2{container-type:inline-size}
+.result2 .big{word-break:keep-all}
+.result2 .big:not(.dl-big){font-size:min(38px,11.8cqw)}
+#fi .result2 .big{font-size:min(46px,11.8cqw)}
+@media (max-width:760px){.result2 .big:not(.dl-big){font-size:min(32px,11.8cqw)}#fi .result2 .big{font-size:min(36px,11.8cqw)}
+.vcard .vd{font-size:12px;letter-spacing:-.03em;white-space:nowrap}
+.tb-stack,.tb-stack tbody,.tb-stack tr,.tb-stack td{display:block;width:auto!important;border:0}.tb-stack tr{border-bottom:1px solid var(--soft);padding:12px 0}.tb-stack td{padding:0;text-align:left;word-break:keep-all;background:none}.tb-stack td:first-child{font-weight:600;color:var(--green);margin-bottom:4px}}
+@media (max-width:480px){h1 .h1-a{display:block}h1 .h1-d{display:none}}
+.vbox b .seg{display:block;text-wrap:balance}.vbox b .vsub{display:block;font-weight:400;font-size:.88em;color:var(--sub);margin-top:2px}
+@media (min-width:761px) and (max-width:900px){.hf-fee{padding:11px 10px;font-size:15.5px}}
