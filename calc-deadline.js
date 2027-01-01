@@ -1,7 +1,8 @@
-// 신고기한 계산기 — 2026.10.20 확인 법령 기준
+// 신고기한 계산기 — 2027.1.1 확인 법령 기준
 // 소득세법 제105조①, 상속세 및 증여세법 제67조①④·제68조①·제69조, 지방세법 제20조①④, 부가가치세법 제8조①·제60조①1호
 // 기간 계산: 국세기본법 제4조·지방세기본법 제23조(민법 준용, 초일 불산입) / 기한 연장: 국세기본법 제5조①·지방세기본법 제24조①
-// 가산세: 국세기본법 제47조의2①·제47조의4①·제48조②2호, 지방세기본법 제53조①·제57조②2호
+// 가산세: 국세기본법 제47조의2①·제47조의4①·제48조②, 지방세기본법 제53조①·제57조②
+// 기한 후 신고 감면율은 자주 바뀌어 숫자를 적지 않고 '일부 감면받을 수도 있다'로만 안내(2027.1.1 결정)
 (function(){
   // 공휴일(대체공휴일 포함) — 공휴일에 관한 법률 제2조, 관공서의 공휴일에 관한 규정 제2조·제3조로 계산, 음력은 한국천문연구원 기준
   // 임시공휴일은 정부 지정 시 추가해야 함. 2025.5.1은 국세기본법상 '근로자의 날'(당시 문구)
@@ -18,8 +19,6 @@
   // 'X가 속하는 달의 말일부터 N개월' = N개월 뒤 달의 말일
   function monthEndPlus(d,n){return new Date(d.getFullYear(),d.getMonth()+n+1,0);}
   function diffDays(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);}
-  // 기한이 지난 뒤 N개월 이내 = 기한 다음 날부터 N개월(민법 제157조·제160조)
-  function afterMonths(due,n){var s=addDays(due,1);var e=new Date(s.getFullYear(),s.getMonth()+n,s.getDate());if(e.getDate()!==s.getDate())e=new Date(s.getFullYear(),s.getMonth()+n+1,0);else e=addDays(e,-1);return e;}
   function off(d){var k=ymd(d),w=d.getDay();if(w===0||w===6)return '주말';return HOL[k]||'';}
   function roll(d){var x=d,why=[];var g=0;while(g++<20){var r=off(x);if(!r)break;why.push(ymd(x)+' '+r);x=addDays(x,1);}return {date:x,why:why};}
 
@@ -44,15 +43,6 @@
     var rl=roll(base), due=rl.date;
     var left=diffDays(today,due);
     var out={rule:R,base:base,due:due,moved:rl.why,left:left,outRange:(ymd(base)<HOL_FROM||ymd(base)>HOL_TO)};
-    if(left<0 && R.tax){
-      var c1=afterMonths(due,1),c3=afterMonths(due,3),c6=afterMonths(due,6);
-      out.tier = today<=c1?50:today<=c3?30:today<=c6?20:0;
-      out.cut={1:c1,3:c3,6:c6};
-      if(key==='cg'||key==='cgb'){ // 예정신고를 안 했어도 확정신고기한(다음 해 5월 31일)까지 기한 후 신고하면 50% 감면
-        var fin=roll(new Date(ev.getFullYear()+1,4,31)).date; out.fin=fin;
-        out.tier = (today<=c1||today<=fin)?50:-1;
-      }
-    }
     return out;
   }
   // 상속 날짜표(2026-12-29): 안 날 = 돌아가신 날로 봄. 첫날 빼고 N개월(민법 제157조·제160조·제161조)
@@ -66,7 +56,7 @@
     L.push({n:'배우자 재산 분할과 등기',w:'배우자가 5억원 넘게 상속받을 때',due:monthEndPlus(inh,9)});
     return L;
   }
-  window.__dlCalc={plan:plan,calc:calc,parse:parse,ymd:ymd,roll:roll,monthEndPlus:monthEndPlus,afterMonths:afterMonths,RULES:RULES};
+  window.__dlCalc={plan:plan,calc:calc,parse:parse,ymd:ymd,roll:roll,monthEndPlus:monthEndPlus,RULES:RULES};
 
   var $=function(id){return document.getElementById(id)};
   if(!$('dl')) return;
@@ -141,15 +131,7 @@
       cls='bad';
       if(R.tax){
         a='<p class="al-h">기한이 지났습니다 — 기한 후 신고와 가산세는 상담을 권장드립니다</p>';
-        if(r.fin){
-          if(r.tier===50) a+='<p>납부할 세금이 있다면, 지금 신고하면 무신고가산세(세액의 20%)의 <b>50%를 감면</b>받을 수 있습니다. 양도세는 예정신고를 놓쳤어도 <b>확정신고기한('+sd(r.fin)+')까지</b> 신고하면 50% 감면이 유지됩니다.</p>';
-          else a+='<p>확정신고기한('+sd(r.fin)+')도 지났습니다. 가산세 감면 여부와 금액은 상담을 권장드립니다.</p>';
-        }
-        else if(r.tier) a+='<p>납부할 세금이 있다면, 지금 신고하면 무신고가산세(세액의 20%)의 <b>'+r.tier+'%를 감면</b>받을 수 있습니다. 늦어질수록 감면 폭이 줄어듭니다.</p><ul class="al-l">'+
-          '<li'+(r.tier===50?' class="on"':'')+'>1개월 이내 50% 감면 <span>~'+sd(r.cut[1])+'</span></li>'+
-          '<li'+(r.tier===30?' class="on"':'')+'>3개월 이내 30% 감면 <span>~'+sd(r.cut[3])+'</span></li>'+
-          '<li'+(r.tier===20?' class="on"':'')+'>6개월 이내 20% 감면 <span>~'+sd(r.cut[6])+'</span></li></ul>';
-        else a+='<p>납부할 세금이 있다면, 기한 후 6개월이 지나 무신고가산세 감면을 받을 수 없습니다. 납부지연가산세도 늦어진 날수만큼 계속 부과됩니다.</p>';
+        a+='<p style="text-wrap:balance">납부할 세금이 있다면 빨리 신고하고 납부하실수록 <b>가산세를 감면</b>받으실 수도 있습니다.</p>';
       } else {
         a='<p class="al-h">기한이 지났습니다 — 지금 바로 등록하시고, 가산세는 상담을 권장드립니다</p><p>늦게 등록하면 사업 개시일부터 등록 신청 전날까지 공급가액의 1%가 미등록가산세로 부과됩니다.</p>';
       }

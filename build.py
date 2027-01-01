@@ -1293,7 +1293,7 @@ def build_deadline_calc():  # 신고기한 계산기(2026.10.20) — 양도·증
         ld.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in _qs]})
     write("calculators/filing-deadline/index.html",
           page(f"세금 신고기한 계산기 (양도세·증여세·상속세·취득세) | {NAME}",
-               "양도소득세 예정신고, 증여세, 상속세, 취득세, 해외주식 양도세, 사업자등록 기한을 기준일만 넣으면 주말·공휴일 연기까지 반영해 계산합니다. 기한이 지났다면 가산세 감면 구간도 함께 보여 줍니다.",
+               "양도소득세 예정신고, 증여세, 상속세, 취득세, 해외주식 양도세, 사업자등록 기한을 기준일만 넣으면 주말·공휴일 연기까지 반영해 계산합니다. 기한이 지났다면 가산세 안내도 함께 보여 줍니다.",
                "/calculators/filing-deadline/", tpl, "calc", ld))
 
 def build_4ins_calc():

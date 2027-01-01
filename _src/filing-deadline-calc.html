@@ -4,9 +4,6 @@
 .dl-alert.bad{border:2px solid var(--red)}
 .dl-alert.ok{background:var(--surface)}
 .dl-alert .al-h{color:var(--red);font-weight:600;font-size:16px;line-height:1.5}
-.dl-alert .al-l{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
-.dl-alert .al-l li{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-bottom:1px solid var(--line);color:var(--sub)}
-.dl-alert .al-l li.on{background:rgba(192,0,0,.09);color:var(--red);font-weight:600}
 .dl-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .dl-btns .btn{flex:1;text-align:center;min-width:120px}
 .dl-btns .btn.lc{background:var(--green-bg);color:#fff;border-color:var(--green-bg)}
@@ -29,7 +26,7 @@
 <div class="wrap" style="padding-top:28px;max-width:980px">
 <p class="crumb"><a href="/">홈</a> › <a href="/calculators/">세금 계산기</a><span class="cx"> › 신고기한 계산기</span></p>
 <h1 style="color:var(--green);margin:6px 0 8px;font-size:30px">신고기한 계산기</h1>
-<p class="lead" style="margin:0 0 18px">2026년 10월 20일 확인한 법령을 기준으로 양도세·증여세·상속세·취득세·해외주식·사업자등록 기한을 <b>주말·공휴일까지 반영</b>해 계산합니다</p>
+<p class="lead" style="margin:0 0 18px">2027년 1월 1일 확인한 법령을 기준으로 양도세·증여세·상속세·취득세·해외주식·사업자등록 기한을 <b>주말·공휴일까지 반영</b>해 계산합니다</p>
 
 <details class="ref-box ref-fold" style="border:2px solid var(--green);background:var(--tint-2);padding:14px 18px;margin:0 0 18px;font-family:var(--sans);border-radius:2px">
 <summary>참고용 계산기입니다<small>눌러서 확인</small></summary>
@@ -113,14 +110,10 @@
 
 <details class="box fold" style="margin-top:28px"><summary class="label">기한을 넘기면 부과되는 가산세</summary>
 <ul>
-<li>무신고가산세: 신고하지 않은 세액의 20%가 부과됩니다 (부정행위는 40%)</li>
-<li>납부지연가산세: 납부하지 않은 세액에 지연된 날수만큼 부과됩니다</li>
-<li>기한 후 신고 감면: 기한이 지난 뒤 1개월 이내 신고하면 무신고가산세 50%, 3개월 이내 30%, 6개월 이내 20%를 감면합니다 (납부지연가산세는 감면되지 않습니다)</li>
-<li>양도소득세는 예정신고를 하지 않았더라도 확정신고기한(다음 해 5월 31일)까지 기한 후 신고하면 무신고가산세의 50%를 감면합니다</li>
-<li>납부할 세금이 없으면 무신고가산세도 없습니다. 다만 상속세·증여세는 기한이 지나면 신고세액공제 3%를 받을 수 없습니다</li>
-<li>사업자등록을 늦게 하면 사업 개시일부터 등록 신청 전날까지 공급가액의 1%가 미등록가산세로 부과됩니다</li>
+<li>신고기한을 넘기면 세액의 20%가 무신고가산세로 부과됩니다</li>
+<li>납부가 늦어질수록 1년에 약 8%씩 납부지연가산세가 부과됩니다</li>
+<li>빨리 신고하고 납부하실수록 가산세를 감면받으실 수도 있습니다</li>
 </ul>
-<p class="src">국세기본법 제47조의2 제1항·제47조의4 제1항·제48조 제2항 제2호·제3호 라목, 소득세법 제110조 제1항, 상속세 및 증여세법 제69조, 지방세기본법 제53조 제1항·제57조 제2항 제2호, 부가가치세법 제60조 제1항 제1호</p>
 </details>
 
 <details class="box fold" style="margin-top:16px"><summary class="label">계산 기준</summary>
@@ -156,11 +149,11 @@
 <h3>가족이 외국에 살면 상속세 신고기한이 달라지나요?</h3>
 <p>고인이나 상속인이 외국에 주소를 둔 경우에는 6개월이 아니라 9개월입니다. 외국에 주소를 둔 경우에 해당하는지는 따로 확인이 필요합니다.</p>
 <h3>신고기한을 넘기면 어떻게 되나요?</h3>
-<p>납부할 세금이 있다면 무신고가산세(세액의 20%)와 납부지연가산세가 부과됩니다. 기한이 지난 뒤 1개월 이내에 신고하면 무신고가산세의 50%, 3개월 이내면 30%, 6개월 이내면 20%가 감면됩니다. 양도소득세 예정신고를 놓쳤다면 확정신고기한(다음 해 5월 31일)까지 신고해도 50% 감면이 유지되고, 상속세·증여세는 기한을 넘기면 신고세액공제 3%를 받을 수 없습니다.</p>
+<p>납부할 세금이 있다면 세액의 20%가 무신고가산세로 부과되고, 납부가 늦어질수록 1년에 약 8%씩 납부지연가산세가 부과됩니다. 빨리 신고하고 납부하실수록 가산세를 감면받으실 수도 있습니다.</p>
 <h3>해외주식 양도소득세는 언제 신고하나요?</h3>
 <p>해외주식은 예정신고가 없고, 양도한 해의 다음 해 5월 1일부터 31일까지 확정신고합니다. 연도는 매도 주문일이 아니라 결제일 기준입니다.</p>
 </section>
 <div class="cta-box"><p>기준일을 언제로 볼지, 기한 안에 무엇을 준비해야 하는지는 거래마다 다릅니다.<br>기한이 다가온다면 편하게 문의해 주세요.</p><div class="btns"><a class="btn kakao" href="/contact/#f-lc">상담 신청</a></div></div>
-<p class="fine" id="disclaimer"><b>면책 고지</b>&nbsp; 이 계산기는 2026년 10월 20일에 확인한 법령을 기준으로 한 참고용 계산 결과로, 세무 자문이 아닙니다. 기준일 판단과 예외 규정 해당 여부는 판단하지 않으며, 정부의 임시공휴일 지정·전산 장애 등에 따라 실제 기한과 다를 수 있습니다. 이 결과만을 근거로 한 판단·신고로 생긴 손해에 대하여는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. <a href="/disclaimer/">전문 보기</a></p>
+<p class="fine" id="disclaimer"><b>면책 고지</b>&nbsp; 이 계산기는 2027년 1월 1일에 확인한 법령을 기준으로 한 참고용 계산 결과로, 세무 자문이 아닙니다. 기준일 판단과 예외 규정 해당 여부는 판단하지 않으며, 정부의 임시공휴일 지정·전산 장애 등에 따라 실제 기한과 다를 수 있습니다. 이 결과만을 근거로 한 판단·신고로 생긴 손해에 대하여는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다. <a href="/disclaimer/">전문 보기</a></p>
 </div>
 <script src="/calc-deadline.js" defer></script>

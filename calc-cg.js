@@ -46,7 +46,7 @@
   function fmt(el){ var v=el.value.replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'').slice(0,12); el.value=v?Number(v).toLocaleString('ko-KR'):''; var w=document.querySelector('.won[data-for="'+el.id+'"]'); if(w) w.textContent=v?kor(Number(v)):''; }
   function val(n){var r=document.querySelector('input[name='+n+']:checked');return r?r.value:'';}
   function row(a,b,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+a+'</td><td>'+b+'</td></tr>';}
-  var RED=function(s){return '<b style="color:#c62828">'+s+'</b>';};
+  var RED=function(s){return '<b style="color:#FFB3A7">'+s+'</b>';};
   function run(){
     var house=val('kind')==='house', exempt=house&&val('ex')==='y';
     $('houseWrap').hidden=!house; $('landWrap').hidden=house;
