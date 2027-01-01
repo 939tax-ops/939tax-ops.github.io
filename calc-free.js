@@ -47,7 +47,7 @@
     $('ftbl').innerHTML=t;
     var m=[];
     if(back && r.net>input) m.push('목표보다 '+comma(r.net-input)+'원 많은 금액에서 맞춰짐 <small>(1원 단위 계산)</small>');
-    m.push('단순히 '+(rate===3?'3.3':'2.2')+'%를 곱한 '+comma(Math.floor(pay*(rate+rate*0.1)/100))+'원과 '+(Math.abs(r.tax-Math.floor(pay*(rate+rate*0.1)/100))?comma(Math.abs(r.tax-Math.floor(pay*(rate+rate*0.1)/100)))+'원 차이':'같음')+' <small>(10원 미만 절사)</small>');
+    m.push('10원 미만을 버려 몇 원 차이 발생');
     m.push('1년 세금은 다음 해 5월 종합소득세 신고로 확정');
     m.push(y27 ? (rate===2?'<b>2027년 1월 1일 이후 지급분</b>에 적용':'3.3%가 유지되는 업종 기준') : '<b>2026년 12월 31일까지 지급분</b>에 적용');
     $('fmsg').innerHTML='<span class="mi">'+m.join('</span><span class="mi">')+'</span>';

@@ -115,10 +115,8 @@
     if(tax&&tax.cut) m.push('8세~20세 자녀 '+tax.kid+'명 공제 '+comma(tax.cut)+'원 반영');
     m.push('소득세는 간이세액표 100% 기준');
     m.push('1년 세금은 연말정산으로 확정');
-    if(back) m.push('세후 기준 금액이라 연말정산·요율 개정 시 변동 발생');
     m.push('사업주는 같은 금액 + 고용안정·직업능력개발·산재보험 추가 부담');
-    m.push('입·퇴사한 달은 1일 재직 여부로 차이 발생');
-    m.push('10원 미만 절사로 고지액과 소액 차이 발생');
+    m.push('입·퇴사한 달과 끝자리 처리에 따라 차이 발생');
     $('msg').innerHTML='<span class="mi">'+m.join('</span><span class="mi">')+'</span>';
   }
   ['pay0','nontax'].forEach(function(id){ $(id).addEventListener('input',function(){fmt(this);run();}); });
