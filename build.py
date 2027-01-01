@@ -732,7 +732,7 @@ WHY = [
     ("수수료 공개",
      "기장료와 신고 수수료를 미리 공개해 두었습니다.\n직원 없는 1인 사업자의 월 기장료는 70,000원부터입니다(간이과세 기준, 부가세 별도)."),
     ("기장 거래처 수수료 할인",
-     "기장 거래처는 양도·상속·증여세 같은 다른 업무 수수료를 20% 할인해 드립니다."),
+     "기장 거래처는 양도·상속·증여세 같은 다른 업무 수수료를 10% 할인해 드립니다."),
     ("기장 거래처 보조금 정보 제공",
      "해당될 만한 지원사업·보조금 공고를 골라 알려 드립니다.\n신청 요건은 공고 기관에서 직접 확인하셔야 합니다.", "준비 중"),
 ]
@@ -968,7 +968,7 @@ def build_home_v2(posts, out="index.html"):
 </div></div><div class="wrap hb-pts"><div class="hf-pts">
 <div><b>대표 세무사가 직접 진행합니다</b><p>상담부터 신고서 최종 검토까지 맡습니다.</p></div>
 <div><b>수수료를 미리 공개합니다</b><p>1인 사업자 기장료는 월 70,000원부터입니다.</p></div>
-<div><b>기장 거래처는 20% 할인됩니다</b><p>양도·상속·증여세 등 다른 업무에 적용합니다.</p></div>
+<div><b>기장 거래처는 10% 할인됩니다</b><p>양도·상속·증여세 등 다른 업무에 적용합니다.</p></div>
 </div></div>
 </section>
 <section class="block alt hf-flow"><div class="wrap">{HOME_FLOW_HTML}</div></section>
@@ -1585,7 +1585,7 @@ def build_services(posts):
         note = f'<p class="note">{esc(x["note"])}</p>' if x.get("note") else ""
         calc = f'<p style="font-family:var(--sans);margin-top:14px"><a class="more" href="{x["calc"][0]}">{x["calc"][1]} →</a></p>' if x.get("calc") else ""
         others = "".join(f'<a href="/services/{k2}/">{t2}</a>' for k2, t2, _ in ALL_SERVICES if k2 != k)
-        wb = [("수수료 할인", "기장 거래처는 양도소득세·상속세·증여세 등 기장 외 업무 수수료에 20% 할인이 적용됩니다."), ("보조금 정보 제공", "해당 가능성이 있는 지원사업·보조금 정보를 정리해 전달드립니다. 신청 요건은 공고 기관에서 직접 확인하셔야 합니다.", WHY[3][2])]  # 기장 서비스 페이지 문구는 그대로(소개 페이지 문구만 2026-11-24 수정)
+        wb = [("수수료 할인", "기장 거래처는 양도소득세·상속세·증여세 등 기장 외 업무 수수료에 10% 할인이 적용됩니다."), ("보조금 정보 제공", "해당 가능성이 있는 지원사업·보조금 정보를 정리해 전달드립니다. 신청 요건은 공고 기관에서 직접 확인하셔야 합니다.", WHY[3][2])]  # 기장 서비스 페이지 문구는 그대로(소개 페이지 문구만 2026-11-24 수정)
         tps = SERVICE_TOPICS.get(k, [])
         biz = k in ("bookkeeping", "tax-filing")  # 사업자 업무는 사업자 세금(category: business) 글만
         rq = [p for p in posts if topic_of(p) in tps and (not biz or p.get("category") == "business")][:(3 if SVC2 else 5)]
@@ -1729,7 +1729,7 @@ def build_fees():
 <div class="fee-grid">{grid}</div>
 <section class="fee-disc"><h2 class="fh"><b>특별 할인 안내</b></h2>
 <div class="pair"><div class="it"><p>1인 사업자 <small>(4대보험 가입 직원 없음)</small></p><b>기장료 20% 할인</b></div>
-<div class="it"><p>기장 거래처</p><b>양도·상속·증여 등 20% 할인</b></div></div>
+<div class="it"><p>기장 거래처</p><b>양도·상속·증여 등 10% 할인</b></div></div>
 <p class="note c">수수료표는 4대보험 가입 직원이 있는 사업자를 기준으로 작성했습니다. <span class="kp">기장료 기준 금액은</span> <span class="kp">개인사업자(간이과세) 월 87,500원</span>, <span class="kp">개인사업자(일반과세) 월 100,000원</span>, <span class="kp">법인사업자 월 150,000원</span>입니다.</p></section>
 <p class="fee-foot">위 금액은 기본 수수료이며, 신고 난이도와 상황에 따라 달라질 수 있습니다.<br>업무에 따라 착수 전 착수금이 발생할 수 있습니다.</p>
 {lead_form(None, "lfe")}
