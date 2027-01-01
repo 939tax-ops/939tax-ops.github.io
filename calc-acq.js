@@ -1,4 +1,4 @@
-// 1주택 취득세 계산기 — 2026.09.22 시행 법령 기준
+// 1주택 취득세 계산기 — 2027.1.1 시행 법령 기준
 // 지방세법 제11조①8호(세율), 제151조①1호(지방교육세), 농어촌특별세법 제4조9·11호, 제5조①1·6호, 지방세특례제한법 제36조의3
 (function(){
   function rateOf(p){ // 지방세법 제11조①8호. 6억~9억은 소수점 다섯째자리 반올림
@@ -56,5 +56,14 @@
   $('price').addEventListener('input',function(){fmt(this);run();});
   Array.prototype.forEach.call(document.querySelectorAll('#ac input[type=radio]'),function(el){el.addEventListener('change',run);});
   Array.prototype.forEach.call(document.querySelectorAll('.quick button'),function(b){b.addEventListener('click',function(){var el=$('price');if(b.hasAttribute('data-clear')){el.value='';}else{el.value=String(num('price')+Number(b.getAttribute('data-add')));}fmt(el);run();});});
+  // 계산 결과를 상담 신청서로 넘김(2027-01-01). 상속·1주택·토지·신고기한 계산기와 같은 방식
+  function lbl(n){ var r=document.querySelector('input[name='+n+']:checked'), s=r&&r.parentNode.querySelector('span'); return s&&s.firstChild?s.firstChild.textContent.trim():''; }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="/contact/"]'); if(!a) return; var t=memo(); if(!t) return; try{ sessionStorage.setItem('tax939_prefill',JSON.stringify({svc:'기타 세무상담',memo:t})); }catch(_){} });
+
+  function memo(){
+    if(val('cnt')==='2') return '[취득세 계산기]\n이미 주택이 있는 세대의 주택 취득\n';
+    if(!num('price')) return '';
+    return '[취득세 계산기]\n1주택, 취득가액 '+kor(num('price'))+', '+lbl('area')+'\n생애최초 감면: '+lbl('fh')+'\n예상 납부세액: '+$('pay').textContent+'\n';
+  }
   run();
 })();

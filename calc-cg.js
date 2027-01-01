@@ -80,6 +80,7 @@
     if(!r.ltRate&&o.hold<3) m.push('보유 3년 미만은 장기보유특별공제가 없습니다');
     if(r.ded>25e5) m.push('10년 이상 거주한 1세대 1주택 기본공제 2,500만원 적용 <small>(특수관계인에게 양도하는 경우는 제외, 세부 요건은 확인 필요)</small>');
     if(o.y27&&o.heavy&&house&&!exempt) m.push('2027년에 양도하는 일부 주택은 중과세율이 낮아질 수 있으나, 대상 주택이 정해지지 않아 반영하지 않았습니다');
+    if(!o.y27&&o.heavy&&house&&!exempt) m.push('2026년 5월 10일 이후에 양도하고 2027년에 신고하는 일부 주택은 중과세율이 낮아질 수도 있으나, 대상 주택이 정해지지 않아 반영하지 않았습니다');
     m.push('같은 해에 다른 부동산도 양도했다면 합산되어 세액이 달라집니다');
     $('msg').innerHTML='<span class="mi">'+m.join('</span><span class="mi">')+'</span>';
   }
@@ -91,5 +92,14 @@
   $('agree').addEventListener('change',lock);
   $('cgIn').addEventListener('click',function(){ if($('agree').checked) return; var m=$('lockMsg'); m.textContent='↑ 먼저 위 칸에 체크해 주세요. 체크하시면 계산기를 쓸 수 있습니다.'; $('agree').parentNode.scrollIntoView({behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'),block:'center'}); },true);
   lock();
+  // 계산 결과를 상담 신청서로 넘김(2027-01-01). 상속·1주택·토지·신고기한 계산기와 같은 방식
+  function lbl(n){ var r=document.querySelector('input[name='+n+']:checked'), s=r&&r.parentNode.querySelector('span'); return s&&s.firstChild?s.firstChild.textContent.trim():''; }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="/contact/"]'); if(!a) return; var t=memo(); if(!t) return; try{ sessionStorage.setItem('tax939_prefill',JSON.stringify({svc:'양도·상속·증여세',memo:t})); }catch(_){} });
+
+  function memo(){
+    if(!num('sale')||!$('agree').checked) return '';
+    var h=val('kind')==='house', ex=h&&val('ex')==='y', hv=val('hv'), s=function(id){ return $(id).options[$(id).selectedIndex].text; };
+    return '[양도소득세 계산기]\n'+lbl('kind')+(h?(ex?', 1세대 1주택 비과세':(hv==='2'?', 2주택 중과':hv==='3'?', 3주택 이상 중과':', 중과 아님')):($('nb').checked?', 비사업용 토지':''))+', '+lbl('yr')+' 양도\n양도가액 '+kor(num('sale'))+(num('buy')?', 취득가액 '+kor(num('buy')):'')+', 보유 '+s('hold')+(ex?', 거주 '+s('live'):'')+'\n예상 세금: '+$('pay').textContent+'\n';
+  }
   run();
 })();

@@ -90,5 +90,17 @@
   ['marry','gen','minor','ontime','nonres'].forEach(function(id){ $(id).addEventListener('change',run); });
   Array.prototype.forEach.call(document.querySelectorAll('input[name=rel],input[name=asset]'),function(el){el.addEventListener('change',run);});
   Array.prototype.forEach.call(document.querySelectorAll('.quick button'),function(b){b.addEventListener('click',function(){var el=$('cur');if(b.hasAttribute('data-clear')){el.value='';}else{el.value=String((num('cur')||0)+Number(b.getAttribute('data-add')));}fmt(el);run();});});
+  // 계산 결과를 상담 신청서로 넘김(2027-01-01). 상속·1주택·토지·신고기한 계산기와 같은 방식
+  function lbl(n){ var r=document.querySelector('input[name='+n+']:checked'), s=r&&r.parentNode.querySelector('span'); return s&&s.firstChild?s.firstChild.textContent.trim():''; }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="/contact/"]'); if(!a) return; var t=memo(); if(!t) return; try{ sessionStorage.setItem('tax939_prefill',JSON.stringify({svc:'양도·상속·증여세',memo:t})); }catch(_){} });
+
+  function memo(){
+    if(!num('cur')) return '';
+    var g=lbl('rel'), x=[];
+    if(num('prev')) x.push('10년 이내 이전 증여 '+kor(num('prev')));
+    if($('marry').checked) x.push('혼인·출산 공제 적용');
+    if($('nonres').checked) x.push('받는 분 해외 거주');
+    return '[증여세 계산기]\n주는 분: '+g+', 받은 재산: '+lbl('asset')+' '+kor(num('cur'))+'\n'+(x.length?x.join(', ')+'\n':'')+'예상 증여세: '+$('pay').textContent+'\n';
+  }
   run();
 })();

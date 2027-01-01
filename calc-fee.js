@@ -59,5 +59,13 @@
   ['sales','asset','grant'].forEach(function(id){ $(id).addEventListener('input',function(){fmt(this);run();}); });
   Array.prototype.forEach.call(document.querySelectorAll('input[name=ftype],input[name=solo]'),function(el){el.addEventListener('change',run);});
   Array.prototype.forEach.call(document.querySelectorAll('.quick button'),function(b){b.addEventListener('click',function(){var el=$('sales');if(b.hasAttribute('data-clear')){el.value='';}else{el.value=String(num('sales')+Number(b.getAttribute('data-add')));}fmt(el);run();});});
+  // 계산 결과를 상담 신청서로 넘김(2027-01-01). 상속·1주택·토지·신고기한 계산기와 같은 방식
+  function lbl(n){ var r=document.querySelector('input[name='+n+']:checked'), s=r&&r.parentNode.querySelector('span'); return s&&s.firstChild?s.firstChild.textContent.trim():''; }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="/contact/"]'); if(!a) return; var t=memo(); if(!t) return; try{ sessionStorage.setItem('tax939_prefill',JSON.stringify({svc:'세무기장·신고대리',memo:t})); }catch(_){} });
+
+  function memo(){
+    if(!num('sales')&&!num('asset')) return '';
+    return '[기장료 계산기]\n'+({simple:'개인사업자(간이과세)',ind:'개인사업자(일반과세)',corp:'법인사업자'})[val('ftype')]+(num('sales')?', 연 매출 '+kor(num('sales')):'')+', 4대보험 직원 '+(val('solo')==='y'?'없음':'있음')+'\n예상 기장료: '+$('pay').textContent+'\n';
+  }
   run();
 })();

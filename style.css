@@ -1890,3 +1890,6 @@ section.block.alt::before,.hb .hf-top::before,.hb .hf-arc::before{content:"";pos
 @media (min-width:481px) and (max-width:900px){.tb-stack td:first-child{width:36%!important}}
 .p-calc .how small,.p-calc .hint small,.p-calc .selrow small,.p-calc .r-sub small,.p-calc .note small{font-size:12px}
 .p-calc .fine,.p-calc .result2 .note{text-wrap:pretty}.p-calc .how td:first-child,.p-calc .how td:first-child small{text-wrap:balance}.chips small{text-wrap:balance}
+
+/* 2027-01-01 태블릿: 오시는 길 사진 칸을 가운데로, 지도 버튼 글자를 세로 가운데로 */
+@media (min-width:561px) and (max-width:859px){.loc-page .rt-set{max-width:none}.rt-view{max-width:560px;margin-left:auto;margin-right:auto}.rt-help .rt-map{display:flex!important;align-items:center;justify-content:center}}

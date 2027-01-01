@@ -150,6 +150,8 @@ def org_ld():
             "telephone": "+82-2-6952-6357", "faxNumber": "+82-2-6952-6359", "email": EMAIL,
             "address": {"@type": "PostalAddress", "streetAddress": "왕산로 200, " + ADDR2,
                         "addressLocality": "동대문구", "addressRegion": "서울특별시", "addressCountry": "KR"},
+            "geo": {"@type": "GeoCoordinates", "latitude": 37.5797893, "longitude": 127.0464634},  # 네이버 플레이스 등록 위치(2027-01-01)
+            "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": a, "closes": b} for a, b in (("10:00", "12:00"), ("13:00", "18:00"))],  # 네이버 플레이스 영업시간과 같게
             "sameAs": [BLOG, YOUTUBE, "https://pf.kakao.com/_TVxdkn", "https://map.naver.com/p/entry/place/2003070557"],
             "founder": {"@id": SITE + "/about/#person"}}
 
@@ -1236,7 +1238,7 @@ def build_gift_calc():
            "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": SITE + "/#org"}}]
     write("calculators/gift-tax/index.html",
-          page(f"증여세 계산기 2026 | {NAME}",
+          page(f"증여세 계산기 2027 | {NAME}",
                "부모·배우자·자녀에게 받은 금액을 넣으면 증여재산공제, 10년 합산, 혼인·출산 공제, 세대생략 할증, 신고세액공제를 반영한 예상 증여세를 계산합니다.",
                "/calculators/gift-tax/", tpl, "calc", ld))
 
@@ -1256,7 +1258,7 @@ def build_acq_calc():
            "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@id": SITE + "/#org"}}]
     write("calculators/acquisition-tax/index.html",
-          page(f"1주택 취득세 계산기 2026 | {NAME}",
+          page(f"1주택 취득세 계산기 2027 | {NAME}",
                "주택 1채를 사서 1주택이 되는 경우 매매가격과 전용면적을 넣으면 취득세·지방교육세·농어촌특별세를 계산합니다. 생애최초 감면 적용 여부별 계산.",
                "/calculators/acquisition-tax/", tpl, "calc", ld))
 

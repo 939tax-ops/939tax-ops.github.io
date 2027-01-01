@@ -84,13 +84,16 @@
     ['상속주택,상속받은집,상속받은아파트','q:shared-inherited-house-minor-share q:inherited-property-appraisal-value v:inheritance-zero-tax-appraisal'],
     ['동거주택','q:cohabiting-house-deduction-daughter-in-law v:seoul-one-house-inheritance-tax'],
     ['사전증여,미리증여','q:inheritance-tax-exemption-prior-gift v:inheritance-exemption-limit-prior-gift'],
+    ['사망보험금,생명보험금,보험금,종신보험,생명보험,보험금상속,보험금상속세,상속보험금,상속세보험금,보험금증여세','q:death-insurance-payout-inheritance-tax q:inheritance-lump-sum-deduction s:inheritance-tax'],
+    ['다주택환급,중과환급,다주택중과환급,다주택양도세환급','v:multi-home-surcharge-relief-refund c:capital-gains s:capital-gains'],
+    ['장기거주,장기거주공제,장기거주소득공제','c:one-house-capital-gains q:one-house-long-term-deduction-reform q:long-term-holding-deduction-limit'],
     ['유족연금','q:national-pension-death-benefit-inheritance'],
     ['감정평가,감정가,시가,기준시가','q:inherited-property-appraisal-value q:nts-appraisal-reassessment v:inheritance-zero-tax-appraisal'],
     ['공시가격,공시지가','q:comprehensive-real-estate-tax-threshold q:nts-appraisal-reassessment q:inherited-property-appraisal-value'],
     ['양도,양도세,양도소득세,집팔,아파트팔,매도,매매,부동산매매,부동산세금','c:capital-gains q:capital-gains-tax-calculation-steps q:capital-gains-filing-deadline s:capital-gains'],
     ['비과세,1주택,1세대,한채,거주요건,보유기간,실거주','c:capital-gains c:one-house-capital-gains q:final-one-house-holding-period-reset q:long-term-holding-deduction-limit q:multi-family-house-four-floors'],
     ['2주택,일시적,갈아타기,이사,대체주택','q:temporary-two-houses-after-three-houses v:temporary-two-houses-three-houses q:final-one-house-holding-period-reset c:capital-gains'],
-    ['다주택,3주택,중과,주택수','c:capital-gains q:temporary-two-houses-after-three-houses q:final-one-house-holding-period-reset q:officetel-house-count q:pre-sale-right-acquisition-date'],
+    ['다주택,3주택,중과,주택수','c:capital-gains v:multi-home-surcharge-relief-refund q:temporary-two-houses-after-three-houses q:final-one-house-holding-period-reset q:officetel-house-count q:pre-sale-right-acquisition-date'],
     ['장특,장기보유,장특공,장특공제','c:one-house-capital-gains q:long-term-holding-deduction-limit q:one-house-long-term-deduction-reform c:capital-gains'],
     ['분양권,청약,당첨일','q:pre-sale-right-acquisition-date'],
     ['오피스텔','q:officetel-house-count'],
@@ -191,7 +194,7 @@
   var DIR={q:'/qa/',v:'/video/',s:'/services/',c:'/calculators/'};
   function urls(t){ return t.split(' ').map(function(x){ return x.charAt(0)==='/'?x:DIR[x.charAt(0)]+x.slice(2)+'/'; }); }
   function picks(q){ // 걸린 단어 중 다른 걸린 단어 안에 포함된 짧은 것은 버림
-    var f=norm(q).replace(/[?!.]+$/,'').replace(/([여속도득가])새/g,'$1세'), hits=[];
+    var f=norm(q).replace(/거주소득/g,'거주 소득').replace(/[?!.]+$/,'').replace(/([여속도득가])새/g,'$1세'), hits=[];
     [[BEST,0],[NEAR,1]].forEach(function(T){ T[0].forEach(function(e){ e[0].split(',').forEach(function(k){
       var ex=k.charAt(0)==='='; if(ex) k=k.slice(1);
       if(ex?f===k:f.indexOf(k)>=0) hits.push({k:k,u:urls(e[1]),near:T[1]}); }); }); });
@@ -210,7 +213,7 @@
     var raw=q.toLowerCase().replace(/([여속도득가])새/g,'$1세').replace(/\.(?!\d)|[?!,~·]/g,' ').split(/\s+/).filter(Boolean);
     var words=[];
     raw.forEach(function(w){ var s=w; for(var i=0;i<2;i++){ var t=s.replace(PARTICLE,''); if(t.length>=2) s=t; } if((s.length>=2||/\d/.test(s))&&!STOP[s]) words.push(s); });
-    var flat=norm(q), groups=[];
+    var flat=norm(q).replace(/거주소득/g,'거주 소득'), groups=[];  // '거주소득' 안의 '주소'가 오시는 길로 걸리지 않게(2027-01-01)
     SYN.forEach(function(g){ var m=g[0].filter(function(k){return flat.indexOf(k)>=0}); if(m.length) groups.push(g[1].concat(m)); });
     return {words:words,groups:groups};
   }
